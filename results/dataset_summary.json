@@ -1,0 +1,97 @@
+{
+  "project": "Day16-DriveSearch",
+  "phase": 1.1,
+  "generated_at_utc": "2026-11-30T03:46:18.582015+00:00",
+  "seed": 82,
+  "target_counts": {
+    "total": 200,
+    "development": 40,
+    "candidate": 160
+  },
+  "actual_counts": {
+    "total": 180,
+    "development": 36,
+    "candidate": 144,
+    "development_ratio": 0.2,
+    "candidate_ratio": 0.8,
+    "hold_count": 41,
+    "shortfall_from_200": 20
+  },
+  "pool_statistics": {
+    "total_coco_val2017_images": 5000,
+    "traffic_scope_categories": [
+      "bicycle",
+      "bus",
+      "car",
+      "motorcycle",
+      "truck"
+    ],
+    "total_traffic_images": 870,
+    "traffic_license_distribution": {
+      "CC BY-NC-SA 2.0": 260,
+      "CC BY-NC-ND 2.0": 223,
+      "CC BY 2.0": 155,
+      "CC BY-ND 2.0": 52,
+      "CC BY-SA 2.0": 66,
+      "CC BY-NC 2.0": 113,
+      "No known copyright restrictions": 1
+    },
+    "license_excluded_count": 649,
+    "license_excluded_breakdown": {
+      "CC BY-NC-SA 2.0": 260,
+      "CC BY-NC-ND 2.0": 223,
+      "CC BY-ND 2.0": 52,
+      "CC BY-NC 2.0": 113,
+      "No known copyright restrictions": 1
+    },
+    "eligible_preferred_count": 221,
+    "eligible_fallback_count": 0,
+    "total_eligible_pool": 221
+  },
+  "download_statistics": {
+    "candidates_inspected": 221,
+    "cache_hits": 216,
+    "fresh_downloads": 5,
+    "rejected_counts": {
+      "attribution_unverified_hold": 41
+    }
+  },
+  "selected_license_distribution": {
+    "CC BY 2.0": 122,
+    "CC BY-SA 2.0": 58
+  },
+  "attribution_lookup_summary": {
+    "verified_flickr_oembed": 180
+  },
+  "deduplication": {
+    "phash_hash_size": 8,
+    "phash_max_hamming_distance": 6,
+    "exact_duplicates_rejected": 0,
+    "near_duplicates_rejected": 0,
+    "min_cross_split_hamming_distance": 16
+  },
+  "image_statistics": {
+    "min_width": 296,
+    "max_width": 640,
+    "min_height": 174,
+    "max_height": 640,
+    "total_disk_size_mb": 31.73
+  },
+  "manifest_checksums_sha256": {
+    "data/metadata/manifest.csv": "e94983fec31f920b60bde6728959e1a9bfd1d88377a41a8b85a594c153e0235c",
+    "data/metadata/sources.csv": "5904493fb5b96e68bcd2909161afd3bee9e3d3d5cb5f92b8dbb7c07c1c8bec25",
+    "data/metadata/licenses.csv": "dee69704a5615e1061ea66442562bb429040767da2cda542b13be5e636bc9256",
+    "data/metadata/split_manifest.csv": "67ccff2c0369542c7fa09a955ad75e6b662fad0b7abcf63781ef4a126cf1942d",
+    "data/metadata/duplicate_report.csv": "60e2d464d542b4ba66c0a0fb7b288ec59dcc154f264697c0e0444c506d218f3b",
+    "data/metadata/hold_manifest.csv": "13afd452d30fde348dd1355b0b0caa225825cb95c164965ab703d44e8b6ffb67"
+  },
+  "anti_leakage_guarantees": {
+    "prohibited_filters_not_used": [
+      "person_next_to_car",
+      "research_scenario_answer_labels",
+      "caption_text_matching"
+    ],
+    "public_manifest_contains_ground_truth": false,
+    "private_annotations_directory": "evaluation/private"
+  }
+}

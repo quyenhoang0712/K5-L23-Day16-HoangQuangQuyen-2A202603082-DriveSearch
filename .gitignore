@@ -1,0 +1,37 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / Editor
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Raw dataset images & download cache (DO NOT push raw COCO data to GitHub)
+data/development/images/*
+!data/development/images/.gitkeep
+data/candidate/images/*
+!data/candidate/images/.gitkeep
+data/hold/images/*
+!data/hold/images/.gitkeep
+data/cache/
+*.zip
+*.tar.gz
+
+# Model weights & large binary caches
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# Private ground-truth annotations (DO NOT expose or push to GitHub)
+evaluation/private/*
+!evaluation/private/.gitkeep

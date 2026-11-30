@@ -1,0 +1,40 @@
+{
+  "validated_at_utc": "2026-11-30T03:46:28.408619+00:00",
+  "passed": true,
+  "seed": 82,
+  "counts": {
+    "target_total": 200,
+    "target_development_ratio": 0.2,
+    "actual_total": 180,
+    "actual_development": 36,
+    "actual_candidate": 144,
+    "actual_development_ratio": 0.2,
+    "hold_count": 41,
+    "counts_match_target": false
+  },
+  "checks": {
+    "license_compliance_passed": true,
+    "verified_attribution_required": true,
+    "unverified_active_images_count": 0,
+    "corrupted_images_count": 0,
+    "manifest_mismatches_count": 0,
+    "exact_sha256_collisions_count": 0,
+    "intra_split_near_duplicates_count": 0,
+    "cross_split_near_duplicates_count": 0,
+    "min_intra_split_phash_distance": 14,
+    "min_cross_split_phash_distance": 16,
+    "phash_threshold": 6,
+    "dev_cand_id_overlap_count": 0,
+    "dev_cand_sha256_overlap_count": 0,
+    "hold_overlap_count": 0,
+    "prohibited_public_columns_found": {},
+    "private_annotations_isolated": true,
+    "gitignore_protects_raw_data": true,
+    "manifest_checksums_verified": true,
+    "reproducibility_seed_82": "passed",
+    "duplicate_report_rows": 1
+  },
+  "manifest_sha256": "e94983fec31f920b60bde6728959e1a9bfd1d88377a41a8b85a594c153e0235c",
+  "errors": [],
+  "warnings": []
+}

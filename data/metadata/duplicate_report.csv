@@ -1,0 +1,2 @@
+check_type,image_id_1,split_1,image_id_2,split_2,sha256_match,phash_1,phash_2,hamming_distance,threshold,status,action
+min_cross_split_distance,362682,development,538364,candidate,False,dc7e82c5042a7e1f,cd5b88c594666e39,16,6,clean_no_leakage,retained
