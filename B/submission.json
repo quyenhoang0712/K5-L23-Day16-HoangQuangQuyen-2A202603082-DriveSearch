@@ -1,0 +1,22 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "",
+  "track": "B",
+  "status": "partial",
+  "protocol": {
+    "pool": "candidate_pool_160_bdd100k10k_and_wikimedia_seed82",
+    "evaluation_unit": "image",
+    "baseline": {
+      "name": "V1 Class Search (YOLO11n person + car, locked primary baseline)",
+      "seed": 82
+    },
+    "proposed": {
+      "name": "Hybrid 1 Class + Spatial (weights: clip=0.00, class_confidence=0.25, spatial=0.75)",
+      "seed": 82
+    },
+    "split_rule": "Deterministic 20/80 stratified split with seed=82 (40 dev / 160 candidate pool) after burst/video group isolation; frozen metadata verified by SHA-256 prior to candidate inference.",
+    "verification_rule": "Manual visual review per evaluation/relevance_guideline.md: verified=true iff at least one visible person is genuinely next to a visible car in a traffic scene; verified=false otherwise (including separated person/car or outside_scope); no 3D physical depth inferred beyond visual evidence.",
+    "k": 20,
+    "scenario": "A person next to a car (Người ở cạnh ô tô)"
+  }
+}

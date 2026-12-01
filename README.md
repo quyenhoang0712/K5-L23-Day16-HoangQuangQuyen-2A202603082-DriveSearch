@@ -15,13 +15,16 @@ The query is **“A person next to a car”** (“Người ở cạnh ô tô”)
   - **100** images from `images.zip`, cryptographically verified (`100/100` SHA-1 & license match) via official Wikimedia Commons API (`20` development, `80` candidate; `CC BY*`, `CC BY-SA*`, `CC0`, `Public domain`).
   - Provenance records saved in `data/metadata/provenance.csv` and `results/provenance_verification.json` (`src/verify_provenance.py`).
   - **28** images quarantined in `data/quarantine/images/` (`data/metadata/quarantine_manifest.csv`): 26 artworks/stamps/historical archives/cropped duplicate/non-road portraits + 2 surplus above 200 target
-  - Previous COCO dataset safely backed up to `backups/coco_v1/` (gitignored)
 
 ## Project Structure
 
 ```text
 Day16-DriveSearch/
-├── backups/coco_v1/               # Full backup of previous COCO dataset & results (gitignored)
+├── B/                             # Official Day16 Topic B submission folder (schema day16-codex-v1)
+│   ├── README.md                  # Topic B submission & report template (awaiting report fill-in)
+│   ├── submission.json            # Experiment protocol (baseline V1 vs proposed Hybrid 1, K=20, seed=82)
+│   ├── data_manifest.csv          # 200 verified image records (40 dev / 160 pool, SHA-256 & rights)
+│   └── evidence/selected.csv      # 40 verified Top-20 evidence rows (baseline=12/20, proposed=15/20)
 ├── configs/
 │   ├── experiment.yaml            # Generalized Phase 3.2 dataset & feature config
 │   ├── search.yaml                # Historical V1–V4 baseline
@@ -30,7 +33,6 @@ Day16-DriveSearch/
 │   ├── development/images/        # 40 traffic dev images (20 BDD100K + 20 Wikimedia) [gitignored]
 │   ├── candidate/images/          # 160 traffic cand images (80 BDD100K + 80 Wikimedia) [gitignored]
 │   ├── quarantine/images/         # 28 excluded/surplus images [gitignored]
-│   ├── staging/                   # Extracted ZIP staging & Wikimedia metadata [gitignored]
 │   └── metadata/
 │       ├── manifest.csv           # 200 active images (SHA-256: de499892...)
 │       ├── manifest.sha256        # Immutable metadata checksums
@@ -172,6 +174,7 @@ HF_HUB_OFFLINE=1 .venv/bin/python -m src.validate_dataset
 HF_HUB_OFFLINE=1 .venv/bin/python -m src.validate_features
 HF_HUB_OFFLINE=1 .venv/bin/python -m src.validate_search
 HF_HUB_OFFLINE=1 .venv/bin/python -m src.validate_candidate --config configs/search_locked.yaml
+HF_HUB_OFFLINE=1 .venv/bin/python -m src.validate_submission
 HF_HUB_OFFLINE=1 GRADIO_ANALYTICS_ENABLED=False .venv/bin/pytest -v
 ```
 
