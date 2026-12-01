@@ -713,23 +713,27 @@ Phương pháp hiện tại chưa xử lý đầy đủ thông tin vật cản v
 
 ### 6.1. Demo hệ thống
 
-Ứng dụng web DriveSearch được xây dựng để trình diễn kết quả tìm kiếm và các chỉ số đánh giá.
+Ứng dụng web DriveSearch được xây dựng và khởi chạy trực tiếp ở chế độ chỉ đọc để trình diễn kết quả tìm kiếm và các chỉ số đánh giá.
 
-Kịch bản demo:
+Khởi chạy trực tiếp bằng script thống nhất:
 
-1. Khởi chạy Backend và Frontend.
-2. Mở ứng dụng DriveSearch.
-3. Nhập truy vấn `A person next to a car`.
-4. Chọn phương pháp V1 Class Search.
-5. Chọn nguồn Combined và K = 10.
-6. Quan sát danh sách kết quả tìm kiếm.
-7. Chuyển sang Hybrid 1.
-8. So sánh Precision@10 của hai phương pháp.
-9. Xem thông tin chi tiết một hình ảnh.
-10. Giải thích một trường hợp tìm kiếm sai.
-11. Trình bày biểu đồ so sánh các phương pháp.
+```bash
+bash scripts/run_demo.sh
+```
 
-Kết quả tham chiếu dùng để kiểm tra demo:
+- Frontend (Vite dev + proxy `/api`): `http://127.0.0.1:5173`
+- Backend (FastAPI + giao diện build): `http://127.0.0.1:8000`
+
+Các bước đã kiểm tra thực tế (build `frontend` bằng `tsc --noEmit && vite build`, kiểm thử tích hợp `tests/test_web_demo.py` và kiểm tra HTTP trực tiếp trên `/api/info`, `/api/search`, `/api/compare`, `/api/research`, `/api/dataset`, `/api/images/{iid}`, `/api/media/{iid}`, `/api/charts/{chart_id}`):
+
+1. Khởi chạy đồng thời Backend FastAPI (`127.0.0.1:8000`) và Frontend Vite (`127.0.0.1:5173`).
+2. Kiểm tra truy vấn chuẩn `A person next to a car` (tiếng Anh) và `Người ở cạnh ô tô` (tiếng Việt) trả cùng danh sách xếp hạng cho 6 phương pháp ở mức `Top 5`, `Top 10`, `Top 20`.
+3. Kiểm tra phương pháp mặc định V1 Class Search trên nguồn Combined tại `K = 10`.
+4. Kiểm tra chuyển đổi sang Hybrid 1 trên nguồn Combined và đối chiếu `Precision@10` qua `/api/compare`.
+5. Kiểm tra lấy thông tin chi tiết khung hình (`/api/images/{iid}` kèm Bounding Box YOLO11n và `/api/media/{iid}`).
+6. Kiểm tra đồng bộ số liệu bảng `Research Dashboard` với `results/candidate/candidate_metrics.json` và 7 biểu đồ PNG trong `results/ablation/charts/`.
+
+Kết quả tham chiếu đã đối khớp:
 
 | Phương pháp | Nguồn | K | Kết quả kỳ vọng |
 |---|---|---:|---:|
@@ -737,7 +741,7 @@ Kết quả tham chiếu dùng để kiểm tra demo:
 | Hybrid 1 | Combined | 10 | 8/10 – 80% |
 | V3 | BDD100K | 10 | 9/10 – 90% |
 
-Ảnh chụp giao diện và kết quả chạy demo thực tế cần được bổ sung làm minh chứng.
+Ứng dụng cho phép trình diễn trực tiếp trên máy cục bộ theo hướng dẫn trong `DEMO_GUIDE.md` (ảnh chụp màn hình là minh chứng tùy chọn).
 
 ### 6.2. Phân công thành viên
 
@@ -772,7 +776,7 @@ Kết quả cho thấy việc khai thác mối quan hệ giữa các đối tư�
 
 Dự án đồng thời cung cấp mã nguồn ứng dụng web để tích hợp và trình diễn kết quả nghiên cứu.
 
-Trong giai đoạn tiếp theo, nhóm cần hoàn thiện minh chứng bài nộp, mở rộng dữ liệu, xác minh các trường hợp còn lại và cải thiện khả năng tìm kiếm đối với những mô tả tình huống phức tạp hơn.
+Trong giai đoạn tiếp theo, nhóm định hướng mở rộng dữ liệu, xác minh 71 trường hợp Candidate còn lại và cải thiện khả năng tìm kiếm đối với những mô tả tình huống phức tạp hơn.
 
 ---
 

@@ -1,14 +1,14 @@
-# Phase 4.3 technical audit · 30 November 2026
+# Kiểm định kỹ thuật Phase 4.3 · 30/11/2026
 
-**The OpenAI ViT-B/32 checkpoint expects QuickGELU in both towers.** The historical OpenCLIP run used GELU. Both architectures load the same tensors because activation functions have no learned weights. The OpenAI reference uses `x × sigmoid(1.702 × x)` in its transformer MLPs. OpenCLIP 2.32.0 marks the specific ViT-B-32 OpenAI weights as trained with QuickGELU. [OpenAI reference implementation](https://github.com/openai/CLIP/blob/main/clip/model.py) · [OpenCLIP checkpoint registry for 2.32.0](https://github.com/mlfoundations/open_clip/blob/v2.32.0/src/open_clip/pretrained.py)
+**Checkpoint OpenAI ViT-B/32 kỳ vọng hàm kích hoạt `QuickGELU` ở cả hai nhánh.** Lượt chạy OpenCLIP lịch sử trước đó sử dụng `GELU`. Cả hai kiến trúc nạp cùng một bộ tensor trọng số do hàm kích hoạt không chứa trọng số học được. Phiên bản tham chiếu của OpenAI dùng `x × sigmoid(1.702 × x)` trong các tầng MLP Transformer, và danh bạ OpenCLIP 2.32.0 đánh dấu trọng số `ViT-B-32` OpenAI được huấn luyện bằng `QuickGELU`. [Mã tham chiếu OpenAI CLIP](https://github.com/openai/CLIP/blob/main/clip/model.py) · [Danh bạ checkpoint OpenCLIP 2.32.0](https://github.com/mlfoundations/open_clip/blob/v2.32.0/src/open_clip/pretrained.py)
 
-## Paired development experiment
+## Thực nghiệm ghép cặp trên tập Development
 
-Both runs loaded the local `open_clip_model.safetensors` checkpoint with SHA-256 `e6d1bd7789aa45192b3bf90570a789b478bae1b74ebcce7eddd908e83a2b7c31`. Runtime inspection found 12 GELU image blocks and 12 GELU text blocks in `ViT-B-32`, and 12 QuickGELU blocks per tower in `ViT-B-32-quickgelu`. Embedding dimension, vision and text tower sizes, preprocessing and token IDs agreed. Each run separately encoded the same 40 development images and the two fixed prompts on CPU in inference mode. Experimental embeddings stayed in memory.
+Cả hai lượt chạy đều nạp tệp checkpoint cục bộ `open_clip_model.safetensors` (`SHA-256: e6d1bd7789aa45192b3bf90570a789b478bae1b74ebcce7eddd908e83a2b7c31`). Kiểm tra lúc thực thi xác nhận `ViT-B-32` có 12 block ảnh `GELU` và 12 block văn bản `GELU`, còn `ViT-B-32-quickgelu` có 12 block `QuickGELU` trên mỗi nhánh; số chiều embedding (`512`), kích thước kiến trúc, tiền xử lý và token ID trùng khớp hoàn toàn. Mỗi lượt tự mã hóa lại 40 ảnh Development và 2 câu prompt cố định trên CPU ở chế độ suy luận (các vector thử nghiệm chỉ giữ trong bộ nhớ).
 
-Images used RGB, bicubic resize on the shorter side, a 224 × 224 center crop and the OpenAI channel normalization. Both towers returned unit-length float32 vectors of dimension 512. The tokenizer used a 77-token context. Replaying GELU reproduced the original development image vectors within 1.79 × 10⁻⁷ per component and the complete ID order of the original V2 and V4 rankings. The baseline embedding file retained SHA-256 `9032cd2e76fa5203f3b579c7923f40c191fafb6a9ff411a4e6230fb51d1ea393`.
+Quy trình tiền xử lý ảnh sử dụng hệ màu RGB, resize bicubic theo cạnh ngắn về 224, crop giữa `224 × 224` và chuẩn hóa kênh theo OpenAI; tokenizer dùng độ dài ngữ cảnh 77. Chạy lại `GELU` tái tạo vector ảnh Development lưu sẵn trong sai số `1.79 × 10⁻⁷` mỗi thành phần và giữ nguyên toàn bộ thứ tự ID của V2/V4 ban đầu; tệp embedding gốc bảo toàn SHA-256 `9032cd2e76fa5203f3b579c7923f40c191fafb6a9ff411a4e6230fb51d1ea393`.
 
-| Method and activation | P@5 | P@10 | P@20 |
+| Phương pháp & Hàm kích hoạt | P@5 | P@10 | P@20 |
 | --- | --- | --- | --- |
 | Original V2 · GELU | 0.00 | 0.10 | [0.10, 0.20] |
 | Original V2 · QuickGELU | 0.00 | 0.00 | [0.10, 0.20] |
@@ -17,18 +17,18 @@ Images used RGB, bicubic resize on the shorter side, a 224 × 224 center crop an
 | Original V4 · GELU | [0.60, 0.80] | [0.70, 0.80] | [0.50, 0.55] |
 | Original V4 · QuickGELU | [0.40, 0.60] | [0.60, 0.70] | [0.50, 0.55] |
 
-Brackets give the precision bounds permitted by the stored human decisions. Original V2 and V4 use “A person next to a car”. Optimized V2 uses “A street scene with a person beside a car.” The original hybrid weights 0.45 / 0.20 / 0.35, thresholds and tie rules were identical across the two runs.
+Các khoảng trong ngoặc biểu diễn biên độ Precision theo nhãn đánh giá thủ công lưu trữ. V2 ban đầu và V4 ban đầu sử dụng prompt `"A person next to a car"`; V2 tối ưu sử dụng `"A street scene with a person beside a car."`. Bộ trọng số Hybrid gốc `0.45 / 0.20 / 0.35`, ngưỡng và quy tắc đồng hạng giữ nguyên hoàn toàn giữa hai lượt chạy.
 
-| Method | Images changing rank / 40 | Top‑5 / 10 / 20 shared IDs | Spearman ρ | Largest rank shift |
+| Phương pháp | Số ảnh đổi hạng / 40 | Top‑5 / 10 / 20 ID trùng | Hệ số Spearman ρ | Mức dịch chuyển hạng lớn nhất |
 | --- | ---: | --- | ---: | ---: |
 | Original V2 | 37 | 4 / 8 / 19 | 0.946529 | 11 |
 | Optimized V2 | 34 | 4 / 7 / 18 | 0.869418 | 16 |
 | Original V4 | 29 | 4 / 9 / 19 | 0.980675 | 6 |
 
-QuickGELU removed the original V2 control's only confirmed positive from its first ten results. For the optimized text query, it brought a sixth confirmed positive into the first ten and reduced the number of confirmed positives in the first five from four to three. Switching activation therefore has a measurable, prompt-dependent effect on this split. V1, V3 and the zero-CLIP hybrid depend only on YOLO features. Complete ordered IDs, scores, encoder diagnostics and uncertainty blockers are available in [final_development_metrics.json](final_development_metrics.json).
+`QuickGELU` loại bỏ ảnh Positive xác nhận duy nhất của V2 đối chứng khỏi Top-10; còn với câu truy vấn tối ưu, `QuickGELU` đưa thêm ảnh Positive thứ 6 vào Top-10 nhưng làm giảm số ảnh Positive trong Top-5 từ 4 xuống 3. Như vậy việc đổi hàm kích hoạt có tác động đo được và phụ thuộc vào câu prompt trên tập này; riêng V1, V3 và Hybrid không CLIP chỉ phụ thuộc vào đặc trưng YOLO. Toàn bộ danh sách ID, điểm số và chỉ báo bất định nằm trong [final_development_metrics.json](final_development_metrics.json).
 
-## Implications for the draft lock
+## Hệ quả đối với bản nháp khóa tham số
 
-V1 is independent of CLIP. The draft preserves GELU for the registered CLIP comparisons and identifies QuickGELU as the checkpoint-compatible sensitivity run. If QuickGELU is adopted in a later approval, regenerate the image embeddings and text query vectors under a distinct architecture/checkpoint/preprocessing cache key. Verify the manifest, embedding index, checksums, unit norms and development replay before evaluating candidate. The current 200-row embedding artifact contains GELU features.
+V1 hoàn toàn độc lập với CLIP. Bản nháp giữ nguyên `GELU` để bảo toàn tính nhất quán với các phép đối chứng CLIP đã đăng ký, đồng thời lưu `QuickGELU` như một thực nghiệm kiểm tra độ nhạy theo đúng kiến trúc checkpoint. Nếu áp dụng `QuickGELU` về sau, cần trích xuất lại đồng bộ embedding ảnh và vector truy vấn dưới một khóa cache riêng và kiểm tra lại toàn bộ replay trước khi đánh giá Candidate; tệp embedding 200 ảnh hiện hành sử dụng đặc trưng `GELU`.
 
-Selection and paired inference used only development images and human decisions. After selection, the standard dataset validator checked file integrity across the 200-image manifest. That check supplies no relevance labels or retrieval scores. The frozen review and input digests are recorded in the [draft lock](parameter_lock_draft.json).
+Quá trình lựa chọn và suy luận ghép cặp chỉ sử dụng ảnh và nhãn đánh giá Development; bộ kiểm tra dữ liệu chuẩn đối chiếu toàn vẹn tệp trên 200 ảnh của manifest mà không đọc nhãn liên quan hay điểm truy hồi. [Bản nháp khóa tham số](parameter_lock_draft.json)

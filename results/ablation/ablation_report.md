@@ -1,12 +1,12 @@
-# Phase 5 · Ablation study
+# Phase 5 · Ablation Study
 
-**V1 Class Search is the locked primary method.** On Combined candidate it retrieves 4, 7 and 12 confirmed positives in the first 5, 10 and 20 positions. Hybrid 1 retrieves 4, 8 and 15. Hybrid 1 therefore leads the six frozen rankings on candidate under the registered lower-bound order P@10 → P@5 → P@20. V1 won the earlier development selection on the P@5 tie-break. [Selection record](../optimization/final_model_selection.md) · [Parameter lock](../optimization/parameter_lock.json)
+**V1 Class Search là phương pháp chính đã khóa.** Trên tập Combined Candidate, V1 truy hồi lần lượt 4, 7 và 12 ảnh Positive được xác nhận trong 5, 10 và 20 vị trí đầu tiên; trong khi Hybrid 1 truy hồi 4, 8 và 15 ảnh. Do đó, Hybrid 1 dẫn đầu 6 bảng xếp hạng đóng băng trên Candidate theo thứ tự ưu tiên cận dưới `P@10 → P@5 → P@20`, còn V1 thắng ở vòng chọn trên Development nhờ tiêu chí phân định phụ `P@5`. [Biên bản lựa chọn](../optimization/final_model_selection.md) · [Biên nhận khóa tham số](../optimization/parameter_lock.json)
 
-## Input integrity and scope
+## Toàn vẹn đầu vào & Phạm vi đánh giá
 
-The split contains 40 development images and 160 candidate images, with equal numbers from BDD100K and Wikimedia Commons within each split. The study verifies the lock, seed 82, manifest, model and feature digests, development metrics, private review history and the checksums of all six candidate ranking CSVs. It reproduces 108 published precision cells from ordered image IDs and review decisions, plus nine cells from the archived QuickGELU development experiment. Snapshot digests for the inputs used here follow. [Ranking receipt](../candidate/ranking_summary.json) · [Official candidate metrics](../candidate/candidate_metrics.json)
+Tập dữ liệu chia gồm 40 ảnh Development và 160 ảnh Candidate, với số lượng cân bằng giữa BDD100K và Wikimedia Commons trong từng tập. Nghiên cứu kiểm tra chéo bản khóa tham số, `seed = 82`, manifest, mã băm mô hình và đặc trưng, metrics Development, lịch sử đánh giá private và mã kiểm tra của cả 6 bảng xếp hạng Candidate; đồng thời tái lập toàn bộ 108 ô Precision đã công bố từ danh sách image ID và quyết định đánh giá, cùng 9 ô từ thực nghiệm QuickGELU lưu trữ trên Development. Bảng mã kiểm tra SHA-256 đầu vào như sau: [Biên nhận xếp hạng](../candidate/ranking_summary.json) · [Metrics Candidate chính thức](../candidate/candidate_metrics.json)
 
-| Input | SHA-256 |
+| Tệp đầu vào | SHA-256 |
 | --- | --- |
 | Manifest | `de49989235c591afdedd2f23e3dc9d3c36a62c909032be04ef8a518bb44adc5b` |
 | Locked YAML | `c45c298293f83ff77b07473746a53c6aa96b14c0a688b24d4a13d4c3c81d70a5` |
@@ -16,45 +16,45 @@ The split contains 40 development images and 160 candidate images, with equal nu
 | Candidate metrics | `1a5c6a6b938812c525bc8a4940279ab2b74955639195bcff732c4ded8b819dd9` |
 | Private candidate review | `2d2e7c5d0e357d9f135b26f71be986c00257d52e0af9ad70813ab789cb1813ff` |
 
-The private history records AI-assisted review of the pooled images followed by batch confirmation by the named reviewer. The receipt binds the initial pending file, the AI-assisted snapshot and the final review by SHA-256. Its 89 confirmed IDs match the union of the six methods’ Combined and within-source Top-20s. Combined alone covers 64 unique IDs. The 71 other candidate rows retain Pending status. The development split has a separate completed human review.
+Lịch sử private ghi nhận quá trình đánh giá có hỗ trợ của AI trên các ảnh thuộc tập gộp, tiếp nối bằng xác nhận theo lô của người đánh giá được nêu tên (`Hoàng Quảng Quyền`). Biên nhận xác nhận ràng buộc tệp chờ ban đầu, snapshot AI-assisted và tệp đánh giá chính thức cuối cùng bằng SHA-256. Đúng 89 ID đã xác nhận trùng khớp với hợp của các Top-20 Combined và Top-20 từng nguồn trên cả 6 phương pháp (riêng Combined bao phủ 64 ID duy nhất); 71 dòng Candidate còn lại giữ trạng thái Pending. Tập Development có bộ đánh giá thủ công tách biệt đã hoàn tất.
 
-Every Top-K keeps denominator K. Outside Scope contributes zero. With U Uncertain images and P confirmed positives, the official precision field is empty and the compatible range is [P/K, (P+U)/K]. An unresolved label shared by two rankings takes the same value in both. Absolute change is 100 × (new − old) percentage points. Relative change is 100 × (new − old) / old and is omitted if the baseline can be zero. Intervals express label uncertainty. These descriptive comparisons do not establish statistical significance. [135 comparisons, including both relative and absolute bounds](ablation_summary.csv)
+Mọi Top-K đều giữ mẫu số `K`. Nhãn `Outside Scope` đóng góp giá trị 0. Khi có `U` ảnh `Uncertain` và `P` ảnh `Positive` xác nhận, trường Precision đơn trị được để trống và khoảng tương thích là `[P/K, (P+U)/K]`. Một nhãn chưa ngã ngũ xuất hiện đồng thời ở hai bảng xếp hạng sẽ nhận cùng giá trị trong mọi phép gán cặp. Thay đổi tuyệt đối là `100 × (new − old)` điểm phần trăm (`pp`); thay đổi tương đối là `100 × (new − old) / old` và được bỏ qua nếu mốc so sánh có thể bằng 0. Khoảng biến thiên biểu diễn bất định của nhãn; các so sánh mô tả này không khẳng định ý nghĩa thống kê. [135 phép đối chứng gồm cả cận tuyệt đối và tương đối](ablation_summary.csv)
 
-## Combined candidate precision
+## Precision trên Combined Candidate
 
-| Locked method | P@5 | P@10 | P@20 |
+| Phương pháp đã khóa | P@5 | P@10 | P@20 |
 | --- | ---: | ---: | ---: |
-| V1 Class Search · primary | 0.80 | 0.70 | 0.60 |
+| V1 Class Search · phương pháp chính | 0.80 | 0.70 | 0.60 |
 | V2 CLIP Original | 0.00 | [0.20, 0.30] | [0.15, 0.25] |
 | V3 Spatial Search | 0.60 | 0.40 | [0.60, 0.65] |
 | V4 Original Hybrid | 0.80 | 0.70 | 0.70 |
 | Prompt 4 · Optimized CLIP | [0.40, 0.60] | [0.50, 0.60] | [0.35, 0.40] |
 | Hybrid 1 · Class + Spatial | 0.80 | **0.80** | **0.75** |
 
-## A–D · Comparing the locked methods
+## A–D · So sánh các phương pháp đã khóa
 
-Each cell gives the absolute change in percentage points, followed by the relative change in parentheses. The arrow indicates which method is the baseline.
+Mỗi ô ghi thay đổi tuyệt đối theo điểm phần trăm, theo sau là thay đổi tương đối trong ngoặc đơn. Mũi tên chỉ rõ phương pháp làm Baseline đối chứng.
 
-| Contrast | P@5 | P@10 | P@20 |
+| Phép đối chứng | P@5 | P@10 | P@20 |
 | --- | ---: | ---: | ---: |
 | A · V1 → Hybrid 1 | 0 (0%) | +10 (+14.29%) | +15 (+25%) |
 | B · V2 → Prompt 4 | [+40, +60] (undefined) | [+20, +40] ([+66.67%, +200%]) | [+10, +25] ([+40%, +166.67%]) |
 | C · V4 → Hybrid 1 | 0 (0%) | +10 (+14.29%) | +5 (+7.14%) |
 | D · V1 → V3 | −20 (−25%) | −30 (−42.86%) | [0, +5] ([0%, +8.33%]) |
 
-**A.** Both methods find four positives in the first five, although only three image IDs overlap. At K=20, Hybrid 1 gains three confirmed positives. Its 0.75 spatial term rewards box proximity and overlap. Its 0.25 class term also uses a geometric mean of confidences for a pair, while V1 sorts by class-presence tier and the weaker class confidence. The observed gain measures the practical effect of this combined configuration. [Baseline comparison](charts/02_class_and_spatial.png)
+**A.** Cả hai phương pháp đều tìm được 4 ảnh Positive trong 5 vị trí đầu, dù chỉ trùng nhau 3 image ID. Tại `K=20`, Hybrid 1 tăng thêm 3 ảnh Positive xác nhận: thành phần không gian trọng số `0.75` thưởng cho độ gần và giao nhau giữa các Bounding Box, còn thành phần lớp `0.25` dùng trung bình nhân độ tin cậy cho từng cặp; trong khi V1 sắp xếp theo tầng hiện diện lớp và độ tin cậy lớp nhỏ hơn. Mức tăng quan sát được đo lường hiệu quả thực tế của cấu hình kết hợp này. [So sánh Baseline và Hybrid 1](charts/02_class_and_spatial.png)
 
-**B.** With GELU, the same image vectors and cosine scoring, changing “A person next to a car” to “A street scene with a person beside a car.” raises the Combined bounds at every K. Relative P@5 improvement is undefined because original V2 has zero confirmed or uncertain hits in its first five. On Wikimedia alone at K=20, Prompt 4 reaches 0.35 against [0.35, 0.40] for original V2. The Combined gain need not hold at every cutoff within a source. [Prompt comparison](charts/05_prompt_engineering.png)
+**B.** Với hàm kích hoạt GELU, cùng tập vector ảnh và phép đo cosine, việc đổi prompt từ “A person next to a car” sang “A street scene with a person beside a car.” giúp tăng cận Precision trên Combined ở mọi mốc `K`. Cải thiện tương đối tại `P@5` không xác định do V2 gốc có 0 ảnh đúng hoặc `Uncertain` trong Top-5. Riêng trên Wikimedia tại `K=20`, Prompt 4 đạt `0.35` so với `[0.35, 0.40]` của V2 gốc, cho thấy mức cải thiện chung không nhất thiết giữ nguyên ở mọi mốc cắt trong từng nguồn riêng lẻ. [So sánh ảnh hưởng của Prompt](charts/05_prompt_engineering.png)
 
-**C.** The weights in CLIP / class / spatial order change from 0.45 / 0.20 / 0.35 in V4 to 0.00 / 0.25 / 0.75 in Hybrid 1. All three coefficients change together. This comparison cannot identify the contribution of removing CLIP alone.
+**C.** Bộ trọng số theo thứ tự `CLIP / class / spatial` thay đổi từ `0.45 / 0.20 / 0.35` ở V4 sang `0.00 / 0.25 / 0.75` ở Hybrid 1. Vì cả ba hệ số thay đổi đồng thời nên phép đối chứng này không tách riêng được đóng góp của việc loại bỏ CLIP.
 
-**D.** V3 places three fewer confirmed positives than V1 in the first ten, giving 4/10 versus 7/10. At K=20 both recover twelve confirmed positives, and V3 has one unresolved entry. The within-source comparison below shows how the ordering changes by source. [Six-method figure](charts/01_candidate_precision.png)
+**D.** V3 đưa ít hơn V1 ba ảnh Positive xác nhận trong Top-10 (`4/10` so với `7/10`). Tại `K=20` cả hai cùng đạt 12 ảnh Positive xác nhận và V3 có thêm một mẫu chưa ngã ngũ. So sánh theo từng nguồn dưới đây cho thấy thứ tự xếp hạng thay đổi rõ rệt theo nguồn dữ liệu. [Biểu đồ 6 phương pháp](charts/01_candidate_precision.png)
 
-## E · Development and candidate
+## E · Development và Candidate
 
-The table gives Combined candidate minus development precision in percentage points. It compares the same method at the same K on two disjoint splits. Development contributed to method selection. Candidate is the subsequent evaluation.
+Bảng dưới đây cho biết Precision trên Combined Candidate trừ đi Precision trên Development (tính theo điểm phần trăm), so sánh cùng một phương pháp tại cùng mốc `K` trên hai tập tách biệt. Development phục vụ tinh chỉnh và chọn phương pháp; Candidate là đánh giá độc lập sau khi khóa tham số.
 
-| Method | Δ P@5 | Δ P@10 | Δ P@20 |
+| Phương pháp | Δ P@5 | Δ P@10 | Δ P@20 |
 | --- | ---: | ---: | ---: |
 | V1 Class | 0 | [−20, −10] | [+5, +10] |
 | V2 CLIP | 0 | [+10, +20] | [−5, +15] |
@@ -63,35 +63,35 @@ The table gives Combined candidate minus development precision in percentage poi
 | Prompt 4 | [−60, −20] | [−20, +10] | [−15, +5] |
 | Hybrid 1 | [0, +20] | [−10, 0] | [+20, +25] |
 
-V1 reproduces its development P@5 of 0.80. V3 falls from [0.80, 0.90] to 0.40 at P@10. Hybrid 1 retrieves 15 positives at candidate K=20, compared with a development range of 10–11. Split size, source composition near the top, and the available relevant scenes differ. These measurements describe transfer to this particular candidate collection. [Development and candidate figure](charts/04_development_candidate.png)
+V1 tái lập đúng `P@5 = 0.80` của Development. V3 giảm từ `[0.80, 0.90]` xuống `0.40` tại `P@10`. Hybrid 1 truy hồi 15 ảnh Positive ở `K=20` trên Candidate so với khoảng `10–11` trên Development. Sự khác biệt về kích thước tập, phân bố nguồn ở top đầu và tỷ lệ cảnh phù hợp góp phần tạo nên biến động chuyển giao sang bộ Candidate này. [Biểu đồ Development và Candidate](charts/04_development_candidate.png)
 
-## Cross-domain results
+## Kết quả xuyên miền (Cross-domain)
 
-| Split and source | Images | Positive | Negative | Uncertain | Outside Scope | Pending |
+| Tập & Nguồn | Số ảnh | Positive | Negative | Uncertain | Outside Scope | Pending |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Development · BDD100K | 20 | 0 | 20 | 0 | 0 | 0 |
 | Development · Wikimedia | 20 | 13 | 2 | 4 | 1 | 0 |
 | Candidate · BDD100K | 80 | 9 | 31 | 4 | 0 | 36 |
 | Candidate · Wikimedia | 80 | 23 | 21 | 1 | 0 | 35 |
 
-| Candidate method | BDD100K P@5 / P@10 / P@20 | Wikimedia P@5 / P@10 / P@20 |
+| Phương pháp Candidate | BDD100K P@5 / P@10 / P@20 | Wikimedia P@5 / P@10 / P@20 |
 | --- | --- | --- |
 | V1 Class | 0.40 / 0.40 / 0.35 | 0.80 / 0.60 / 0.65 |
 | V3 Spatial | 0.80 / 0.90 / 0.45 | 0.40 / 0.50 / [0.50, 0.55] |
 | Hybrid 1 | 0.80 / 0.80 / 0.45 | 0.80 / 0.80 / 0.70 |
 
-The within-source figures preserve the order of each frozen ranking after filtering. At K=10, V3 finds nine confirmed positives in BDD100K and five in Wikimedia. V1 finds four and six respectively. The Combined Top-10 is a separate list drawn from both sources, so averaging within-source precision would answer a different question. [All six methods across the three scopes](charts/03_cross_domain.png)
+Các số liệu trong từng nguồn giữ nguyên thứ tự xếp hạng đóng băng sau khi lọc theo nguồn. Tại `K=10`, V3 tìm thấy 9 ảnh Positive xác nhận ở BDD100K và 5 ở Wikimedia; V1 tìm thấy lần lượt 4 và 6 ảnh. Top-10 Combined là một danh sách riêng chọn từ cả hai nguồn nên việc lấy trung bình Precision từng nguồn sẽ trả lời một câu hỏi khác. [Tất cả 6 phương pháp trên 3 phạm vi](charts/03_cross_domain.png)
 
-All development positives came from Wikimedia. Candidate review found positives in both sources. The observed 9/44 and 23/45 proportions describe only the reviewed portion of each source. Membership depends on retrieval by at least one method. The 89 pooled judgments support these methods’ Top-K precision, while prevalence over all 160, recall, and mAP require additional ground truth. The selected BDD examples include windshield views with a distant intersection or traffic ahead. The Wikimedia examples include roadside views across a barrier and a close view of a rider next to a car. These observations illustrate differences in framing. The study does not isolate camera viewpoint or source as a cause of the performance difference. [Reviewed image evidence](error_analysis.md)
+Toàn bộ ảnh Positive của Development đều đến từ Wikimedia, trong khi đánh giá Candidate tìm thấy ảnh Positive ở cả hai nguồn. Tỷ lệ `9/44` và `23/45` chỉ mô tả phần đã được đánh giá của mỗi nguồn vì danh sách này phụ thuộc vào việc có ít nhất một phương pháp đưa vào Top-20. 89 nhãn gộp đủ để tính Precision@K của các phương pháp này, còn tỷ lệ xuất hiện thực tế trên toàn bộ 160 ảnh, `Recall@K` và `mAP` đòi hỏi nhãn cho cả kho. Các ví dụ BDD được chọn thường có góc kính lái hướng tới giao lộ xa hoặc dòng xe phía trước; các ví dụ Wikimedia có góc nhìn ven đường qua hàng rào hoặc cận cảnh người lái xe cạnh ô tô. Điều này phản ánh sự khác nhau về khung hình nhưng nghiên cứu chưa cô lập góc máy hay nguồn làm nguyên nhân duy nhất gây chênh lệch hiệu năng. [Bằng chứng các ca đã kiểm](error_analysis.md)
 
-## F · GELU and QuickGELU on development
+## F · GELU và QuickGELU trên Development
 
-The Phase 4.3 paired audit encoded the same 40 images and fixed text with the same OpenAI checkpoint, preprocessing and tokenizer. Both towers used the activation under test. Phase 5 reads the archived rankings and checks the reported precision from the development decisions.
+Kiểm định ghép cặp Phase 4.3 mã hóa cùng 40 ảnh và văn bản cố định với cùng checkpoint OpenAI, bước tiền xử lý và tokenizer; cả hai nhánh đều dùng cùng hàm kích hoạt thử nghiệm. Phase 5 đọc lại các bảng xếp hạng lưu trữ và đối chiếu Precision từ các quyết định trên Development.
 
-| Method | GELU P@10 | QuickGELU P@10 | Paired change | Shared Top-10 | Positions changed / 40 |
+| Phương pháp | GELU P@10 | QuickGELU P@10 | Thay đổi ghép cặp | Top-10 chung | Vị trí đổi / 40 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | V2 CLIP | 0.10 | 0.00 | −10 pp | 8/10 | 37/40 |
 | Prompt 4 | [0.50, 0.70] | [0.60, 0.80] | +10 pp | 7/10 | 34/40 |
 | V4 Hybrid | [0.70, 0.80] | [0.60, 0.70] | −10 pp | 9/10 | 29/40 |
 
-QuickGELU matches the checkpoint’s training architecture. Its observed effect at K=10 depends on the prompt and method. The locked candidate CLIP controls use the GELU cache. Candidate performance with QuickGELU is unmeasured. [All three cutoffs](charts/06_activation.png) · [Technical audit](../optimization/technical_audit.md)
+`QuickGELU` khớp với kiến trúc huấn luyện gốc của checkpoint; tác động quan sát được tại `K=10` phụ thuộc vào từng prompt và phương pháp. Các cấu hình đối chứng CLIP đã khóa trên Candidate sử dụng cache `GELU`, do đó hiệu năng Candidate với `QuickGELU` chưa được đo đạc. [Cả ba mốc cắt K](charts/06_activation.png) · [Kiểm định kỹ thuật](../optimization/technical_audit.md)

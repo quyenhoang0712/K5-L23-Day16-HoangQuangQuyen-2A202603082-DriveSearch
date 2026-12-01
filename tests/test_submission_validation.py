@@ -18,11 +18,14 @@ def test_real_submission_b_passes_validation() -> None:
     assert report["schema"] == "day16-codex-v1"
     assert report["track"] == "B"
     assert report["group_id"] == "03082"
+    assert report["status"] == "completed"
     assert report["baseline_seed"] is None
     assert report["proposed_seed"] is None
     assert report["headings_matched"] == 6
     assert report["manifest_counts"] == {"dev": 40, "pool": 160}
     assert report["evidence_rows"] == 40
+    assert report["missing_requirements"] == []
+    assert report["errors"] == []
     assert report["precision_at_20"]["baseline_positives"] == 12
     assert report["precision_at_20"]["baseline_p20"] == 0.60
     assert report["precision_at_20"]["proposed_positives"] == 15

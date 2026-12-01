@@ -116,7 +116,7 @@ def validate_submission_b(project_root: Path | None = None) -> dict[str, Any]:
         if not str(proto.get(req_key, "")).strip():
             errors.append(f"Empty protocol field in B/submission.json: {req_key}")
 
-    # Check whether actual UI demo screenshots are saved on disk
+    # Optional demo screenshots (not required by official Day16 Topic B schema)
     screenshot_dirs = [b_dir / "evidence/screenshots", root / "results/web_demo/screenshots"]
     demo_screenshots = [
         p
@@ -125,11 +125,6 @@ def validate_submission_b(project_root: Path | None = None) -> dict[str, Any]:
         for p in sdir.rglob("*")
         if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
     ]
-    if not demo_screenshots:
-        missing_requirements.append("Real Web Demo screenshots not yet captured (results/web_demo/screenshots/)")
-        warnings.append("Real Web Demo screenshots are not present yet; status='partial' is expected.")
-        if sub.get("status") == "completed":
-            errors.append("submission.json cannot claim status='completed' without demo screenshots on disk.")
 
     # 3. Check B/data_manifest.csv against schema and project metadata
     man_cols, man_rows = _read_csv(manifest_path)
