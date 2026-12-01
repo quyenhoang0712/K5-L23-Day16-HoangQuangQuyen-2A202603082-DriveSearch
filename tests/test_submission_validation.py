@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import shutil
 from pathlib import Path
 
@@ -16,6 +17,10 @@ def test_real_submission_b_passes_validation() -> None:
     assert report["passed"] is True, f"Submission validation failed: {report['errors']}"
     assert report["schema"] == "day16-codex-v1"
     assert report["track"] == "B"
+    assert report["group_id"] == "03082"
+    assert report["baseline_seed"] is None
+    assert report["proposed_seed"] is None
+    assert report["headings_matched"] == 6
     assert report["manifest_counts"] == {"dev": 40, "pool": 160}
     assert report["evidence_rows"] == 40
     assert report["precision_at_20"]["baseline_positives"] == 12
@@ -25,7 +30,6 @@ def test_real_submission_b_passes_validation() -> None:
 
 
 def test_submission_validator_rejects_inconsistent_verified_label(tmp_path: Path) -> None:
-    # Copy minimal required files into tmp_path
     shutil.copytree(ROOT / "B", tmp_path / "B")
     shutil.copytree(ROOT / "data/metadata", tmp_path / "data/metadata")
     shutil.copytree(ROOT / "results/candidate", tmp_path / "results/candidate")
@@ -43,3 +47,25 @@ def test_submission_validator_rejects_inconsistent_verified_label(tmp_path: Path
     rep = validate_submission_b(project_root=tmp_path)
     assert rep["passed"] is False
     assert any("mismatch" in e.lower() or "inconsistent" in e.lower() for e in rep["errors"])
+
+
+def test_submission_validator_requires_null_method_seeds_and_all_headings(tmp_path: Path) -> None:
+    shutil.copytree(ROOT / "B", tmp_path / "B")
+    shutil.copytree(ROOT / "data/metadata", tmp_path / "data/metadata")
+    shutil.copytree(ROOT / "results/candidate", tmp_path / "results/candidate")
+
+    sub_path = tmp_path / "B/submission.json"
+    sub = json.loads(sub_path.read_text(encoding="utf-8"))
+    sub["protocol"]["baseline"]["seed"] = 82
+    sub_path.write_text(json.dumps(sub, indent=2), encoding="utf-8")
+
+    b_readme = tmp_path / "B/README.md"
+    b_readme.write_text(
+        b_readme.read_text(encoding="utf-8").replace("## 6. Demo và đóng góp", "## Removed Heading"),
+        encoding="utf-8",
+    )
+
+    rep = validate_submission_b(project_root=tmp_path)
+    assert rep["passed"] is False
+    assert any("null" in e.lower() for e in rep["errors"])
+    assert any("Demo và đóng góp" in e for e in rep["errors"])

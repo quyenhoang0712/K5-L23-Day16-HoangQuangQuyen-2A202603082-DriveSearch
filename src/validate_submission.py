@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -12,13 +13,13 @@ from src.prepare_submission_b import MANIFEST_COLUMNS, SELECTED_COLUMNS
 
 ROOT = Path(__file__).resolve().parents[1]
 
-REQUIRED_REPORT_HEADINGS = [
-    "### Vấn đề và nghiên cứu",
-    "### Dữ liệu và quyền sử dụng",
-    "### Cài đặt và chạy lại",
-    "### Đối chứng và kết quả",
-    "### Phân tích lỗi và bước tiếp theo",
-    "### Demo và đóng góp",
+REQUIRED_REPORT_TOPICS = [
+    "Vấn đề và nghiên cứu",
+    "Dữ liệu và quyền sử dụng",
+    "Cài đặt và chạy lại",
+    "Đối chứng và kết quả",
+    "Phân tích lỗi và bước tiếp theo",
+    "Demo và đóng góp",
 ]
 
 VALID_RIGHTS_STATUS = {"allowed", "review", "blocked"}
@@ -33,12 +34,25 @@ def _read_csv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
         return cols, list(reader)
 
 
+def _match_report_headings(readme_text: str) -> tuple[list[str], list[str]]:
+    """Match numbered (`## 1. ...`) or unnumbered (`### ...`) Markdown headings cleanly."""
+    matched: list[str] = []
+    missing: list[str] = []
+    for topic in REQUIRED_REPORT_TOPICS:
+        pattern = re.compile(rf"(?m)^#{{2,3}}\s+(?:\d+\.\s*)?{re.escape(topic)}\s*$")
+        if pattern.search(readme_text):
+            matched.append(topic)
+        else:
+            missing.append(topic)
+    return matched, missing
+
+
 def validate_submission_b(project_root: Path | None = None) -> dict[str, Any]:
-    """Validate `B/` schema, manifest integrity, Top-20 evidence parity, and repo hygiene."""
+    """Validate `B/` schema, manifest integrity, Top-20 evidence parity, and demo readiness."""
     root = (project_root or ROOT).resolve()
     errors: list[str] = []
     warnings: list[str] = []
-    missing_group_fields: list[str] = []
+    missing_requirements: list[str] = []
 
     b_dir = root / "B"
     readme_path = b_dir / "README.md"
@@ -53,11 +67,14 @@ def validate_submission_b(project_root: Path | None = None) -> dict[str, Any]:
     if errors:
         return {"passed": False, "errors": errors, "warnings": warnings}
 
-    # 1. Check B/README.md preserves the report framework
+    # 1. Check B/README.md preserves all 6 report sections (numbered or unnumbered) & group_id
     readme_text = readme_path.read_text(encoding="utf-8")
-    for heading in REQUIRED_REPORT_HEADINGS:
-        if heading not in readme_text:
-            errors.append(f"Missing required report framework heading in B/README.md: {heading}")
+    matched_headings, missing_headings = _match_report_headings(readme_text)
+    for topic in missing_headings:
+        errors.append(f"Missing required report section heading in B/README.md: {topic}")
+
+    if "evidence/selected.csv" not in readme_text:
+        errors.append("B/README.md must reference evidence/selected.csv")
 
     # 2. Check B/submission.json
     sub = json.loads(sub_path.read_text(encoding="utf-8"))
@@ -68,23 +85,51 @@ def validate_submission_b(project_root: Path | None = None) -> dict[str, Any]:
     if sub.get("status") not in {"draft", "partial", "completed"}:
         errors.append(f"Invalid status in B/submission.json: {sub.get('status')!r}")
 
-    if not str(sub.get("group_id", "")).strip():
-        missing_group_fields.append("B/submission.json: group_id (awaiting group ID)")
-        warnings.append("group_id in B/submission.json is still empty.")
-    if sub.get("status") != "completed":
-        missing_group_fields.append("B/submission.json: status is not 'completed' (awaiting teammate report)")
-        warnings.append(f"B/submission.json status is {sub.get('status')!r} (awaiting teammate report).")
+    group_id = str(sub.get("group_id", "")).strip()
+    if not group_id:
+        missing_requirements.append("B/submission.json: group_id is empty")
+        errors.append("Missing group_id in B/submission.json")
+    else:
+        group_pattern = re.compile(rf"\*\*Mã nhóm:\*\*\s*{re.escape(group_id)}\b")
+        if not group_pattern.search(readme_text):
+            errors.append(f"B/README.md group_id does not match B/submission.json ({group_id!r})")
 
     proto = sub.get("protocol", {})
     if proto.get("k") != 20:
         errors.append(f"Expected protocol.k == 20, got {proto.get('k')!r}")
     if proto.get("evaluation_unit") != "image":
         errors.append(f"Expected evaluation_unit == 'image', got {proto.get('evaluation_unit')!r}")
-    if proto.get("baseline", {}).get("seed") != 82 or proto.get("proposed", {}).get("seed") != 82:
-        errors.append("Expected baseline.seed == 82 and proposed.seed == 82")
+
+    baseline_seed = proto.get("baseline", {}).get("seed", "__MISSING__")
+    proposed_seed = proto.get("proposed", {}).get("seed", "__MISSING__")
+    if baseline_seed is not None or proposed_seed is not None:
+        errors.append(
+            "Expected baseline.seed and proposed.seed to be null for deterministic ranking methods, "
+            f"got baseline={baseline_seed!r}, proposed={proposed_seed!r}"
+        )
+
+    split_rule = str(proto.get("split_rule", ""))
+    if "82" not in split_rule:
+        errors.append("Dataset split seed 82 must be preserved in protocol.split_rule")
+
     for req_key in ("pool", "split_rule", "verification_rule", "scenario"):
         if not str(proto.get(req_key, "")).strip():
             errors.append(f"Empty protocol field in B/submission.json: {req_key}")
+
+    # Check whether actual UI demo screenshots are saved on disk
+    screenshot_dirs = [b_dir / "evidence/screenshots", root / "results/web_demo/screenshots"]
+    demo_screenshots = [
+        p
+        for sdir in screenshot_dirs
+        if sdir.is_dir()
+        for p in sdir.rglob("*")
+        if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
+    ]
+    if not demo_screenshots:
+        missing_requirements.append("Real Web Demo screenshots not yet captured (results/web_demo/screenshots/)")
+        warnings.append("Real Web Demo screenshots are not present yet; status='partial' is expected.")
+        if sub.get("status") == "completed":
+            errors.append("submission.json cannot claim status='completed' without demo screenshots on disk.")
 
     # 3. Check B/data_manifest.csv against schema and project metadata
     man_cols, man_rows = _read_csv(manifest_path)
@@ -123,7 +168,6 @@ def validate_submission_b(project_root: Path | None = None) -> dict[str, Any]:
     if group_overlap:
         errors.append(f"Group ID overlap between dev and pool: {sorted(group_overlap)}")
 
-    # Verify checksum parity against data/metadata/manifest.csv
     _, proj_man_rows = _read_csv(root / "data/metadata/manifest.csv")
     proj_by_id = {r["image_id"]: r for r in proj_man_rows}
     if set(man_by_id) != set(proj_by_id):
@@ -197,7 +241,7 @@ def validate_submission_b(project_root: Path | None = None) -> dict[str, Any]:
     if precision_counts.get("proposed") != h1_p20["positives"]:
         errors.append(f"Proposed positives mismatch: {precision_counts.get('proposed')} != {h1_p20['positives']}")
 
-    # Verify against private candidate_review.csv if present locally
+    # Verify against local private candidate_review.csv if present
     priv_csv = root / "evaluation/private/candidate_review.csv"
     if priv_csv.is_file():
         _, priv_rows = _read_csv(priv_csv)
@@ -215,16 +259,21 @@ def validate_submission_b(project_root: Path | None = None) -> dict[str, Any]:
         "passed": len(errors) == 0,
         "schema": sub.get("schema"),
         "track": sub.get("track"),
+        "group_id": group_id,
         "status": sub.get("status"),
+        "baseline_seed": baseline_seed,
+        "proposed_seed": proposed_seed,
+        "headings_matched": len(matched_headings),
         "manifest_counts": role_counts,
         "evidence_rows": len(sel_rows),
+        "demo_screenshots_count": len(demo_screenshots),
         "precision_at_20": {
             "baseline_positives": precision_counts.get("baseline"),
             "baseline_p20": (precision_counts.get("baseline", 0) / 20),
             "proposed_positives": precision_counts.get("proposed"),
             "proposed_p20": (precision_counts.get("proposed", 0) / 20),
         },
-        "missing_group_fields": missing_group_fields,
+        "missing_requirements": missing_requirements,
         "errors": errors,
         "warnings": warnings,
     }

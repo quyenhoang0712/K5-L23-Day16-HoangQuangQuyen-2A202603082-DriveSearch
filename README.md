@@ -2,8 +2,8 @@
 
 **Lab AI20K L2-L3 Day 16 — Topic B:** *Tìm tình huống hiếm từ mô tả bằng ngôn ngữ tự nhiên* (Semantic Image Retrieval in Traffic Contexts).
 
-- **Author:** Hoàng Quảng Quyền · **MSHV:** `2A202603082` · **GitHub:** [`quyenhoang0712`](https://github.com/quyenhoang0712)
-- **Role:** Phát triển dự án, kiểm tra thực nghiệm, đối chiếu nhãn đánh giá và xác nhận kết quả cuối cùng.
+- **Group:** `03082` · **Members (3):** Hoàng Quảng Quyền (`2A202603082`), Hồ Đăng Mạnh (`2A202603092`), Phạm Gia Bách (`2A202603085`) · **GitHub:** [`quyenhoang0712`](https://github.com/quyenhoang0712)
+- **Official Topic B Submission Report:** **[B/README.md — Báo cáo nộp bài Đề B (Nhóm 03082)](B/README.md)** · [B/submission.json](B/submission.json) · [B/data_manifest.csv](B/data_manifest.csv) · [B/evidence/selected.csv](B/evidence/selected.csv)
 
 The query is **“A person next to a car”** (“Người ở cạnh ô tô”). V1 Class Search won the preregistered selection on 40 development images and is the locked primary. On 160 candidates, V1 achieved **0.80 / 0.70 / 0.60** at P@5 / P@10 / P@20. Hybrid 1 achieved **0.80 / 0.80 / 0.75**, the highest observed Combined result under the same ordering rule. The candidate evaluation covers the 89 images retrieved into the cross-domain review pool (`HUMAN_VERIFIED` final confirmation by **Hoàng Quảng Quyền**, with 71 unpooled candidates preserved as `Pending`). [Engineering Report](REPORT.md) · [Phase 5 Ablation Report](results/ablation/ablation_report.md) · [Web Demo Guide](DEMO_GUIDE.md)
 
@@ -20,9 +20,9 @@ The query is **“A person next to a car”** (“Người ở cạnh ô tô”)
 
 ```text
 Day16-DriveSearch/
-├── B/                             # Official Day16 Topic B submission folder (schema day16-codex-v1)
-│   ├── README.md                  # Topic B submission & report template (awaiting report fill-in)
-│   ├── submission.json            # Experiment protocol (baseline V1 vs proposed Hybrid 1, K=20, seed=82)
+├── B/                             # Official Day16 Topic B submission folder (schema day16-codex-v1, Group 03082)
+│   ├── README.md                  # Full Topic B group report (Nhóm 03082 · 3 thành viên)
+│   ├── submission.json            # Experiment protocol (baseline V1 & proposed Hybrid 1 seed=null; split seed=82, K=20)
 │   ├── data_manifest.csv          # 200 verified image records (40 dev / 160 pool, SHA-256 & rights)
 │   └── evidence/selected.csv      # 40 verified Top-20 evidence rows (baseline=12/20, proposed=15/20)
 ├── configs/

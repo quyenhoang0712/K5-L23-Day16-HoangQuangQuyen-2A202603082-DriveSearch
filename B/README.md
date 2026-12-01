@@ -6,7 +6,7 @@
 
 **Lớp:** K5-L23
 
-**Mã nhóm:** [03082]
+**Mã nhóm:** 03082
 
 **Tên dự án:** DriveSearch – Semantic Traffic Scenario Retrieval using CLIP, YOLO and Spatial Reasoning.
 
@@ -613,6 +613,9 @@ Các kết quả hiện tại mang tính thực nghiệm mô tả, chưa chứng
 
 ### 4.9. Minh chứng thực nghiệm
 
+- [evidence/selected.csv](evidence/selected.csv) (40 dòng Top-20: `baseline` V1 và `proposed` Hybrid 1)
+- [data_manifest.csv](data_manifest.csv) (200 mẫu: 40 `dev` và 160 `pool`)
+- [submission.json](submission.json)
 - `results/candidate/candidate_metrics.json`
 - `results/candidate/ranking_v1.csv`
 - `results/candidate/ranking_hybrid_1.csv`
@@ -620,7 +623,7 @@ Các kết quả hiện tại mang tính thực nghiệm mô tả, chưa chứng
 - `results/ablation/error_analysis.md`
 - `configs/search_locked.yaml`
 
-Bảng `evidence/selected.csv` của bài nộp cần chứa 20 kết quả V1 và 20 kết quả Hybrid 1, đối chiếu với nhãn xác minh chính thức của nhóm.
+Bảng [evidence/selected.csv](evidence/selected.csv) của bài nộp chứa đầy đủ 20 kết quả V1 (`12/20 = 60%`) và 20 kết quả Hybrid 1 (`15/20 = 75%`), đối chiếu trực tiếp với nhãn xác minh chính thức của nhóm.
 
 ---
 
