@@ -4,14 +4,25 @@ venv/
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 
-# OS / Editor
+# OS / Editor / Temporary files & logs
 .DS_Store
 *.swp
 *.swo
+*.tmp
+*.temp
+*.bak
+*.orig
+*.log
+logs/
+tmp/
+.env
+.env.*
+!.env.example
 .vscode/
 .idea/
 
@@ -26,6 +37,7 @@ data/staging/
 data/quarantine/
 data/cache/
 *.zip
+*.tar
 *.tar.gz
 
 # Backups (DO NOT push backups to GitHub)
@@ -36,6 +48,8 @@ backups/
 *.pth
 *.onnx
 *.safetensors
+*.bin
+*.ckpt
 
 # Private ground-truth annotations (DO NOT expose or push to GitHub)
 evaluation/private/*
@@ -45,7 +59,10 @@ evaluation/private/*
 evaluation/development_review.csv*
 results/**/contact_sheets/
 
-# Local application build and screenshots containing dataset imagery
+# Local application build, caches, and screenshots containing dataset imagery
+node_modules/
 frontend/node_modules/
 frontend/dist/
+frontend/.vite/
+.vite/
 results/web_demo/screenshots/

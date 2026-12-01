@@ -6,7 +6,7 @@
 
 ## 1. Quick Start
 
-Run the unified launcher script from the project root (`~/Desktop/Day16-DriveSearch`):
+Run the unified launcher script from the `Day16-DriveSearch` project root:
 
 ```bash
 bash scripts/run_demo.sh
@@ -82,3 +82,12 @@ HF_HUB_OFFLINE=1 .venv/bin/python -m src.validate_features
 HF_HUB_OFFLINE=1 .venv/bin/python -m src.validate_search
 HF_HUB_OFFLINE=1 .venv/bin/python -m src.validate_candidate --config configs/search_locked.yaml
 ```
+
+---
+
+## 4. Author & Acknowledgements
+
+- **Project:** DriveSearch (`Day16-DriveSearch`)
+- **Author:** Hoàng Quảng Quyền (`MSHV: 2A202603082` · GitHub: [`quyenhoang0712`](https://github.com/quyenhoang0712))
+- **Role:** Project development, experimental verification, qualitative review confirmation (`HUMAN_VERIFIED`), and end-to-end demo integration.
+- **Vision Models & Tools:** Offline `YOLO11n` detections (`1,735` boxes) and `CLIP ViT-B/32` (`open_clip`) features; AI coding/multimodal support tools were used during engineering and pre-screening workflows with final verification and confirmation by the author.

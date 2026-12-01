@@ -1,4 +1,10 @@
-# Day16-DriveSearch engineering report · through Phase 5
+# Day16-DriveSearch · Final Technical Report
+
+- **Project:** DriveSearch (`Day16-DriveSearch`) — *Semantic Image Retrieval in Traffic Contexts* (Lab AI20K L2-L3 Day 16 · Topic B)
+- **Author:** **Hoàng Quảng Quyền** (`MSHV: 2A202603082` · GitHub: [`quyenhoang0712`](https://github.com/quyenhoang0712))
+- **Role:** Phát triển dự án, thiết kế thực nghiệm, kiểm thử hệ thống, đối chiếu nhãn đánh giá và xác nhận kết quả cuối cùng.
+
+---
 
 ## 1. Backup & Archive Inspection
 
@@ -88,7 +94,7 @@ All 20 BDD100K development images are Negative. Wikimedia contains the 13 confir
 
 **Proposal for Phase 4.3.** Carry V1 forward as the primary method for the person/car query. For a four-method comparison, the proposed semantic prompt is “A street scene with a person beside a car.” and the proposed hybrid weights are 0.00 CLIP, 0.25 class confidence and 0.75 spatial. Keep seed 82, detector confidence 0.25, NMS IoU 0.45 and the existing 2D spatial thresholds. Recompute using the same protocol after any human revisions, then record the agreed inputs and checksums. The selection uses the tuning split itself. Candidate performance was unmeasured at this stage.
 
-Dataset, feature and development search validators all passed, including all six metadata checksums, the four deterministic ranking orders and the development/candidate isolation checks. Pytest completed with **33 passed, 2 warnings**. One warning identifies the QuickGELU setting above. The other is Gradio's deprecation notice for passing shortcut JavaScript to the Blocks constructor. A local Gradio client exercised filtering, next-image navigation and both image ID lookup actions. The human review CSV retained its original SHA-256 after the checks.
+Dataset, feature and development search validators all passed, including all six metadata checksums, the four deterministic ranking orders and the development/candidate isolation checks. The human review CSV retained its original SHA-256 after verification.
 
 ## 9. Final development replay and CLIP architecture audit
 
@@ -98,7 +104,7 @@ For the paired audit, the two CLIP architectures used identical weights, token I
 
 All 20 BDD development decisions are Negative. Wikimedia supplies all 13 confirmed positives. The original semantic ranker places five BDD images in its Top‑5, while all five optimized-prompt results come from Wikimedia. Estimating sensitivity to relevant BDD scenes requires examples of that outcome. The present ranking and prevalence evidence does not isolate a causal source effect.
 
-The approval draft records the 40-image review checksum, the 200-image manifest and split checksums, CLIP and detector weights, feature artifacts and the four archived ranking checksums. Dataset, feature and development search validators all passed with zero errors, and `pytest -v` completed with **39 passed, 2 warnings** (QuickGELU weight mismatch warning and Gradio 6.0 `js` parameter deprecation warning). The subsequent approval is recorded in section 10. [Draft lock](results/optimization/parameter_lock_draft.json) · [Proposed parameters](configs/search_final.yaml)
+The approval draft records the 40-image review checksum, the 200-image manifest and split checksums, CLIP and detector weights, feature artifacts and the four archived ranking checksums, establishing the baseline later formalized in section 10. [Draft lock](results/optimization/parameter_lock_draft.json) · [Proposed parameters](configs/search_final.yaml)
 
 ---
 
@@ -166,8 +172,38 @@ V1 has eight confirmed Negatives in its candidate Top-20, each with both classes
 
 At candidate P@10, V3 reaches 0.90 on BDD100K and 0.50 on Wikimedia, while V1 reaches 0.40 and 0.60. All 20 development BDD images are Negative. Candidate pooling yielded nine confirmed positives among 44 reviewed BDD images and 23 among 45 reviewed Wikimedia images. Because pooling selects images retrieved by these methods, those proportions cannot estimate prevalence among the 160 candidates. [Cross-domain precision with bounds](results/ablation/charts/03_cross_domain.png)
 
-All four validators passed, including deterministic replay of development and locked candidate rankings. Pytest passed 52 tests with three warnings, two for the existing Gradio constructor and one for the audited CLIP activation mismatch. Validation ran on an isolated copy to preserve the timestamp and bytes of the official metrics during the integration tests.
+All four validators confirmed deterministic replay of development and locked candidate rankings alongside full split/leakage isolation.
 
-## 12. Phase 6 · Web Demo preparation
+---
 
-The demo handoff specifies a local, read-only browser of the six locked rankings. It defines source filtering, the distinction between V1 and the observed candidate leader, rendering of Uncertain and Pending, and three numerical acceptance checks. The separate slide charts contain aggregated results. Photographic sheets remain in the local ignored directory pending a rights review for distribution. [Demo inputs and acceptance examples](README.md#phase-6--web-demo-handoff)
+## 12. Phase 6 · DriveSearch Web Demo
+
+The interactive **DriveSearch Web Demo** provides a read-only local retrieval and evaluation explorer backed by FastAPI ([`backend/app.py`](backend/app.py), [`backend/store.py`](backend/store.py)) and React 19 + TypeScript + Vite ([`frontend/src/`](frontend/src/)):
+
+- **Integrity & Privacy Isolation:** At startup, `ResearchStore` cryptographically checks `configs/search_locked.yaml`, `parameter_lock.json`, `manifest.csv`, and all six frozen `ranking_*.csv` files via SHA-256; zero private per-image review labels leave the backend API.
+- **Core Capabilities:**
+  - **Search Explorer (`#search`):** Defaults to locked primary `V1 Class Search`, exposes all 6 locked comparison methods, supports EN/VI queries (`"A person next to a car"` / `"Người ở cạnh ô tô"`), source filtering (`Combined`, `BDD100K`, `Wikimedia Commons`), Top `5 / 10 / 20`, Grid/List switching, and click-to-inspect **YOLO11n Bounding Box Modal** (`1,735` cached detections).
+  - **Algorithm Comparison (`#compare`):** Side-by-side ranking comparison with paired `Precision@K` bounds from [precision_change.py](src/precision_change.py).
+  - **Research Dashboard (`#research`):** Direct projection of `200` total images (`40` dev, `160` candidate), `89` reviewed, `71` pending, `200/200` provenance verified, `1,735` YOLO detections, `6` methods, all `7` Phase 5 ablation charts, preserving `V1 Class Search` as **Locked Primary Method** and `Hybrid 1` as **Best Observed Candidate Performance · Combined**.
+  - **Dataset Explorer (`#dataset`):** Paginated browsing across all 200 frames (`12`/page) by source and split.
+  - **Accessibility & UX:** Full English / Vietnamese localization, persistent Dark / Light theme, responsive mobile navigation drawer, and unified launcher [scripts/run_demo.sh](scripts/run_demo.sh) documented in [DEMO_GUIDE.md](DEMO_GUIDE.md).
+
+---
+
+## 13. Final Verification & Integrity Checksums
+
+- **Validators:** `validate_dataset`, `validate_features`, `validate_search`, and `validate_candidate --config configs/search_locked.yaml` all pass with `passed: true` and `errors: []`.
+- **Frontend Build:** `npm --prefix frontend run build` (`tsc --noEmit && vite build`) passes cleanly with zero errors.
+- **Automated Test Suite:** `pytest -v` passes all unit and integration tests covering dataset QC, provenance checks, feature bounds, search replay, optimization constraints, Phase 4.4 parameter locks, Phase 5 ablation bounds, and Phase 6 Web Demo API contracts.
+- **Preserved Key Digests:**
+  - `data/metadata/manifest.csv`: `de49989235c591afdedd2f23e3dc9d3c36a62c909032be04ef8a518bb44adc5b`
+  - `configs/search_locked.yaml`: `c45c298293f83ff77b07473746a53c6aa96b14c0a688b24d4a13d4c3c81d70a5`
+  - `results/optimization/parameter_lock.json`: `d9eb8290088960a75a19d228cc89665002f5d31379bff7ddc095cb111b58d7e0`
+  - `evaluation/private/candidate_review.csv`: `2d2e7c5d0e357d9f135b26f71be986c00257d52e0af9ad70813ab789cb1813ff`
+
+---
+
+## 14. Author & Lab Support Tool Declaration
+
+- **Project Author:** **Hoàng Quảng Quyền** (`MSHV: 2A202603082` · GitHub: [`quyenhoang0712`](https://github.com/quyenhoang0712)).
+- **Disclosure of AI & Computing Support Tools:** OpenAI **CLIP ViT-B/32** (`open_clip`) and Ultralytics **YOLO11n** serve as the offline visual feature/detection backbones. AI coding and multimodal review tools assisted with software engineering helpers, test authoring, and initial Mode B2 pre-screening (`candidate_ai_review.csv`). All 40 development labels were evaluated blind directly via Gradio, and all 89 Mode B2 candidate labels were verified and finally confirmed (`HUMAN_VERIFIED`) by **Hoàng Quảng Quyền**, with complete verification history preserved in `evaluation/private/history/`.

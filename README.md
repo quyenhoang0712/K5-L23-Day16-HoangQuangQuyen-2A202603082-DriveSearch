@@ -1,8 +1,11 @@
-# Day16-DriveSearch · Phase 5 ablation study and error analysis
+# DriveSearch (`Day16-DriveSearch`)
 
 **Lab AI20K L2-L3 Day 16 — Topic B:** *Tìm tình huống hiếm từ mô tả bằng ngôn ngữ tự nhiên* (Semantic Image Retrieval in Traffic Contexts).
 
-The query is **“A person next to a car”** (“Người ở cạnh ô tô”). V1 Class Search won the preregistered selection on 40 development images and is the locked primary. On 160 candidates, V1 achieved **0.80 / 0.70 / 0.60** at P@5 / P@10 / P@20. Hybrid 1 achieved **0.80 / 0.80 / 0.75**, the highest observed Combined result under the same ordering rule. The candidate evaluation covers the 89 images retrieved into the cross-domain review pool. [Phase 5 report](results/ablation/ablation_report.md)
+- **Author:** Hoàng Quảng Quyền · **MSHV:** `2A202603082` · **GitHub:** [`quyenhoang0712`](https://github.com/quyenhoang0712)
+- **Role:** Phát triển dự án, kiểm tra thực nghiệm, đối chiếu nhãn đánh giá và xác nhận kết quả cuối cùng.
+
+The query is **“A person next to a car”** (“Người ở cạnh ô tô”). V1 Class Search won the preregistered selection on 40 development images and is the locked primary. On 160 candidates, V1 achieved **0.80 / 0.70 / 0.60** at P@5 / P@10 / P@20. Hybrid 1 achieved **0.80 / 0.80 / 0.75**, the highest observed Combined result under the same ordering rule. The candidate evaluation covers the 89 images retrieved into the cross-domain review pool (`HUMAN_VERIFIED` final confirmation by **Hoàng Quảng Quyền**, with 71 unpooled candidates preserved as `Pending`). [Engineering Report](REPORT.md) · [Phase 5 Ablation Report](results/ablation/ablation_report.md) · [Web Demo Guide](DEMO_GUIDE.md)
 
 ## Environment & Dataset
 
@@ -53,16 +56,19 @@ Day16-DriveSearch/
 │   ├── validation_report.json
 │   ├── feature_summary.json
 │   ├── model_info.json
-│   └── feature_validation.json
+│   ├── feature_validation.json
+├── backend/                       # Read-only FastAPI REST server & SPA delivery
+├── frontend/                      # React 19 + TypeScript + Vite Web Demo source
+├── scripts/run_demo.sh            # Unified local launcher for Backend + Frontend
+├── DEMO_GUIDE.md                  # Phase 6 Web Demo user & verification guide
+├── REPORT.md                      # Complete technical report (Phases 1–7)
 ├── src/
 │   ├── prepare_phase32_dataset.py # QC, quarantine, grouping, split & manifest replacement
 │   ├── validate_dataset.py        # Source-agnostic dataset validator
 │   ├── extract_clip.py / extract_yolo.py / build_index.py / validate_features.py
-│   └── class_search.py / semantic_search.py / spatial_search.py / hybrid_search.py / search_engine.py / validate_search.py
-└── tests/
-    ├── test_dataset_pipeline.py
-    ├── test_feature_pipeline.py
-    └── test_search_engine.py
+│   ├── class_search.py / semantic_search.py / spatial_search.py / hybrid_search.py / search_engine.py / validate_search.py
+│   ├── review_app.py / optimize_search.py / final_development.py / candidate_evaluation.py / ablation_study.py
+└── tests/                         # Unit & integration test suite (dataset, search, evaluation, ablation, web demo)
 ```
 
 ## Review and reproduce Phase 4.2
@@ -100,7 +106,7 @@ Reproduce the Phase 4.3 JSON outputs from the current human review and local mod
 HF_HUB_OFFLINE=1 .venv/bin/python -m src.final_development --config configs/search_final.yaml
 ```
 
-The draft records seed 82, both checkpoint hashes, prompts, preprocessing, thresholds, hybrid weights, tie rules and evaluation policy. Dataset, feature and development search validators all passed with zero errors, and `pytest -v` passed (**39 passed, 2 warnings**). This historical draft preceded the approved Phase 4.4 parameter lock. A change to the approved CLIP architecture requires matching image and text caches before candidate evaluation. [Search configuration](configs/search_final.yaml) · [Draft and checksums](results/optimization/parameter_lock_draft.json) · [Final metrics and rankings](results/optimization/final_development_metrics.json)
+The draft records seed 82, both checkpoint hashes, prompts, preprocessing, thresholds, hybrid weights, tie rules and evaluation policy. This historical draft preceded the approved Phase 4.4 parameter lock. A change to the approved CLIP architecture requires matching image and text caches before candidate evaluation. [Search configuration](configs/search_final.yaml) · [Draft and checksums](results/optimization/parameter_lock_draft.json) · [Final metrics and rankings](results/optimization/final_development_metrics.json)
 
 ---
 
@@ -144,8 +150,6 @@ HF_HUB_OFFLINE=1 MPLBACKEND=Agg .venv/bin/python -m src.ablation_study
 
 This command checks input digests and review coverage, reads the six saved rankings and regenerates the two CSVs, seven charts and two local contact sheets. It reads the existing development-only QuickGELU experiment. The two Markdown reports document interpretation of this snapshot. [Ablation report](results/ablation/ablation_report.md) · [Comparison CSV](results/ablation/ablation_summary.csv) · [Error analysis](results/ablation/error_analysis.md) · [Slide charts](results/ablation/charts/)
 
-Phase 5 verification passed all four validators and all 52 tests. The full suite was run on an isolated copy because an existing integration test writes a timestamped candidate metrics file. Dataset, feature, development search and candidate search integrity were checked with the local caches.
-
 ## Phase 6 · DriveSearch Web Demo
 
 The interactive local **DriveSearch Web Demo** (`React + TypeScript + Vite` frontend + read-only `FastAPI` backend) exposes all verified Phase 1–5 artifacts without exposing private per-image review labels or modifying locked parameters:
@@ -158,3 +162,20 @@ The interactive local **DriveSearch Web Demo** (`React + TypeScript + Vite` fron
 # Build frontend & launch local Web Demo (Frontend: http://127.0.0.1:5173 | Backend: http://127.0.0.1:8000)
 bash scripts/run_demo.sh --build
 ```
+
+## Final Verification & Author Declaration
+
+Run all four project validators and the complete automated test suite from the project root:
+
+```bash
+HF_HUB_OFFLINE=1 .venv/bin/python -m src.validate_dataset
+HF_HUB_OFFLINE=1 .venv/bin/python -m src.validate_features
+HF_HUB_OFFLINE=1 .venv/bin/python -m src.validate_search
+HF_HUB_OFFLINE=1 .venv/bin/python -m src.validate_candidate --config configs/search_locked.yaml
+HF_HUB_OFFLINE=1 GRADIO_ANALYTICS_ENABLED=False .venv/bin/pytest -v
+```
+
+### Khai báo tác giả & công cụ hỗ trợ (Lab Compliance)
+- **Tác giả chịu trách nhiệm dự án:** **Hoàng Quảng Quyền** (`MSHV: 2A202603082` · GitHub: [`quyenhoang0712`](https://github.com/quyenhoang0712)).
+- **Công cụ & mô hình thị giác sử dụng:** OpenAI **CLIP ViT-B/32** (`open_clip`), Ultralytics **YOLO11n**, React + TypeScript + Vite và FastAPI.
+- **Công cụ AI hỗ trợ phát triển & đánh giá:** Dự án sử dụng công cụ AI hỗ trợ lập trình, viết unit tests, rà soát tài liệu và tạo bộ sàng lọc sơ bộ (`AI-assisted review`) cho 89 ảnh candidate Mode B2. Toàn bộ 40 ảnh development được đánh giá mù trực tiếp qua Gradio, và toàn bộ 89 nhãn candidate Mode B2 được tác giả **Hoàng Quảng Quyền** trực tiếp kiểm tra, đối chiếu và xác nhận cuối cùng (`HUMAN_VERIFIED`; 71 ảnh ngoài Pooled Top-20 giữ trạng thái `Pending`; lịch sử kiểm chứng lưu truy vết trong `evaluation/private/history/`).
