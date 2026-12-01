@@ -146,6 +146,15 @@ This command checks input digests and review coverage, reads the six saved ranki
 
 Phase 5 verification passed all four validators and all 52 tests. The full suite was run on an isolated copy because an existing integration test writes a timestamped candidate metrics file. Dataset, feature, development search and candidate search integrity were checked with the local caches.
 
-## Phase 6 · Web Demo handoff
+## Phase 6 · DriveSearch Web Demo
 
-The local demo can default to V1 and expose the other five methods as comparisons for the locked person/car query. Read the six candidate CSVs, taking the first K after filtering by source. Show the saved score, image ID, local thumbnail and rank, with a distinct source rank when filtering. Read aggregate P@K and its bounds from the official metrics. Keep per-image decisions local and display Pending for unreviewed rows. Acceptance examples are V1 Combined 7/10, Hybrid 1 Combined 8/10, and V3 BDD100K 9/10 at K=10. Source images and contact sheets are local assets pending distribution-rights review. [Locked configuration](configs/search_locked.yaml) · [Candidate metrics](results/candidate/candidate_metrics.json)
+The interactive local **DriveSearch Web Demo** (`React + TypeScript + Vite` frontend + read-only `FastAPI` backend) exposes all verified Phase 1–5 artifacts without exposing private per-image review labels or modifying locked parameters:
+
+- **Backend ([backend/app.py](backend/app.py), [backend/store.py](backend/store.py)):** Verifies SHA-256 digests of `configs/search_locked.yaml`, `parameter_lock.json`, `manifest.csv`, and all 6 candidate ranking CSVs at startup; serves allowlisted metadata, YOLO11n detections (`1,735` boxes), resized JPEGs, paired comparisons, official `candidate_metrics.json` tables, and all 7 Phase 5 ablation charts.
+- **Frontend ([frontend/src/](frontend/src/)):** Four views — **Search Explorer** (default `v1`, 6 methods, EN/VI query support, Combined/BDD100K/Wikimedia filtering, Top `5/10/20`, Grid/List, YOLO bounding-box modal inspector), **Algorithm Comparison**, **Research Dashboard** (`200` total, `40` dev, `160` candidate, `89` reviewed, `71` pending, `200/200` verified, `1,735` detections, `6` methods, `7` ablation charts, preserving `v1` as **Locked Primary Method** and `hybrid_1` as **Best Observed Candidate Performance**), and **Dataset Explorer** (`200` frames). Supports **EN / VI**, **Dark / Light mode**, and **Desktop / Mobile** responsive layouts.
+- **Guide & Launcher:** [DEMO_GUIDE.md](DEMO_GUIDE.md) · [scripts/run_demo.sh](scripts/run_demo.sh)
+
+```bash
+# Build frontend & launch local Web Demo (Frontend: http://127.0.0.1:5173 | Backend: http://127.0.0.1:8000)
+bash scripts/run_demo.sh --build
+```
