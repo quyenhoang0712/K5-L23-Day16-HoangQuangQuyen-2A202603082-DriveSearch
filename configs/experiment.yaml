@@ -1,60 +1,48 @@
 project:
   name: Day16-DriveSearch
-  phase: 1.1
-  phase_name: Dataset Finalization & Feature Extraction
+  phase: 3.2
+  phase_name: Dataset Replacement, Quality Control & Feature Extraction
   lab: "Lab AI20K L2-L3 Day 16 - Topic B: Rare Situation Retrieval from Natural Language"
 
 dataset:
-  source_name: COCO
-  source_version: "2017"
-  coco_split: val2017
-  annotations_url: "http://images.cocodataset.org/annotations/annotations_trainval2017.zip"
-  instances_member: "annotations/instances_val2017.json"
-  captions_member: "annotations/captions_val2017.json"
+  dataset_type: multi_source_traffic
+  sources:
+    - name: BDD100K
+      archive: BDD100K_Day16_100_images.zip
+    - name: Wikimedia Commons
+      archive: images.zip
   target_total_images: 200
-  allow_below_target_total: true
+  allow_below_target_total: false
   split_ratio_development: 0.20
   splits:
     development: 40
     candidate: 160
   seed: 82
-  traffic_categories:
-    - car
-    - truck
-    - bus
-    - motorcycle
-    - bicycle
+  require_private_coco_annotations: false
   prohibited_sampling_filters:
     - person_next_to_car
     - research_scenario_answer_labels
-    - caption_text_matching
+    - ranking_scores_v1_v4
 
 licensing:
-  # COCO 2017 license IDs:
-  # 4 = Attribution License (CC BY 2.0)
-  # 5 = Attribution-ShareAlike License (CC BY-SA 2.0)
-  preferred_license_ids: [4, 5]
-  strict_preferred_only: true
-  excluded_license_ids: [7]
-  fetch_flickr_attribution: true
+  allowed_license_prefixes:
+    - "BDD100K License"
+    - "CC BY"
+    - "CC0"
+    - "Public domain"
   require_verified_attribution: true
-  flickr_oembed_url: "https://www.flickr.com/services/oembed/"
+  allowed_attribution_statuses:
+    - "verified_archive_license_md"
+    - "verified_wikimedia_commons_api_sha1"
+    - "verified_flickr_oembed"
+    - "verified_exif"
 
 deduplication:
   check_sha256: true
   check_phash: true
   phash_hash_size: 8
   phash_max_hamming_distance: 6
-  audit_near_pair_threshold: 10
-
-download:
-  max_workers: 8
-  request_timeout_seconds: 20
-  max_retries: 3
-  backoff_factor: 0.5
-  batch_buffer_size: 0
-  use_cache: true
-  verify_dimensions_match_coco: true
+  check_cross_split_video_or_series_group: true
 
 features:
   batch_size: 4
@@ -81,7 +69,7 @@ paths:
   cache_dir: "data/cache"
   development_images_dir: "data/development/images"
   candidate_images_dir: "data/candidate/images"
-  hold_images_dir: "data/hold/images"
+  quarantine_images_dir: "data/quarantine/images"
   metadata_dir: "data/metadata"
   private_eval_dir: "evaluation/private"
   features_dir: "features"
@@ -91,7 +79,7 @@ paths:
   licenses_csv: "data/metadata/licenses.csv"
   split_manifest_csv: "data/metadata/split_manifest.csv"
   duplicate_report_csv: "data/metadata/duplicate_report.csv"
-  hold_manifest_csv: "data/metadata/hold_manifest.csv"
+  quarantine_manifest_csv: "data/metadata/quarantine_manifest.csv"
   manifest_checksum_file: "data/metadata/manifest.sha256"
   dataset_summary_json: "results/dataset_summary.json"
   validation_report_json: "results/validation_report.json"

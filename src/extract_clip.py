@@ -225,7 +225,7 @@ def run_clip_extraction(
             writer.writerow(
                 {
                     "embedding_index": idx,
-                    "image_id": int(row["image_id"]),
+                    "image_id": str(row["image_id"]),
                     "file_name": row["file_name"],
                     "relative_path": row["relative_path"],
                     "split": row["split"],

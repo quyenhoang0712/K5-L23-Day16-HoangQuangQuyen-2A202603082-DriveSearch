@@ -1,0 +1,55 @@
+{
+  "generated_at_utc": "2026-11-30T04:44:01.390558+00:00",
+  "manifest_sha256_expected": "e94983fec31f920b60bde6728959e1a9bfd1d88377a41a8b85a594c153e0235c",
+  "manifest_sha256_actual": "e94983fec31f920b60bde6728959e1a9bfd1d88377a41a8b85a594c153e0235c",
+  "manifest_unchanged": true,
+  "parameters_locked": false,
+  "candidate_annotations_accessed": false,
+  "active_dataset_counts": {
+    "total": 180,
+    "by_split": {
+      "development": 36,
+      "candidate": 144
+    },
+    "hold_quarantined": 41,
+    "licenses": {
+      "CC BY 2.0": 122,
+      "CC BY-SA 2.0": 58
+    },
+    "attribution_status": {
+      "verified_flickr_oembed": 180
+    }
+  },
+  "development_yolo_profile_only": {
+    "num_dev_images": 36,
+    "pair_presence_profile": {
+      "both_person_and_car": 14,
+      "car_without_person": 8,
+      "person_without_car": 10,
+      "neither_person_nor_car": 4
+    },
+    "class_image_presence": {
+      "person": 24,
+      "motorcycle": 6,
+      "car": 22,
+      "bus": 6,
+      "truck": 8,
+      "bicycle": 6
+    }
+  },
+  "contact_sheets": {
+    "blind_development_pages": [
+      "results/dataset_audit/contact_sheets/dev_all_page_1.png",
+      "results/dataset_audit/contact_sheets/dev_all_page_2.png",
+      "results/dataset_audit/contact_sheets/dev_all_page_3.png"
+    ],
+    "top5_by_method": [
+      "results/dataset_audit/contact_sheets/top5_by_method/top5_v1_class_search.png",
+      "results/dataset_audit/contact_sheets/top5_by_method/top5_v2_clip_semantic.png",
+      "results/dataset_audit/contact_sheets/top5_by_method/top5_v3_spatial.png",
+      "results/dataset_audit/contact_sheets/top5_by_method/top5_v4_hybrid.png"
+    ]
+  },
+  "audit_sheet_csv": "results/dataset_audit/development_audit_sheet.csv",
+  "visual_audit_status": "PENDING_USER_VISUAL_VERIFICATION"
+}

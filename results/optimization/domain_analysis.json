@@ -1,0 +1,2904 @@
+{
+  "scope": "Development only. Filter each combined ranking by source, retaining order and score scale.",
+  "outside_scope_rule": "Outside Scope occupies its retrieved rank and counts zero toward the numerator at fixed K.",
+  "review_sha256": "935c5cfe074d97fdb599cb85b7d4aab190e3c588261ef51c80c399e4025895bb",
+  "domains": {
+    "Combined": {
+      "n": 40,
+      "counts": {
+        "positive": 13,
+        "negative": 22,
+        "uncertain": 4,
+        "outside_scope": 1,
+        "pending": 0
+      },
+      "fractions": {
+        "positive": 0.325,
+        "negative": 0.55,
+        "uncertain": 0.1,
+        "outside_scope": 0.025,
+        "pending": 0.0
+      },
+      "images_with_yolo_person_and_car": 16,
+      "methods": {
+        "v1": {
+          "score_distribution": {
+            "min": 0.0,
+            "q25": 1.385511,
+            "median": 1.450227,
+            "q75": 2.764811,
+            "max": 2.884804
+          },
+          "score_mean": 1.873167,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.8,
+              "lower_bound": 0.8,
+              "upper_bound": 0.8,
+              "positives": 4,
+              "uncertain": 0,
+              "outside_scope": 1,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "positives": 8,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.55,
+              "positives": 10,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_174599088",
+            "wiki_79893214",
+            "wiki_28238573",
+            "wiki_103576519",
+            "wiki_38344356"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "v2": {
+          "score_distribution": {
+            "min": 0.195122,
+            "q25": 0.222249,
+            "median": 0.234512,
+            "q75": 0.24901,
+            "max": 0.29482
+          },
+          "score_mean": 0.235265,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.1,
+              "lower_bound": 0.1,
+              "upper_bound": 0.1,
+              "positives": 1,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.1,
+              "upper_bound": 0.2,
+              "positives": 2,
+              "uncertain": 2,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835"
+              ]
+            }
+          },
+          "top5_ids": [
+            "334a5532-626459bd",
+            "92279158-82689284",
+            "802ad4e3-9d3121d3",
+            "5b37ba9e-511c073e",
+            "8289fae6-8b576293"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "v3": {
+          "score_distribution": {
+            "min": 0.0,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.857314,
+            "max": 1.0
+          },
+          "score_mean": 0.322034,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "positives": 8,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "positives": 10,
+              "uncertain": 2,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_146691467"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_118748921",
+            "wiki_11297098",
+            "wiki_37504794",
+            "wiki_71795049",
+            "wiki_79893214"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "v4": {
+          "score_distribution": {
+            "min": 0.046649,
+            "q25": 0.208062,
+            "median": 0.298266,
+            "q75": 0.579278,
+            "max": 0.751223
+          },
+          "score_mean": 0.381133,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "positives": 7,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.55,
+              "positives": 10,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_71795049",
+            "wiki_118748921",
+            "wiki_200575567",
+            "wiki_79893214",
+            "wiki_38344356"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "prompt_1": {
+          "score_distribution": {
+            "min": 0.181132,
+            "q25": 0.212925,
+            "median": 0.228442,
+            "q75": 0.245761,
+            "max": 0.292502
+          },
+          "score_mean": 0.228951,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.1,
+              "lower_bound": 0.1,
+              "upper_bound": 0.1,
+              "positives": 1,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.15,
+              "upper_bound": 0.25,
+              "positives": 3,
+              "uncertain": 2,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835"
+              ]
+            }
+          },
+          "top5_ids": [
+            "334a5532-626459bd",
+            "92279158-82689284",
+            "802ad4e3-9d3121d3",
+            "5b37ba9e-511c073e",
+            "4f45d5ce-d87a28f1"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "prompt_2": {
+          "score_distribution": {
+            "min": 0.185946,
+            "q25": 0.227742,
+            "median": 0.237285,
+            "q75": 0.251466,
+            "max": 0.276541
+          },
+          "score_mean": 0.239966,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.4,
+              "upper_bound": 0.5,
+              "positives": 4,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.35,
+              "upper_bound": 0.45,
+              "positives": 7,
+              "uncertain": 2,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_89169961",
+            "wiki_71795049",
+            "wiki_118748921",
+            "wiki_200575567",
+            "334a5532-626459bd"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 4,
+            "BDD100K": 1
+          }
+        },
+        "prompt_3": {
+          "score_distribution": {
+            "min": 0.181497,
+            "q25": 0.219867,
+            "median": 0.22779,
+            "q75": 0.237742,
+            "max": 0.265292
+          },
+          "score_mean": 0.22689,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.3,
+              "upper_bound": 0.5,
+              "positives": 3,
+              "uncertain": 2,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.25,
+              "upper_bound": 0.35,
+              "positives": 5,
+              "uncertain": 2,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835"
+              ]
+            }
+          },
+          "top5_ids": [
+            "334a5532-626459bd",
+            "wiki_71795049",
+            "wiki_89169961",
+            "wiki_200575567",
+            "wiki_118748921"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 1,
+            "Wikimedia Commons": 4
+          }
+        },
+        "prompt_4": {
+          "score_distribution": {
+            "min": 0.175632,
+            "q25": 0.226348,
+            "median": 0.243256,
+            "q75": 0.255563,
+            "max": 0.296108
+          },
+          "score_mean": 0.241858,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 1.0,
+              "positives": 4,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.7,
+              "positives": 5,
+              "uncertain": 2,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_146691467"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.35,
+              "upper_bound": 0.5,
+              "positives": 7,
+              "uncertain": 3,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_146691467",
+                "wiki_40887835"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_200575567",
+            "wiki_118748921",
+            "wiki_71795049",
+            "wiki_38344356",
+            "wiki_89169961"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "prompt_5": {
+          "score_distribution": {
+            "min": 0.209443,
+            "q25": 0.23766,
+            "median": 0.249239,
+            "q75": 0.264061,
+            "max": 0.284632
+          },
+          "score_mean": 0.25016,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.1,
+              "lower_bound": 0.1,
+              "upper_bound": 0.1,
+              "positives": 1,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "positives": 4,
+              "uncertain": 2,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_40887835",
+                "wiki_71795049"
+              ]
+            }
+          },
+          "top5_ids": [
+            "802ad4e3-9d3121d3",
+            "8289fae6-8b576293",
+            "92279158-82689284",
+            "4f45d5ce-d87a28f1",
+            "9e86ec05-56319156"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "ensemble": {
+          "score_distribution": {
+            "min": 0.205948,
+            "q25": 0.238551,
+            "median": 0.249238,
+            "q75": 0.25634,
+            "max": 0.278176
+          },
+          "score_mean": 0.247017,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.4,
+              "upper_bound": 0.6,
+              "positives": 2,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.3,
+              "upper_bound": 0.5,
+              "positives": 3,
+              "uncertain": 2,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "positives": 4,
+              "uncertain": 2,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835"
+              ]
+            }
+          },
+          "top5_ids": [
+            "334a5532-626459bd",
+            "wiki_71795049",
+            "wiki_200575567",
+            "wiki_118748921",
+            "802ad4e3-9d3121d3"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 2,
+            "Wikimedia Commons": 3
+          }
+        },
+        "hybrid_1": {
+          "score_distribution": {
+            "min": 0.0,
+            "q25": 0.048189,
+            "median": 0.056278,
+            "q75": 0.862153,
+            "max": 0.974739
+          },
+          "score_mean": 0.350564,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "positives": 8,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.55,
+              "positives": 10,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_79893214",
+            "wiki_174599088",
+            "wiki_38344356",
+            "wiki_11297098",
+            "wiki_71795049"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "hybrid_2": {
+          "score_distribution": {
+            "min": 0.0,
+            "q25": 0.096378,
+            "median": 0.112557,
+            "q75": 0.859336,
+            "max": 0.949479
+          },
+          "score_mean": 0.379094,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "positives": 8,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.55,
+              "positives": 10,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_79893214",
+            "wiki_174599088",
+            "wiki_38344356",
+            "wiki_11297098",
+            "wiki_71795049"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "hybrid_3": {
+          "score_distribution": {
+            "min": 0.056668,
+            "q25": 0.139984,
+            "median": 0.190258,
+            "q75": 0.707908,
+            "max": 0.838412
+          },
+          "score_mean": 0.370717,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "positives": 8,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.55,
+              "positives": 10,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_71795049",
+            "wiki_118748921",
+            "wiki_79893214",
+            "wiki_174599088",
+            "wiki_200575567"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "hybrid_4": {
+          "score_distribution": {
+            "min": 0.112022,
+            "q25": 0.187462,
+            "median": 0.236606,
+            "q75": 0.667744,
+            "max": 0.803284
+          },
+          "score_mean": 0.399247,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "positives": 8,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.55,
+              "positives": 10,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_79893214",
+            "wiki_71795049",
+            "wiki_118748921",
+            "wiki_200575567",
+            "wiki_174599088"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "hybrid_5": {
+          "score_distribution": {
+            "min": 0.057982,
+            "q25": 0.237257,
+            "median": 0.336318,
+            "q75": 0.569875,
+            "max": 0.718906
+          },
+          "score_mean": 0.39087,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.4,
+              "upper_bound": 0.6,
+              "positives": 2,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.7,
+              "upper_bound": 0.8,
+              "positives": 7,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.55,
+              "positives": 10,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_71795049",
+            "wiki_118748921",
+            "wiki_200575567",
+            "wiki_79893214",
+            "92279158-82689284"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 4,
+            "BDD100K": 1
+          }
+        },
+        "hybrid_6": {
+          "score_distribution": {
+            "min": 0.113336,
+            "q25": 0.279968,
+            "median": 0.380515,
+            "q75": 0.575622,
+            "max": 0.702713
+          },
+          "score_mean": 0.4194,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.4,
+              "upper_bound": 0.6,
+              "positives": 2,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "positives": 5,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.55,
+              "positives": 10,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_200575567",
+            "92279158-82689284",
+            "wiki_71795049",
+            "wiki_118748921",
+            "9e86ec05-56319156"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 3,
+            "BDD100K": 2
+          }
+        }
+      }
+    },
+    "BDD100K": {
+      "n": 20,
+      "counts": {
+        "positive": 0,
+        "negative": 20,
+        "uncertain": 0,
+        "outside_scope": 0,
+        "pending": 0
+      },
+      "fractions": {
+        "positive": 0.0,
+        "negative": 1.0,
+        "uncertain": 0.0,
+        "outside_scope": 0.0,
+        "pending": 0.0
+      },
+      "images_with_yolo_person_and_car": 4,
+      "methods": {
+        "v1": {
+          "score_distribution": {
+            "min": 0.0,
+            "q25": 1.319192,
+            "median": 1.437474,
+            "q75": 1.45503,
+            "max": 2.74205
+          },
+          "score_mean": 1.497323,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "9e86ec05-56319156",
+            "00e9be89-00001450",
+            "44054e56-80ad2e95",
+            "92279158-82689284",
+            "932c1c93-91f79869"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "v2": {
+          "score_distribution": {
+            "min": 0.214762,
+            "q25": 0.238875,
+            "median": 0.247432,
+            "q75": 0.254018,
+            "max": 0.29482
+          },
+          "score_mean": 0.247217,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "334a5532-626459bd",
+            "92279158-82689284",
+            "802ad4e3-9d3121d3",
+            "5b37ba9e-511c073e",
+            "8289fae6-8b576293"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "v3": {
+          "score_distribution": {
+            "min": 0.0,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "max": 0.415192
+          },
+          "score_mean": 0.071698,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "92279158-82689284",
+            "9e86ec05-56319156",
+            "00e9be89-00001450",
+            "44054e56-80ad2e95",
+            "4f45d5ce-d87a28f1"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "v4": {
+          "score_distribution": {
+            "min": 0.132827,
+            "q25": 0.242537,
+            "median": 0.29278,
+            "q75": 0.365725,
+            "max": 0.597709
+          },
+          "score_mean": 0.316377,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "92279158-82689284",
+            "9e86ec05-56319156",
+            "334a5532-626459bd",
+            "44054e56-80ad2e95",
+            "00e9be89-00001450"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "prompt_1": {
+          "score_distribution": {
+            "min": 0.204395,
+            "q25": 0.23331,
+            "median": 0.242961,
+            "q75": 0.251397,
+            "max": 0.292502
+          },
+          "score_mean": 0.24238,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "334a5532-626459bd",
+            "92279158-82689284",
+            "802ad4e3-9d3121d3",
+            "5b37ba9e-511c073e",
+            "4f45d5ce-d87a28f1"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "prompt_2": {
+          "score_distribution": {
+            "min": 0.185946,
+            "q25": 0.227742,
+            "median": 0.236282,
+            "q75": 0.244377,
+            "max": 0.265003
+          },
+          "score_mean": 0.235321,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "334a5532-626459bd",
+            "802ad4e3-9d3121d3",
+            "92279158-82689284",
+            "9e86ec05-56319156",
+            "9b0e122c-3ead3b61"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "prompt_3": {
+          "score_distribution": {
+            "min": 0.203852,
+            "q25": 0.221004,
+            "median": 0.22779,
+            "q75": 0.229244,
+            "max": 0.265292
+          },
+          "score_mean": 0.227896,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "334a5532-626459bd",
+            "802ad4e3-9d3121d3",
+            "9b0e122c-3ead3b61",
+            "41fcc817-00000000",
+            "9e86ec05-56319156"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "prompt_4": {
+          "score_distribution": {
+            "min": 0.175632,
+            "q25": 0.230124,
+            "median": 0.237384,
+            "q75": 0.251439,
+            "max": 0.264387
+          },
+          "score_mean": 0.235671,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "9e86ec05-56319156",
+            "9b0e122c-3ead3b61",
+            "92279158-82689284",
+            "44054e56-80ad2e95",
+            "9c41986f-a196bc12"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "prompt_5": {
+          "score_distribution": {
+            "min": 0.220511,
+            "q25": 0.24683,
+            "median": 0.26012,
+            "q75": 0.268838,
+            "max": 0.284632
+          },
+          "score_mean": 0.258025,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "802ad4e3-9d3121d3",
+            "8289fae6-8b576293",
+            "92279158-82689284",
+            "4f45d5ce-d87a28f1",
+            "9e86ec05-56319156"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "ensemble": {
+          "score_distribution": {
+            "min": 0.205948,
+            "q25": 0.242536,
+            "median": 0.250764,
+            "q75": 0.257477,
+            "max": 0.278176
+          },
+          "score_mean": 0.249402,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "334a5532-626459bd",
+            "802ad4e3-9d3121d3",
+            "92279158-82689284",
+            "9b0e122c-3ead3b61",
+            "9e86ec05-56319156"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "hybrid_1": {
+          "score_distribution": {
+            "min": 0.0,
+            "q25": 0.039899,
+            "median": 0.054684,
+            "q75": 0.056879,
+            "max": 0.50528
+          },
+          "score_mean": 0.123956,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "9e86ec05-56319156",
+            "92279158-82689284",
+            "00e9be89-00001450",
+            "44054e56-80ad2e95",
+            "932c1c93-91f79869"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "hybrid_2": {
+          "score_distribution": {
+            "min": 0.0,
+            "q25": 0.079798,
+            "median": 0.109369,
+            "q75": 0.113758,
+            "max": 0.605264
+          },
+          "score_mean": 0.176214,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "9e86ec05-56319156",
+            "92279158-82689284",
+            "00e9be89-00001450",
+            "44054e56-80ad2e95",
+            "932c1c93-91f79869"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "hybrid_3": {
+          "score_distribution": {
+            "min": 0.104474,
+            "q25": 0.151227,
+            "median": 0.182384,
+            "q75": 0.248106,
+            "max": 0.556694
+          },
+          "score_mean": 0.236663,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "92279158-82689284",
+            "9e86ec05-56319156",
+            "44054e56-80ad2e95",
+            "00e9be89-00001450",
+            "334a5532-626459bd"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "hybrid_4": {
+          "score_distribution": {
+            "min": 0.128822,
+            "q25": 0.191099,
+            "median": 0.225575,
+            "q75": 0.304019,
+            "max": 0.637462
+          },
+          "score_mean": 0.288921,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "9e86ec05-56319156",
+            "92279158-82689284",
+            "00e9be89-00001450",
+            "44054e56-80ad2e95",
+            "334a5532-626459bd"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "hybrid_5": {
+          "score_distribution": {
+            "min": 0.153722,
+            "q25": 0.273416,
+            "median": 0.327594,
+            "q75": 0.405492,
+            "max": 0.62601
+          },
+          "score_mean": 0.34937,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "92279158-82689284",
+            "9e86ec05-56319156",
+            "334a5532-626459bd",
+            "44054e56-80ad2e95",
+            "00e9be89-00001450"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        },
+        "hybrid_6": {
+          "score_distribution": {
+            "min": 0.208949,
+            "q25": 0.302453,
+            "median": 0.364769,
+            "q75": 0.474663,
+            "max": 0.698197
+          },
+          "score_mean": 0.401628,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "status": "COMPUTED"
+            }
+          },
+          "top5_ids": [
+            "92279158-82689284",
+            "9e86ec05-56319156",
+            "334a5532-626459bd",
+            "44054e56-80ad2e95",
+            "00e9be89-00001450"
+          ],
+          "top5_source_counts": {
+            "BDD100K": 5
+          }
+        }
+      }
+    },
+    "Wikimedia Commons": {
+      "n": 20,
+      "counts": {
+        "positive": 13,
+        "negative": 2,
+        "uncertain": 4,
+        "outside_scope": 1,
+        "pending": 0
+      },
+      "fractions": {
+        "positive": 0.65,
+        "negative": 0.1,
+        "uncertain": 0.2,
+        "outside_scope": 0.05,
+        "pending": 0.0
+      },
+      "images_with_yolo_person_and_car": 12,
+      "methods": {
+        "v1": {
+          "score_distribution": {
+            "min": 1.371791,
+            "q25": 1.446413,
+            "median": 2.766568,
+            "q75": 2.82676,
+            "max": 2.884804
+          },
+          "score_mean": 2.249011,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.8,
+              "lower_bound": 0.8,
+              "upper_bound": 0.8,
+              "positives": 4,
+              "uncertain": 0,
+              "outside_scope": 1,
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "positives": 8,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_146691467",
+                "wiki_24321675",
+                "wiki_40887835"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_174599088",
+            "wiki_79893214",
+            "wiki_28238573",
+            "wiki_103576519",
+            "wiki_38344356"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "v2": {
+          "score_distribution": {
+            "min": 0.195122,
+            "q25": 0.21339,
+            "median": 0.222312,
+            "q75": 0.232281,
+            "max": 0.250928
+          },
+          "score_mean": 0.223313,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.4,
+              "upper_bound": 0.8,
+              "positives": 2,
+              "uncertain": 2,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 6,
+              "uncertain": 2,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835",
+                "wiki_146691467",
+                "wiki_24321675"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_200575567",
+            "wiki_118748921",
+            "wiki_71795049",
+            "wiki_40887835",
+            "wiki_79893214"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "v3": {
+          "score_distribution": {
+            "min": 0.0,
+            "q25": 0.0,
+            "median": 0.862345,
+            "q75": 1.0,
+            "max": 1.0
+          },
+          "score_mean": 0.572371,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "positives": 8,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_146691467",
+                "wiki_24321675",
+                "wiki_40887835"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_118748921",
+            "wiki_11297098",
+            "wiki_37504794",
+            "wiki_71795049",
+            "wiki_79893214"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "v4": {
+          "score_distribution": {
+            "min": 0.046649,
+            "q25": 0.175853,
+            "median": 0.557244,
+            "q75": 0.651824,
+            "max": 0.751223
+          },
+          "score_mean": 0.44589,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "positives": 8,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835",
+                "wiki_146691467",
+                "wiki_24321675"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_71795049",
+            "wiki_118748921",
+            "wiki_200575567",
+            "wiki_79893214",
+            "wiki_38344356"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "prompt_1": {
+          "score_distribution": {
+            "min": 0.181132,
+            "q25": 0.202831,
+            "median": 0.214178,
+            "q75": 0.227585,
+            "max": 0.248683
+          },
+          "score_mean": 0.215522,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 1.0,
+              "positives": 3,
+              "uncertain": 2,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 6,
+              "uncertain": 2,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835",
+                "wiki_146691467",
+                "wiki_24321675"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_200575567",
+            "wiki_118748921",
+            "wiki_71795049",
+            "wiki_40887835",
+            "wiki_103576519"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "prompt_2": {
+          "score_distribution": {
+            "min": 0.204272,
+            "q25": 0.230629,
+            "median": 0.244366,
+            "q75": 0.260517,
+            "max": 0.276541
+          },
+          "score_mean": 0.244611,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.7,
+              "positives": 5,
+              "uncertain": 2,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835",
+                "wiki_146691467",
+                "wiki_24321675"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_89169961",
+            "wiki_71795049",
+            "wiki_118748921",
+            "wiki_200575567",
+            "wiki_36283223"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "prompt_3": {
+          "score_distribution": {
+            "min": 0.181497,
+            "q25": 0.209288,
+            "median": 0.228512,
+            "q75": 0.242314,
+            "max": 0.264128
+          },
+          "score_mean": 0.225885,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.7,
+              "positives": 5,
+              "uncertain": 2,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835",
+                "wiki_146691467",
+                "wiki_24321675"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_71795049",
+            "wiki_89169961",
+            "wiki_200575567",
+            "wiki_118748921",
+            "wiki_79893214"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "prompt_4": {
+          "score_distribution": {
+            "min": 0.217009,
+            "q25": 0.226348,
+            "median": 0.248266,
+            "q75": 0.261804,
+            "max": 0.296108
+          },
+          "score_mean": 0.248045,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 1.0,
+              "positives": 4,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.7,
+              "upper_bound": 1.0,
+              "positives": 7,
+              "uncertain": 3,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_146691467",
+                "wiki_40887835"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_146691467",
+                "wiki_40887835",
+                "wiki_24321675"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_200575567",
+            "wiki_118748921",
+            "wiki_71795049",
+            "wiki_38344356",
+            "wiki_89169961"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "prompt_5": {
+          "score_distribution": {
+            "min": 0.209443,
+            "q25": 0.232152,
+            "median": 0.240627,
+            "q75": 0.252549,
+            "max": 0.268098
+          },
+          "score_mean": 0.242295,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.4,
+              "upper_bound": 0.8,
+              "positives": 2,
+              "uncertain": 2,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_40887835",
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 6,
+              "uncertain": 2,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_40887835",
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_40887835",
+                "wiki_71795049",
+                "wiki_146691467",
+                "wiki_24321675"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_20276185",
+            "wiki_118748921",
+            "wiki_40887835",
+            "wiki_71795049",
+            "wiki_200575567"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "ensemble": {
+          "score_distribution": {
+            "min": 0.208138,
+            "q25": 0.232534,
+            "median": 0.24691,
+            "q75": 0.254968,
+            "max": 0.275046
+          },
+          "score_mean": 0.244632,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 1.0,
+              "positives": 3,
+              "uncertain": 2,
+              "outside_scope": 0,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.7,
+              "positives": 5,
+              "uncertain": 2,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835",
+                "wiki_146691467",
+                "wiki_24321675"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_71795049",
+            "wiki_200575567",
+            "wiki_118748921",
+            "wiki_89169961",
+            "wiki_40887835"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "hybrid_1": {
+          "score_distribution": {
+            "min": 0.046474,
+            "q25": 0.055802,
+            "median": 0.863344,
+            "q75": 0.956366,
+            "max": 0.974739
+          },
+          "score_mean": 0.577172,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "positives": 8,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_146691467",
+                "wiki_24321675",
+                "wiki_40887835"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_79893214",
+            "wiki_174599088",
+            "wiki_38344356",
+            "wiki_11297098",
+            "wiki_71795049"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "hybrid_2": {
+          "score_distribution": {
+            "min": 0.092948,
+            "q25": 0.111604,
+            "median": 0.859631,
+            "q75": 0.912733,
+            "max": 0.949479
+          },
+          "score_mean": 0.581974,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "positives": 8,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_146691467",
+                "wiki_24321675",
+                "wiki_40887835"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_79893214",
+            "wiki_174599088",
+            "wiki_38344356",
+            "wiki_11297098",
+            "wiki_71795049"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "hybrid_3": {
+          "score_distribution": {
+            "min": 0.056668,
+            "q25": 0.128422,
+            "median": 0.709448,
+            "q75": 0.787307,
+            "max": 0.838412
+          },
+          "score_mean": 0.504771,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "positives": 8,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835",
+                "wiki_146691467",
+                "wiki_24321675"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_71795049",
+            "wiki_118748921",
+            "wiki_79893214",
+            "wiki_174599088",
+            "wiki_200575567"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "hybrid_4": {
+          "score_distribution": {
+            "min": 0.112022,
+            "q25": 0.18373,
+            "median": 0.67819,
+            "q75": 0.756112,
+            "max": 0.803284
+          },
+          "score_mean": 0.509573,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "positives": 8,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835",
+                "wiki_146691467",
+                "wiki_24321675"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_79893214",
+            "wiki_71795049",
+            "wiki_118748921",
+            "wiki_200575567",
+            "wiki_174599088"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "hybrid_5": {
+          "score_distribution": {
+            "min": 0.057982,
+            "q25": 0.201538,
+            "median": 0.501888,
+            "q75": 0.609922,
+            "max": 0.718906
+          },
+          "score_mean": 0.43237,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "positives": 8,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835",
+                "wiki_146691467",
+                "wiki_24321675"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_71795049",
+            "wiki_118748921",
+            "wiki_200575567",
+            "wiki_79893214",
+            "wiki_174599088"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        },
+        "hybrid_6": {
+          "score_distribution": {
+            "min": 0.113336,
+            "q25": 0.256846,
+            "median": 0.44663,
+            "q75": 0.592961,
+            "max": 0.702713
+          },
+          "score_mean": 0.437172,
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.8,
+              "upper_bound": 0.9,
+              "positives": 8,
+              "uncertain": 1,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.65,
+              "upper_bound": 0.85,
+              "positives": 13,
+              "uncertain": 4,
+              "outside_scope": 1,
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_71795049",
+                "wiki_40887835",
+                "wiki_146691467",
+                "wiki_24321675"
+              ]
+            }
+          },
+          "top5_ids": [
+            "wiki_200575567",
+            "wiki_71795049",
+            "wiki_118748921",
+            "wiki_79893214",
+            "wiki_103576519"
+          ],
+          "top5_source_counts": {
+            "Wikimedia Commons": 5
+          }
+        }
+      }
+    }
+  }
+}

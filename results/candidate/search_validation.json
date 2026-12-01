@@ -1,0 +1,71 @@
+{
+  "validated_at_utc": "2026-11-30T17:55:11.775064+00:00",
+  "passed": true,
+  "phase": "4.4",
+  "split": "candidate",
+  "seed": 82,
+  "parameters_locked": true,
+  "primary_method": "v1",
+  "manifest_sha256": "de49989235c591afdedd2f23e3dc9d3c36a62c909032be04ef8a518bb44adc5b",
+  "candidate_count": 160,
+  "candidate_source_counts": {
+    "Wikimedia Commons": 80,
+    "BDD100K": 80
+  },
+  "pooled_top20_combined_count": 64,
+  "pooled_top20_cross_domain_count": 89,
+  "reproducibility_verified": true,
+  "candidate_review_verified": true,
+  "development_review_preserved": true,
+  "methods": {
+    "v1": {
+      "num_rows": 160,
+      "duplicates": 0,
+      "non_finite_scores": 0,
+      "top_k_errors": 0,
+      "split_leakage": 0,
+      "bounds_errors": 0
+    },
+    "v2": {
+      "num_rows": 160,
+      "duplicates": 0,
+      "non_finite_scores": 0,
+      "top_k_errors": 0,
+      "split_leakage": 0,
+      "bounds_errors": 0
+    },
+    "v3": {
+      "num_rows": 160,
+      "duplicates": 0,
+      "non_finite_scores": 0,
+      "top_k_errors": 0,
+      "split_leakage": 0,
+      "bounds_errors": 0
+    },
+    "v4": {
+      "num_rows": 160,
+      "duplicates": 0,
+      "non_finite_scores": 0,
+      "top_k_errors": 0,
+      "split_leakage": 0,
+      "bounds_errors": 0
+    },
+    "prompt_4": {
+      "num_rows": 160,
+      "duplicates": 0,
+      "non_finite_scores": 0,
+      "top_k_errors": 0,
+      "split_leakage": 0,
+      "bounds_errors": 0
+    },
+    "hybrid_1": {
+      "num_rows": 160,
+      "duplicates": 0,
+      "non_finite_scores": 0,
+      "top_k_errors": 0,
+      "split_leakage": 0,
+      "bounds_errors": 0
+    }
+  },
+  "errors": []
+}

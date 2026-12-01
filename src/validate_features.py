@@ -87,7 +87,7 @@ def run_feature_validation(
         for i, (m_row, i_row) in enumerate(zip(manifest_rows, index_rows)):
             if (
                 int(i_row["embedding_index"]) != i
-                or int(i_row["image_id"]) != int(m_row["image_id"])
+                or str(i_row["image_id"]) != str(m_row["image_id"])
                 or i_row["sha256"] != m_row["sha256"]
                 or i_row["split"] != m_row["split"]
             ):
@@ -107,7 +107,7 @@ def run_feature_validation(
     total_boxes = 0
 
     for m_row, d_rec in zip(manifest_rows, det_records):
-        if int(d_rec["image_id"]) != int(m_row["image_id"]) or d_rec["sha256"] != m_row["sha256"]:
+        if str(d_rec["image_id"]) != str(m_row["image_id"]) or d_rec["sha256"] != m_row["sha256"]:
             bbox_errors.append(f"Detection record alignment mismatch at image_id={m_row['image_id']}")
             continue
         w = float(d_rec["width"])
@@ -165,19 +165,29 @@ def run_feature_validation(
     if not model_info_ok:
         errors.append("results/model_info.json missing required source, version, license, or exposure disclosure")
 
-    # 5. Anti-leakage static code check on Phase 2 modules
+    # 5. Anti-leakage AST check on Phase 2 extraction modules (ignores docstrings)
+    import ast
+
     phase2_files = [
         root / "src" / "extract_clip.py",
         root / "src" / "extract_yolo.py",
         root / "src" / "build_index.py",
     ]
-    forbidden_tokens = ["evaluation/private", "captions_val2017", "instances_val2017"]
+    forbidden_tokens = ["evaluation/private", "private_eval_dir", "captions_val2017", "instances_val2017"]
     leakage_hits: list[str] = []
     for pfile in phase2_files:
-        text = pfile.read_text(encoding="utf-8")
-        for tok in forbidden_tokens:
-            if tok in text:
-                leakage_hits.append(f"{pfile.name}:{tok}")
+        tree = ast.parse(pfile.read_text(encoding="utf-8"))
+        docstring_nodes = set()
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and node.body:
+                first = node.body[0]
+                if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+                    docstring_nodes.add(id(first.value))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docstring_nodes:
+                for tok in forbidden_tokens:
+                    if tok in node.value:
+                        leakage_hits.append(f"{pfile.name}:{tok}")
     if leakage_hits:
         errors.append(f"Forbidden private-data references found in Phase 2 modules: {leakage_hits}")
 

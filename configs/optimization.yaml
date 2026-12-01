@@ -1,0 +1,19 @@
+# Fixed before computing Phase 4.2 trial rankings. Applies only to development.
+prompts:
+  - A person next to a car.
+  - A pedestrian standing beside a car.
+  - A person standing close to an automobile.
+  - A street scene with a person beside a car.
+  - A pedestrian near the side of a car.
+ensemble: equal mean of the five unit text vectors, followed by L2 normalization
+# First compare original V2 (no final period), then prompts in file order, then ensemble.
+# V4 uses the original unpunctuated query throughout, including its control.
+hybrid_grid:
+  clip: [0.0, 0.25, 0.5]
+  class_confidence: [0.25, 0.5]
+  # spatial = 1 - clip - class_confidence. Keep thresholds and fallbacks from search.yaml.
+selection:
+  lower_bound_k_order: [10, 5, 20]
+  ties: first in trial order (V1, V2, V3, V4, prompts, ensemble, grid in nested list order)
+  uncertain: official precision unavailable; use confirmed positives divided by K for selection
+  outside_scope: retain rank and denominator K, count zero positives; report separately

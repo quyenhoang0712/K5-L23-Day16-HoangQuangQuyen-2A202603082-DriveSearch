@@ -182,7 +182,7 @@ def run_yolo_extraction(
 
                         cache_id = f"{row['image_id']}_{row['sha256']}"
                         cache_map[cache_id] = {
-                            "image_id": int(row["image_id"]),
+                            "image_id": str(row["image_id"]),
                             "file_name": row["file_name"],
                             "relative_path": row["relative_path"],
                             "split": row["split"],

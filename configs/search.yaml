@@ -1,0 +1,62 @@
+experiment:
+  name: Day16-DriveSearch
+  phase: 3.2
+  seed: 82
+  manifest_sha256: "de49989235c591afdedd2f23e3dc9d3c36a62c909032be04ef8a518bb44adc5b"
+  active_split: development
+  parameters_locked: false
+  top_k_values: [5, 10, 20]
+
+queries:
+  primary_en: "A person next to a car"
+  primary_vi: "Người ở cạnh ô tô"
+  # Explicit, auditable Vietnamese -> English query mapping (CLIP is not claimed to natively understand Vietnamese).
+  vi_to_en_mapping:
+    "Người ở cạnh ô tô": "A person next to a car"
+    "người ở cạnh ô tô": "A person next to a car"
+    "Người đứng cạnh ô tô": "A person standing next to a car"
+
+paths:
+  experiment_config: "configs/experiment.yaml"
+  manifest_csv: "data/metadata/manifest.csv"
+  image_embeddings_npy: "features/image_embeddings.npy"
+  image_index_csv: "features/image_index.csv"
+  detections_json: "features/detections.json"
+  text_query_cache_npz: "data/cache/features/text_query_cache.npz"
+  development_results_dir: "results/development"
+  candidate_results_dir: "results"
+  development_review_csv: "evaluation/development_review.csv"
+  search_validation_json: "results/development/search_validation.json"
+
+v1_class_search:
+  required_classes: ["person", "car"]
+  tie_breaker: "seed_82_then_image_id"
+
+v2_semantic_search:
+  model_name: "ViT-B-32"
+  pretrained: "openai"
+  similarity: "cosine"
+
+v3_spatial_search:
+  # All spatial computations use 2D normalized/pixel bounding boxes only (never physical 3D distance).
+  min_person_conf: 0.25
+  min_car_conf: 0.25
+  # Normalized edge gap decay scale relative to max(person_diag, car_diag).
+  edge_distance_decay: 0.75
+  # Ideal vertical overlap weight vs horizontal adjacency weight.
+  weights:
+    proximity: 0.50
+    vertical_overlap: 0.30
+    horizontal_adjacency: 0.20
+  # Penalize boxes where one is strictly stacked above/below with wide vertical gap.
+  min_vertical_overlap_for_side_by_side: 0.15
+
+v4_hybrid_search:
+  clip_norm_method: "minmax_pool"
+  weights:
+    clip: 0.45
+    class_confidence: 0.20
+    spatial: 0.35
+  # Fallback attenuation when YOLO detects only one of {person, car} or neither.
+  partial_class_factor: 0.25
+  missing_pair_spatial_score: 0.0

@@ -1,0 +1,8 @@
+method,prompt,P@5_precision,P@5_lower_bound,P@5_upper_bound,P@5_status,P@5_positives,P@5_uncertain,P@5_outside_scope,P@10_precision,P@10_lower_bound,P@10_upper_bound,P@10_status,P@10_positives,P@10_uncertain,P@10_outside_scope,P@20_precision,P@20_lower_bound,P@20_upper_bound,P@20_status,P@20_positives,P@20_uncertain,P@20_outside_scope
+v2,A person next to a car,0.0,0.0,0.0,COMPUTED,0,0,0,0.1,0.1,0.1,COMPUTED,1,0,0,,0.1,0.2,BLOCKED_UNCERTAIN_IN_TOP_K,2,2,1
+prompt_1,A person next to a car.,0.0,0.0,0.0,COMPUTED,0,0,0,0.1,0.1,0.1,COMPUTED,1,0,0,,0.15,0.25,BLOCKED_UNCERTAIN_IN_TOP_K,3,2,0
+prompt_2,A pedestrian standing beside a car.,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,3,1,0,,0.4,0.5,BLOCKED_UNCERTAIN_IN_TOP_K,4,1,0,,0.35,0.45,BLOCKED_UNCERTAIN_IN_TOP_K,7,2,1
+prompt_3,A person standing close to an automobile.,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,3,1,0,,0.3,0.5,BLOCKED_UNCERTAIN_IN_TOP_K,3,2,1,,0.25,0.35,BLOCKED_UNCERTAIN_IN_TOP_K,5,2,1
+prompt_4,A street scene with a person beside a car.,,0.8,1.0,BLOCKED_UNCERTAIN_IN_TOP_K,4,1,0,,0.5,0.7,BLOCKED_UNCERTAIN_IN_TOP_K,5,2,0,,0.35,0.5,BLOCKED_UNCERTAIN_IN_TOP_K,7,3,1
+prompt_5,A pedestrian near the side of a car.,0.0,0.0,0.0,COMPUTED,0,0,0,0.1,0.1,0.1,COMPUTED,1,0,0,,0.2,0.3,BLOCKED_UNCERTAIN_IN_TOP_K,4,2,0
+ensemble,"equal mean of the five unit text vectors, followed by L2 normalization",,0.4,0.6,BLOCKED_UNCERTAIN_IN_TOP_K,2,1,0,,0.3,0.5,BLOCKED_UNCERTAIN_IN_TOP_K,3,2,0,,0.2,0.3,BLOCKED_UNCERTAIN_IN_TOP_K,4,2,1

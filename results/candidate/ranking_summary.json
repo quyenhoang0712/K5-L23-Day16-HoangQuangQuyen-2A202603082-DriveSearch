@@ -1,0 +1,420 @@
+{
+  "project": "Day16-DriveSearch",
+  "phase": "4.4",
+  "split": "candidate",
+  "generated_at_utc": "2026-11-30T15:18:47.967033+00:00",
+  "seed": 82,
+  "parameters_locked": true,
+  "primary_method": "v1",
+  "parameter_lock_sha256": "d9eb8290088960a75a19d228cc89665002f5d31379bff7ddc095cb111b58d7e0",
+  "config_sha256": "c45c298293f83ff77b07473746a53c6aa96b14c0a688b24d4a13d4c3c81d70a5",
+  "manifest_sha256": "de49989235c591afdedd2f23e3dc9d3c36a62c909032be04ef8a518bb44adc5b",
+  "num_candidate_images": 160,
+  "candidate_source_counts": {
+    "Wikimedia Commons": 80,
+    "BDD100K": 80
+  },
+  "reproducibility_verified": true,
+  "top_k_values": [
+    5,
+    10,
+    20
+  ],
+  "ranking_csv_sha256": {
+    "ranking_v1.csv": "2a21b57ea909072f4d8cb9d53476e769768e2bd6954efc0aa04fd65a09a535b0",
+    "ranking_v2.csv": "c76cbeea5886e3db78d45b5ab5623bc1a281378c76f6152b4bdc1b1c7440db2b",
+    "ranking_v3.csv": "19bb310d796290aaa72963182221bbb6372d10171aea61324a2a946a3f13007a",
+    "ranking_v4.csv": "7f306615e5a47b209ae690074d2228f3c84550a83d72fdffb0e3710c1acc2681",
+    "ranking_prompt_4.csv": "9c003a502112afd7de9de7cfe7e64f37e7f28480af2b4fcb676a79d5c37cea41",
+    "ranking_hybrid_1.csv": "c8334b7055b64e27c859333fb1d6d761a4564e71d714b26d8adf73575dab6246"
+  },
+  "pooled_top_20_counts": {
+    "combined_unique_images": 64,
+    "cross_domain_unique_images": 89,
+    "full_candidate_images": 160
+  },
+  "methods": {
+    "v1": {
+      "description": "V1 Class Search: YOLO11n required_classes=[person, car] (primary locked method)",
+      "num_ranked": 160,
+      "score_min": 0.0,
+      "score_max": 2.892385,
+      "score_mean": 1.938594,
+      "top_k_image_ids": {
+        "5": [
+          "wiki_165237254",
+          "wiki_88416071",
+          "wiki_88416039",
+          "wiki_81363627",
+          "wiki_146431745"
+        ],
+        "10": [
+          "wiki_165237254",
+          "wiki_88416071",
+          "wiki_88416039",
+          "wiki_81363627",
+          "wiki_146431745",
+          "wiki_111062721",
+          "wiki_172238208",
+          "wiki_127084888",
+          "9cbae107-e335105e",
+          "wiki_146431746"
+        ],
+        "20": [
+          "wiki_165237254",
+          "wiki_88416071",
+          "wiki_88416039",
+          "wiki_81363627",
+          "wiki_146431745",
+          "wiki_111062721",
+          "wiki_172238208",
+          "wiki_127084888",
+          "9cbae107-e335105e",
+          "wiki_146431746",
+          "wiki_32385341",
+          "wiki_8265929",
+          "wiki_2535547",
+          "a91b7555-00000910",
+          "wiki_7597966",
+          "wiki_79893002",
+          "833d3e64-00000000",
+          "wiki_92319016",
+          "857308ee-ede3c311",
+          "wiki_146443931"
+        ]
+      },
+      "top_k_source_counts": {
+        "5": {
+          "Wikimedia Commons": 5
+        },
+        "10": {
+          "Wikimedia Commons": 9,
+          "BDD100K": 1
+        },
+        "20": {
+          "Wikimedia Commons": 16,
+          "BDD100K": 4
+        }
+      }
+    },
+    "v2": {
+      "description": "V2 CLIP Original: ViT-B-32 GELU cosine with original prompt 'A person next to a car'",
+      "num_ranked": 160,
+      "score_min": 0.179267,
+      "score_max": 0.281887,
+      "score_mean": 0.228507,
+      "top_k_image_ids": {
+        "5": [
+          "a463a36f-d81ea37e",
+          "80c62ee8-636d6d0f",
+          "93505616-aeb546f8",
+          "957e6dd4-565624e3",
+          "a757fed9-8d6033ff"
+        ],
+        "10": [
+          "a463a36f-d81ea37e",
+          "80c62ee8-636d6d0f",
+          "93505616-aeb546f8",
+          "957e6dd4-565624e3",
+          "a757fed9-8d6033ff",
+          "93fcc01f-00000000",
+          "9dbd0a28-f14126ed",
+          "wiki_25589072",
+          "8d151cff-241a919e",
+          "97b17538-00000000"
+        ],
+        "20": [
+          "a463a36f-d81ea37e",
+          "80c62ee8-636d6d0f",
+          "93505616-aeb546f8",
+          "957e6dd4-565624e3",
+          "a757fed9-8d6033ff",
+          "93fcc01f-00000000",
+          "9dbd0a28-f14126ed",
+          "wiki_25589072",
+          "8d151cff-241a919e",
+          "97b17538-00000000",
+          "a9a5251f-8b96382b",
+          "95619ecb-4277b02b",
+          "84d7e0cf-95b24c51",
+          "a1ce7d45-3f127b69",
+          "85e5f977-2ed438d4",
+          "8b8b26ce-00000000",
+          "7d35e395-ae41f911",
+          "a9000110-abf52cf0",
+          "957e6dd4-dd8f3d3d",
+          "9a888ffa-c3840001"
+        ]
+      },
+      "top_k_source_counts": {
+        "5": {
+          "BDD100K": 5
+        },
+        "10": {
+          "BDD100K": 9,
+          "Wikimedia Commons": 1
+        },
+        "20": {
+          "BDD100K": 19,
+          "Wikimedia Commons": 1
+        }
+      }
+    },
+    "v3": {
+      "description": "V3 Spatial Search: 2D bounding-box proximity, vertical overlap, and horizontal adjacency",
+      "num_ranked": 160,
+      "score_min": 0.0,
+      "score_max": 1.0,
+      "score_mean": 0.375649,
+      "top_k_image_ids": {
+        "5": [
+          "wiki_88416071",
+          "wiki_7420939",
+          "97988060-00000000",
+          "wiki_39983684",
+          "wiki_135893448"
+        ],
+        "10": [
+          "wiki_88416071",
+          "wiki_7420939",
+          "97988060-00000000",
+          "wiki_39983684",
+          "wiki_135893448",
+          "957e6dd4-565624e3",
+          "wiki_1622403",
+          "wiki_146457083",
+          "wiki_15788053",
+          "wiki_2535547"
+        ],
+        "20": [
+          "wiki_88416071",
+          "wiki_7420939",
+          "97988060-00000000",
+          "wiki_39983684",
+          "wiki_135893448",
+          "957e6dd4-565624e3",
+          "wiki_1622403",
+          "wiki_146457083",
+          "wiki_15788053",
+          "wiki_2535547",
+          "wiki_57509503",
+          "wiki_165237254",
+          "84cad8e7-6a28398d",
+          "wiki_92319016",
+          "wiki_71170640",
+          "a91b7555-00000305",
+          "wiki_146443931",
+          "wiki_84540226",
+          "857308ee-ede3c311",
+          "wiki_135283213"
+        ]
+      },
+      "top_k_source_counts": {
+        "5": {
+          "Wikimedia Commons": 4,
+          "BDD100K": 1
+        },
+        "10": {
+          "Wikimedia Commons": 8,
+          "BDD100K": 2
+        },
+        "20": {
+          "Wikimedia Commons": 15,
+          "BDD100K": 5
+        }
+      }
+    },
+    "v4": {
+      "description": "V4 Hybrid Original: weighted original prompt CLIP (0.45) + class_confidence (0.20) + spatial (0.35)",
+      "num_ranked": 160,
+      "score_min": 0.059247,
+      "score_max": 0.913873,
+      "score_mean": 0.437045,
+      "top_k_image_ids": {
+        "5": [
+          "957e6dd4-565624e3",
+          "97b17538-00000000",
+          "8d151cff-241a919e",
+          "857308ee-ede3c311",
+          "95619ecb-4277b02b"
+        ],
+        "10": [
+          "957e6dd4-565624e3",
+          "97b17538-00000000",
+          "8d151cff-241a919e",
+          "857308ee-ede3c311",
+          "95619ecb-4277b02b",
+          "9cbae107-e335105e",
+          "wiki_135283213",
+          "wiki_165237254",
+          "wiki_2117182",
+          "wiki_88416071"
+        ],
+        "20": [
+          "957e6dd4-565624e3",
+          "97b17538-00000000",
+          "8d151cff-241a919e",
+          "857308ee-ede3c311",
+          "95619ecb-4277b02b",
+          "9cbae107-e335105e",
+          "wiki_135283213",
+          "wiki_165237254",
+          "wiki_2117182",
+          "wiki_88416071",
+          "wiki_63695552",
+          "84cad8e7-6a28398d",
+          "wiki_2535547",
+          "wiki_135893448",
+          "wiki_146431746",
+          "wiki_15788053",
+          "wiki_68815710",
+          "97988060-00000000",
+          "wiki_83645987",
+          "wiki_81363627"
+        ]
+      },
+      "top_k_source_counts": {
+        "5": {
+          "BDD100K": 5
+        },
+        "10": {
+          "BDD100K": 6,
+          "Wikimedia Commons": 4
+        },
+        "20": {
+          "BDD100K": 8,
+          "Wikimedia Commons": 12
+        }
+      }
+    },
+    "prompt_4": {
+      "description": "CLIP Optimized Prompt: ViT-B-32 GELU cosine with 'A street scene with a person beside a car.'",
+      "num_ranked": 160,
+      "score_min": 0.183669,
+      "score_max": 0.289759,
+      "score_mean": 0.239267,
+      "top_k_image_ids": {
+        "5": [
+          "wiki_135283213",
+          "wiki_2535547",
+          "a91b7555-00000770",
+          "wiki_133266521",
+          "wiki_81363627"
+        ],
+        "10": [
+          "wiki_135283213",
+          "wiki_2535547",
+          "a91b7555-00000770",
+          "wiki_133266521",
+          "wiki_81363627",
+          "wiki_88416071",
+          "wiki_2117182",
+          "95619ecb-4277b02b",
+          "8d151cff-241a919e",
+          "wiki_79893002"
+        ],
+        "20": [
+          "wiki_135283213",
+          "wiki_2535547",
+          "a91b7555-00000770",
+          "wiki_133266521",
+          "wiki_81363627",
+          "wiki_88416071",
+          "wiki_2117182",
+          "95619ecb-4277b02b",
+          "8d151cff-241a919e",
+          "wiki_79893002",
+          "wiki_146431746",
+          "wiki_8265929",
+          "wiki_32385341",
+          "wiki_15788053",
+          "wiki_142328251",
+          "833d3e64-00000000",
+          "9cbae107-e335105e",
+          "wiki_51154425",
+          "957e6dd4-565624e3",
+          "a06a4b0e-c5241837"
+        ]
+      },
+      "top_k_source_counts": {
+        "5": {
+          "Wikimedia Commons": 4,
+          "BDD100K": 1
+        },
+        "10": {
+          "Wikimedia Commons": 7,
+          "BDD100K": 3
+        },
+        "20": {
+          "Wikimedia Commons": 13,
+          "BDD100K": 7
+        }
+      }
+    },
+    "hybrid_1": {
+      "description": "Class + Spatial Optimized: weighted CLIP (0.00) + class_confidence (0.25) + spatial (0.75)",
+      "num_ranked": 160,
+      "score_min": 0.0,
+      "score_max": 0.978656,
+      "score_mean": 0.393796,
+      "top_k_image_ids": {
+        "5": [
+          "wiki_165237254",
+          "wiki_88416071",
+          "857308ee-ede3c311",
+          "wiki_88416039",
+          "wiki_2535547"
+        ],
+        "10": [
+          "wiki_165237254",
+          "wiki_88416071",
+          "857308ee-ede3c311",
+          "wiki_88416039",
+          "wiki_2535547",
+          "wiki_2117182",
+          "wiki_92319016",
+          "wiki_135893448",
+          "wiki_15788053",
+          "wiki_146443931"
+        ],
+        "20": [
+          "wiki_165237254",
+          "wiki_88416071",
+          "857308ee-ede3c311",
+          "wiki_88416039",
+          "wiki_2535547",
+          "wiki_2117182",
+          "wiki_92319016",
+          "wiki_135893448",
+          "wiki_15788053",
+          "wiki_146443931",
+          "wiki_57509503",
+          "wiki_39983684",
+          "9cbae107-e335105e",
+          "wiki_146442412",
+          "97b17538-00000000",
+          "957e6dd4-565624e3",
+          "wiki_7420939",
+          "wiki_3825340",
+          "wiki_146431746",
+          "a91b7555-00000305"
+        ]
+      },
+      "top_k_source_counts": {
+        "5": {
+          "Wikimedia Commons": 4,
+          "BDD100K": 1
+        },
+        "10": {
+          "Wikimedia Commons": 9,
+          "BDD100K": 1
+        },
+        "20": {
+          "Wikimedia Commons": 15,
+          "BDD100K": 5
+        }
+      }
+    }
+  },
+  "evaluation_status": "CANDIDATE_RANKED_AWAITING_BLIND_REVIEW"
+}

@@ -1,0 +1,228 @@
+{
+  "project": "Day16-DriveSearch",
+  "phase": 3,
+  "split": "development",
+  "generated_at_utc": "2026-11-30T05:33:05.517365+00:00",
+  "seed": 82,
+  "parameters_locked": false,
+  "manifest_sha256": "de49989235c591afdedd2f23e3dc9d3c36a62c909032be04ef8a518bb44adc5b",
+  "search_config_sha256": "7ea3151e6a0b9abe239b0357227b66840b68471f01eb905a13d4f668ef280658",
+  "num_candidate_images_in_split": 40,
+  "query": {
+    "original_query": "A person next to a car",
+    "resolved_english_query": "A person next to a car",
+    "was_mapped_from_vi": false,
+    "mapping_note": "Used English query directly."
+  },
+  "top_k_values": [
+    5,
+    10,
+    20
+  ],
+  "ranking_csv_sha256": {
+    "ranking_v1.csv": "17200b952561de295ee9b69059b45ef8a8fbbd8ce607ed08f12606a45b580f49",
+    "ranking_v2.csv": "ccea07eaadf1ff5b36c89129308aa8c8bbb8e81627383c3d347efef039d328c0",
+    "ranking_v3.csv": "7df8296b769b1072c2bfbf0995d7c3402bb97a65f894249c6f8dc7841569f7e4",
+    "ranking_v4.csv": "b440534c741b8b78900424d89fe3b92a26112129f8202d9077d1b5aa0ae1c0d1"
+  },
+  "methods": {
+    "v1": {
+      "num_ranked": 40,
+      "score_min": 0.0,
+      "score_max": 2.884804,
+      "score_mean": 1.873167,
+      "top_k_image_ids": {
+        "5": [
+          "wiki_174599088",
+          "wiki_79893214",
+          "wiki_28238573",
+          "wiki_103576519",
+          "wiki_38344356"
+        ],
+        "10": [
+          "wiki_174599088",
+          "wiki_79893214",
+          "wiki_28238573",
+          "wiki_103576519",
+          "wiki_38344356",
+          "wiki_11297098",
+          "wiki_71795049",
+          "wiki_200575567",
+          "wiki_193619819",
+          "wiki_1834521"
+        ],
+        "20": [
+          "wiki_174599088",
+          "wiki_79893214",
+          "wiki_28238573",
+          "wiki_103576519",
+          "wiki_38344356",
+          "wiki_11297098",
+          "wiki_71795049",
+          "wiki_200575567",
+          "wiki_193619819",
+          "wiki_1834521",
+          "wiki_118748921",
+          "9e86ec05-56319156",
+          "00e9be89-00001450",
+          "44054e56-80ad2e95",
+          "92279158-82689284",
+          "wiki_37504794",
+          "932c1c93-91f79869",
+          "334a5532-626459bd",
+          "wiki_20276185",
+          "wiki_36283223"
+        ]
+      }
+    },
+    "v2": {
+      "num_ranked": 40,
+      "score_min": 0.195122,
+      "score_max": 0.29482,
+      "score_mean": 0.235265,
+      "top_k_image_ids": {
+        "5": [
+          "334a5532-626459bd",
+          "92279158-82689284",
+          "802ad4e3-9d3121d3",
+          "5b37ba9e-511c073e",
+          "8289fae6-8b576293"
+        ],
+        "10": [
+          "334a5532-626459bd",
+          "92279158-82689284",
+          "802ad4e3-9d3121d3",
+          "5b37ba9e-511c073e",
+          "8289fae6-8b576293",
+          "932c1c93-91f79869",
+          "4f45d5ce-d87a28f1",
+          "608640e2-67700f57",
+          "9b0e122c-3ead3b61",
+          "wiki_200575567"
+        ],
+        "20": [
+          "334a5532-626459bd",
+          "92279158-82689284",
+          "802ad4e3-9d3121d3",
+          "5b37ba9e-511c073e",
+          "8289fae6-8b576293",
+          "932c1c93-91f79869",
+          "4f45d5ce-d87a28f1",
+          "608640e2-67700f57",
+          "9b0e122c-3ead3b61",
+          "wiki_200575567",
+          "9e86ec05-56319156",
+          "wiki_118748921",
+          "wiki_71795049",
+          "4230553d-d5a0ab9d",
+          "41fcc817-00000000",
+          "wiki_40887835",
+          "44054e56-80ad2e95",
+          "bab692c9-efde0b04",
+          "9c41986f-a196bc12",
+          "wiki_79893214"
+        ]
+      }
+    },
+    "v3": {
+      "num_ranked": 40,
+      "score_min": 0.0,
+      "score_max": 1.0,
+      "score_mean": 0.322034,
+      "top_k_image_ids": {
+        "5": [
+          "wiki_118748921",
+          "wiki_11297098",
+          "wiki_37504794",
+          "wiki_71795049",
+          "wiki_79893214"
+        ],
+        "10": [
+          "wiki_118748921",
+          "wiki_11297098",
+          "wiki_37504794",
+          "wiki_71795049",
+          "wiki_79893214",
+          "wiki_38344356",
+          "wiki_174599088",
+          "wiki_193619819",
+          "wiki_1834521",
+          "wiki_200575567"
+        ],
+        "20": [
+          "wiki_118748921",
+          "wiki_11297098",
+          "wiki_37504794",
+          "wiki_71795049",
+          "wiki_79893214",
+          "wiki_38344356",
+          "wiki_174599088",
+          "wiki_193619819",
+          "wiki_1834521",
+          "wiki_200575567",
+          "wiki_28238573",
+          "wiki_103576519",
+          "92279158-82689284",
+          "9e86ec05-56319156",
+          "00e9be89-00001450",
+          "44054e56-80ad2e95",
+          "4f45d5ce-d87a28f1",
+          "00e9be89-00001825",
+          "wiki_146691467",
+          "932c1c93-91f79869"
+        ]
+      }
+    },
+    "v4": {
+      "num_ranked": 40,
+      "score_min": 0.046649,
+      "score_max": 0.751223,
+      "score_mean": 0.381133,
+      "top_k_image_ids": {
+        "5": [
+          "wiki_71795049",
+          "wiki_118748921",
+          "wiki_200575567",
+          "wiki_79893214",
+          "wiki_38344356"
+        ],
+        "10": [
+          "wiki_71795049",
+          "wiki_118748921",
+          "wiki_200575567",
+          "wiki_79893214",
+          "wiki_38344356",
+          "wiki_174599088",
+          "wiki_1834521",
+          "wiki_103576519",
+          "wiki_28238573",
+          "92279158-82689284"
+        ],
+        "20": [
+          "wiki_71795049",
+          "wiki_118748921",
+          "wiki_200575567",
+          "wiki_79893214",
+          "wiki_38344356",
+          "wiki_174599088",
+          "wiki_1834521",
+          "wiki_103576519",
+          "wiki_28238573",
+          "92279158-82689284",
+          "wiki_11297098",
+          "9e86ec05-56319156",
+          "wiki_37504794",
+          "wiki_193619819",
+          "334a5532-626459bd",
+          "44054e56-80ad2e95",
+          "00e9be89-00001450",
+          "802ad4e3-9d3121d3",
+          "932c1c93-91f79869",
+          "8289fae6-8b576293"
+        ]
+      }
+    }
+  },
+  "development_review_generated": true,
+  "evaluation_status": "PENDING_USER_DEVELOPMENT_REVIEW"
+}

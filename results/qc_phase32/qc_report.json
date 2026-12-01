@@ -1,0 +1,38 @@
+{
+  "generated_at_utc": "2026-11-30T05:29:08.820139+00:00",
+  "seed": 82,
+  "sources": {
+    "bdd100k": {
+      "input_count": 100,
+      "corrupted": 0,
+      "qc_rejected": 0,
+      "dup_rejected": 0,
+      "eligible": 100
+    },
+    "wikimedia": {
+      "input_count": 128,
+      "corrupted": 0,
+      "qc_rejected": 26,
+      "dup_rejected": 0,
+      "eligible": 102
+    }
+  },
+  "quarantined_total": 28,
+  "final_counts": {
+    "total": 200,
+    "development": 40,
+    "candidate": 160,
+    "bdd100k_development": 20,
+    "bdd100k_candidate": 80,
+    "wikimedia_development": 20,
+    "wikimedia_candidate": 80
+  },
+  "min_cross_split_phash_distance": 12,
+  "cross_split_video_or_series_overlap": 0,
+  "development_contact_sheets": [
+    "results/qc_phase32/contact_sheets/dev_phase32_page_1.png",
+    "results/qc_phase32/contact_sheets/dev_phase32_page_2.png",
+    "results/qc_phase32/contact_sheets/dev_phase32_page_3.png",
+    "results/qc_phase32/contact_sheets/dev_phase32_page_4.png"
+  ]
+}

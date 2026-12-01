@@ -1,0 +1,174 @@
+{
+  "evaluated_at_utc": "2026-11-30T14:57:44.732413+00:00",
+  "split": "development",
+  "all_development_reviewed": true,
+  "review_sha256": "935c5cfe074d97fdb599cb85b7d4aab190e3c588261ef51c80c399e4025895bb",
+  "review_counts": {
+    "total": 40,
+    "positive": 13,
+    "negative": 22,
+    "uncertain": 4,
+    "outside_scope": 1,
+    "pending": 0
+  },
+  "outside_scope_rule": "Outside Scope occupies its retrieved rank and counts zero toward the numerator at fixed K.",
+  "metrics": {
+    "v1": {
+      "P@5": {
+        "k": 5,
+        "precision": 0.8,
+        "lower_bound": 0.8,
+        "upper_bound": 0.8,
+        "positives": 4,
+        "uncertain": 0,
+        "outside_scope": 1,
+        "status": "COMPUTED"
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.8,
+        "upper_bound": 0.9,
+        "positives": 8,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.5,
+        "upper_bound": 0.55,
+        "positives": 10,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      }
+    },
+    "v2": {
+      "P@5": {
+        "k": 5,
+        "precision": 0.0,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0,
+        "positives": 0,
+        "uncertain": 0,
+        "outside_scope": 0,
+        "status": "COMPUTED"
+      },
+      "P@10": {
+        "k": 10,
+        "precision": 0.1,
+        "lower_bound": 0.1,
+        "upper_bound": 0.1,
+        "positives": 1,
+        "uncertain": 0,
+        "outside_scope": 0,
+        "status": "COMPUTED"
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.1,
+        "upper_bound": 0.2,
+        "positives": 2,
+        "uncertain": 2,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049",
+          "wiki_40887835"
+        ]
+      }
+    },
+    "v3": {
+      "P@5": {
+        "k": 5,
+        "precision": null,
+        "lower_bound": 0.6,
+        "upper_bound": 0.8,
+        "positives": 3,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.8,
+        "upper_bound": 0.9,
+        "positives": 8,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.5,
+        "upper_bound": 0.6,
+        "positives": 10,
+        "uncertain": 2,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049",
+          "wiki_146691467"
+        ]
+      }
+    },
+    "v4": {
+      "P@5": {
+        "k": 5,
+        "precision": null,
+        "lower_bound": 0.6,
+        "upper_bound": 0.8,
+        "positives": 3,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.7,
+        "upper_bound": 0.8,
+        "positives": 7,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.5,
+        "upper_bound": 0.55,
+        "positives": 10,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      }
+    }
+  }
+}

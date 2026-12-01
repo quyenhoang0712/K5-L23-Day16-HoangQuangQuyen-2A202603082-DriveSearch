@@ -1,0 +1,71 @@
+{
+  "audited_at_utc": "2026-11-30T05:44:12.513946+00:00",
+  "manifest_sha256": "de49989235c591afdedd2f23e3dc9d3c36a62c909032be04ef8a518bb44adc5b",
+  "bdd100k": {
+    "active_count": 100,
+    "license_name": "UC Berkeley / BDD100K License",
+    "license_url": "https://doc.bdd100k.com/license.html",
+    "local_license_md_present": true,
+    "non_commercial_research_permitted": true,
+    "commercial_use_allowed_by_default": false,
+    "upstream_mirror_checks": [
+      {
+        "label": "official_portal",
+        "url": "https://bdd-data.berkeley.edu/",
+        "reachable": false,
+        "status_code": null,
+        "error": "SSLError: HTTPSConnectionPool(host='bdd-data.berkeley.edu', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'bdd-data.berkeley.edu'. (_ssl.c:1011)\")))"
+      },
+      {
+        "label": "official_license",
+        "url": "https://doc.bdd100k.com/license.html",
+        "reachable": false,
+        "status_code": null,
+        "error": "ConnectionError: HTTPSConnectionPool(host='doc.bdd100k.com', port=443): Max retries exceeded with url: /license.html (Caused by NameResolutionError(\"HTTPSConnection(host='doc.bdd100k.com', port=443): Failed to resolve 'doc.bdd100k.com' ([Errno 8] nodename nor servname provided, or not known)\"))"
+      },
+      {
+        "label": "official_homepage",
+        "url": "https://www.bdd100k.com/",
+        "reachable": false,
+        "status_code": null,
+        "error": "ConnectTimeout: HTTPSConnectionPool(host='www.bdd100k.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.bdd100k.com', port=443) at 0x10b729f70>, 'Connection to www.bdd100k.com timed out. (connect timeout=10)'))"
+      },
+      {
+        "label": "legacy_dl_server",
+        "url": "http://dl.yf.io/bdd100k/",
+        "reachable": true,
+        "status_code": 200,
+        "final_url": "http://dl.yf.io/bdd100k/"
+      }
+    ],
+    "selection_report_license_note": "License copied from provided archive; upstream mirror and provenance not independently verified.",
+    "missing_or_incomplete_provenance": [
+      "Upstream archive origin: BDD100K_Day16_100_images.zip was provided locally as a pre-sampled 100-image subset; the upstream zip checksum from bdd-data.berkeley.edu was not independently verified against the full 100K archive.",
+      "Note in SOURCE_README.md: mentions 'BDD100K: Images 10K' on line 3 alongside 'Images 100K' in title; manifest source_archive_path uses train/img/*.jpg and val/img/*.jpg.",
+      "Original BDD100K per-image video timestamp/attribute metadata (weather/scene/timeofday JSON from det_20/labels) is not included in the 100-image ZIP.",
+      "Commercial restriction: BDD100K License permits educational, research, and non-profit use freely, while commercial use is restricted to BDD/BAIR Commons members or UC Berkeley OTL agreements."
+    ],
+    "source_readme_excerpt": "# BDD100K: A Diverse Driving Dataset for Heterogeneous Multitask Learning (Images 100K)\n\nBDD100K: Images 10K is a dataset for instance segmentation, semantic segmentation, and object detection tasks."
+  },
+  "wikimedia_commons": {
+    "active_count": 100,
+    "sha1_api_verified_count": 100,
+    "license_distribution": {
+      "CC BY-SA 3.0": 16,
+      "CC0": 17,
+      "CC BY-SA 4.0": 30,
+      "CC BY 2.0": 12,
+      "CC BY 3.0": 6,
+      "CC BY-SA 2.0": 8,
+      "CC BY 4.0": 6,
+      "Public domain": 2,
+      "CC BY 3.0 de": 1,
+      "CC BY-SA 3.0 it": 1,
+      "CC BY-SA 2.5": 1
+    },
+    "commercial_use_allowed_count": 100,
+    "share_alike_required_count": 56,
+    "per_image_issues": [],
+    "all_100_verified": true
+  }
+}

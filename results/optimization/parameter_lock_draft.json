@@ -1,0 +1,266 @@
+{
+  "status": "DRAFT_AWAITING_USER_CONFIRMATION",
+  "parameters_locked": false,
+  "user_confirmation": null,
+  "candidate_ranking_run": false,
+  "primary_method": "v1",
+  "matches_proposed_primary": true,
+  "config_path": "configs/search_final.yaml",
+  "config_sha256": "183348801237ad380fa140d0499629ba903d24bb9ef683c42eb9fc9cb317c5fd",
+  "selection": {
+    "lower_bound_k_order": [
+      10,
+      5,
+      20
+    ],
+    "trial_order": [
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "prompt_4",
+      "hybrid_1"
+    ],
+    "winner": "v1",
+    "vectors": {
+      "v1": [
+        0.8,
+        0.8,
+        0.5
+      ],
+      "v2": [
+        0.1,
+        0.0,
+        0.1
+      ],
+      "v3": [
+        0.8,
+        0.6,
+        0.5
+      ],
+      "v4": [
+        0.7,
+        0.6,
+        0.5
+      ],
+      "prompt_4": [
+        0.5,
+        0.8,
+        0.35
+      ],
+      "hybrid_1": [
+        0.8,
+        0.6,
+        0.5
+      ]
+    }
+  },
+  "proposed_configuration": {
+    "experiment": {
+      "name": "Day16-DriveSearch",
+      "phase": 4.3,
+      "active_split": "development",
+      "parameters_locked": false,
+      "seed": 82,
+      "top_k_values": [
+        5,
+        10,
+        20
+      ],
+      "manifest_sha256": "de49989235c591afdedd2f23e3dc9d3c36a62c909032be04ef8a518bb44adc5b"
+    },
+    "primary_method": "v1",
+    "queries": {
+      "primary_en": "A person next to a car",
+      "semantic_prompts": {
+        "A person next to a car": "A street scene with a person beside a car."
+      },
+      "primary_vi": "Người ở cạnh ô tô",
+      "vi_to_en_mapping": {
+        "Người ở cạnh ô tô": "A person next to a car",
+        "Người đứng cạnh ô tô": "A person standing next to a car"
+      }
+    },
+    "paths": {
+      "experiment_config": "configs/experiment.yaml",
+      "manifest_csv": "data/metadata/manifest.csv",
+      "image_embeddings_npy": "features/image_embeddings.npy",
+      "image_index_csv": "features/image_index.csv",
+      "detections_json": "features/detections.json",
+      "text_query_cache_npz": "data/cache/features/gelu_final/text_query_cache.npz",
+      "development_review_csv": "evaluation/development_review.csv",
+      "development_results_dir": "results/final_search/development",
+      "candidate_results_dir": "results/final_search/candidate",
+      "search_validation_json": "results/final_search/development/search_validation.json"
+    },
+    "detector": {
+      "architecture": "YOLO11n",
+      "library": "ultralytics 8.4.222",
+      "checkpoint": "data/cache/models/yolo11n.pt",
+      "checkpoint_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "confidence": 0.25,
+      "nms_iou": 0.45,
+      "target_classes": [
+        "person",
+        "car",
+        "truck",
+        "bus",
+        "motorcycle",
+        "bicycle"
+      ],
+      "preprocessing": "Ultralytics predict from image files, default letterbox at imgsz 640, RGB float32 scaled by 1/255"
+    },
+    "v1_class_search": {
+      "required_classes": [
+        "person",
+        "car"
+      ],
+      "tie_breaker": "seed_82_then_image_id"
+    },
+    "v2_semantic_search": {
+      "model_name": "ViT-B-32",
+      "activation": "GELU",
+      "pretrained": "openai",
+      "library": "open_clip 2.32.0",
+      "checkpoint_repo": "timm/vit_base_patch32_clip_224.openai",
+      "checkpoint_file": "open_clip_model.safetensors",
+      "checkpoint_sha256": "e6d1bd7789aa45192b3bf90570a789b478bae1b74ebcce7eddd908e83a2b7c31",
+      "similarity": "cosine",
+      "embedding": "L2 unit vector, float32, 512 dimensions",
+      "tokenizer": "SimpleTokenizer",
+      "context_length": 77,
+      "preprocessing": {
+        "mode": "RGB",
+        "interpolation": "bicubic",
+        "resize_mode": "shortest",
+        "crop": "center",
+        "size": [
+          224,
+          224
+        ],
+        "mean": [
+          0.48145466,
+          0.4578275,
+          0.40821073
+        ],
+        "std": [
+          0.26862954,
+          0.26130258,
+          0.27577711
+        ]
+      }
+    },
+    "v3_spatial_search": {
+      "min_person_conf": 0.25,
+      "min_car_conf": 0.25,
+      "edge_distance_decay": 0.75,
+      "weights": {
+        "proximity": 0.5,
+        "vertical_overlap": 0.3,
+        "horizontal_adjacency": 0.2
+      },
+      "min_vertical_overlap_for_side_by_side": 0.15
+    },
+    "v4_hybrid_search": {
+      "clip_norm_method": "minmax_pool",
+      "weights": {
+        "clip": 0.0,
+        "class_confidence": 0.25,
+        "spatial": 0.75
+      },
+      "partial_class_factor": 0.25,
+      "missing_pair_spatial_score": 0.0
+    },
+    "methods": {
+      "v1": "YOLO class baseline and proposed primary retrieval method",
+      "v2": "GELU cosine with original_prompt",
+      "prompt_4": "GELU cosine with the registered semantic prompt",
+      "v3": "YOLO spatial baseline",
+      "v4": "GELU original_prompt with original_hybrid_weights",
+      "hybrid_1": "YOLO class confidence and spatial score with v4_hybrid_search.weights"
+    },
+    "controls": {
+      "baseline_config": "configs/search.yaml",
+      "original_prompt": "A person next to a car",
+      "original_hybrid_weights": {
+        "clip": 0.45,
+        "class_confidence": 0.2,
+        "spatial": 0.35
+      },
+      "phase42_summary": "results/optimization/optimization_summary.json",
+      "registered_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "prompt_4",
+        "hybrid_1"
+      ],
+      "audit_architecture": "ViT-B-32-quickgelu",
+      "architecture_change_requires": "Regenerate image and text features with the same approved architecture and checkpoint in separate versioned caches, then verify row alignment, hashes and development replay before candidate evaluation."
+    },
+    "selection": {
+      "protocol": "configs/optimization.yaml",
+      "lower_bound_k_order": [
+        10,
+        5,
+        20
+      ],
+      "full_tie": "first in the preregistered trial order"
+    },
+    "evaluation_policy": {
+      "pending": "Any pending development review blocks all metrics.",
+      "uncertain": "Official precision is null if any Top-K entry is Uncertain.",
+      "bounds": "confirmed positives / K and (confirmed positives + Uncertain) / K",
+      "outside_scope": "Retain rank and denominator K, contribute zero positives.",
+      "domain_comparison": "Filter combined rankings by source, preserve scores and order, use K <= pool size."
+    },
+    "ranking_tie_break": {
+      "score_rounding": "6 decimal places before sorting",
+      "seeded_order": "Sort string IDs, shuffle with Python random.Random(82), take shuffled index ascending.",
+      "v1": [
+        "tier descending",
+        "score descending",
+        "total person and car detections descending",
+        "seeded index ascending",
+        "image_id ascending"
+      ],
+      "v2": [
+        "score descending",
+        "seeded index ascending",
+        "image_id ascending"
+      ],
+      "v3": [
+        "has pair descending",
+        "score descending",
+        "vertical overlap descending",
+        "seeded index ascending",
+        "image_id ascending"
+      ],
+      "v4": [
+        "score descending",
+        "seeded index ascending",
+        "image_id ascending"
+      ]
+    }
+  },
+  "input_sha256": {
+    "configs/search_final.yaml": "183348801237ad380fa140d0499629ba903d24bb9ef683c42eb9fc9cb317c5fd",
+    "configs/optimization.yaml": "bfff9069c319b19ac5b9db362432e7e08ffd21a51ee8fcd9c9f7a06bdc8d5b3e",
+    "configs/search.yaml": "7ea3151e6a0b9abe239b0357227b66840b68471f01eb905a13d4f668ef280658",
+    "results/optimization/optimization_summary.json": "0cc67ddb8611775a1f7fdf378671935a136d4c7abcac4f5e38ea60501864961b",
+    "data/metadata/manifest.csv": "de49989235c591afdedd2f23e3dc9d3c36a62c909032be04ef8a518bb44adc5b",
+    "data/metadata/split_manifest.csv": "f53dfcb93e0abc89fb2a491b808276b18b2b48992fc2f537ff1a3ca737e1a0c5",
+    "configs/experiment.yaml": "e5b616ccf0da23d9dc205de622db6e5e5ae06d80356d8d3e1602f07eb0588a71",
+    "features/image_index.csv": "4787b85d8df66ffe79cd759b08811fcddfaa7cebf026df170d053c3df42f6cdd",
+    "features/image_embeddings.npy": "9032cd2e76fa5203f3b579c7923f40c191fafb6a9ff411a4e6230fb51d1ea393",
+    "features/detections.json": "aaa5835ad6e78c0cc7271477a04f1c9bc10cefcf5c26fdc56f970eda8bde85d1",
+    "evaluation/development_review.csv": "935c5cfe074d97fdb599cb85b7d4aab190e3c588261ef51c80c399e4025895bb",
+    "data/cache/models/yolo11n.pt": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "results/development/ranking_v1.csv": "17200b952561de295ee9b69059b45ef8a8fbbd8ce607ed08f12606a45b580f49",
+    "results/development/ranking_v2.csv": "ccea07eaadf1ff5b36c89129308aa8c8bbb8e81627383c3d347efef039d328c0",
+    "results/development/ranking_v3.csv": "7df8296b769b1072c2bfbf0995d7c3402bb97a65f894249c6f8dc7841569f7e4",
+    "results/development/ranking_v4.csv": "b440534c741b8b78900424d89fe3b92a26112129f8202d9077d1b5aa0ae1c0d1"
+  },
+  "final_development_metrics_sha256": "3b29278c8cb6b96df9de2f8a4a2f9983cd706af850ab365529dd14c079687443"
+}

@@ -1,0 +1,41 @@
+{
+  "project": "Day16-DriveSearch",
+  "phase": 2,
+  "generated_at_utc": "2026-11-30T05:32:46.958845+00:00",
+  "manifest_sha256": "de49989235c591afdedd2f23e3dc9d3c36a62c909032be04ef8a518bb44adc5b",
+  "num_images_processed": 200,
+  "clip": {
+    "shape": [
+      200,
+      512
+    ],
+    "dtype": "float32",
+    "device_used": "cpu",
+    "device_mode": "cpu_fallback",
+    "batch_size": 4,
+    "cache_hits": 0,
+    "newly_encoded": 200,
+    "inference_time_seconds": 29.4584,
+    "embeddings_sha256": "9032cd2e76fa5203f3b579c7923f40c191fafb6a9ff411a4e6230fb51d1ea393",
+    "index_sha256": "4787b85d8df66ffe79cd759b08811fcddfaa7cebf026df170d053c3df42f6cdd"
+  },
+  "yolo": {
+    "num_images": 200,
+    "total_detections": 1735,
+    "detections_by_class": {
+      "car": 788,
+      "person": 804,
+      "truck": 62,
+      "motorcycle": 17,
+      "bicycle": 17,
+      "bus": 47
+    },
+    "device_used": "cpu",
+    "device_mode": "cpu_fallback",
+    "batch_size": 4,
+    "cache_hits": 0,
+    "newly_inferred": 200,
+    "inference_time_seconds": 27.4689,
+    "detections_sha256": "aaa5835ad6e78c0cc7271477a04f1c9bc10cefcf5c26fdc56f970eda8bde85d1"
+  }
+}

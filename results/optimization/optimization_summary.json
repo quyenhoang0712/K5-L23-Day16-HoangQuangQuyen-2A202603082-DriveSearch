@@ -1,0 +1,796 @@
+{
+  "split": "development",
+  "seed": 82,
+  "manifest_sha256": "de49989235c591afdedd2f23e3dc9d3c36a62c909032be04ef8a518bb44adc5b",
+  "review_sha256": "935c5cfe074d97fdb599cb85b7d4aab190e3c588261ef51c80c399e4025895bb",
+  "search_config_sha256": "7ea3151e6a0b9abe239b0357227b66840b68471f01eb905a13d4f668ef280658",
+  "protocol_sha256": "bfff9069c319b19ac5b9db362432e7e08ffd21a51ee8fcd9c9f7a06bdc8d5b3e",
+  "baseline_ranking_sha256": {
+    "ranking_v1.csv": "17200b952561de295ee9b69059b45ef8a8fbbd8ce607ed08f12606a45b580f49",
+    "ranking_v2.csv": "ccea07eaadf1ff5b36c89129308aa8c8bbb8e81627383c3d347efef039d328c0",
+    "ranking_v3.csv": "7df8296b769b1072c2bfbf0995d7c3402bb97a65f894249c6f8dc7841569f7e4",
+    "ranking_v4.csv": "b440534c741b8b78900424d89fe3b92a26112129f8202d9077d1b5aa0ae1c0d1"
+  },
+  "review_counts": {
+    "positive": 13,
+    "negative": 22,
+    "uncertain": 4,
+    "outside_scope": 1,
+    "pending": 0
+  },
+  "uncertain_ids": [
+    "wiki_146691467",
+    "wiki_71795049",
+    "wiki_24321675",
+    "wiki_40887835"
+  ],
+  "selection": {
+    "lower_bound_k_order": [
+      10,
+      5,
+      20
+    ],
+    "ties": "first in trial order (V1, V2, V3, V4, prompts, ensemble, grid in nested list order)",
+    "uncertain": "official precision unavailable; use confirmed positives divided by K for selection",
+    "outside_scope": "retain rank and denominator K, count zero positives; report separately"
+  },
+  "recommended": {
+    "semantic": "prompt_4",
+    "hybrid": "hybrid_1",
+    "overall": "v1"
+  },
+  "recommended_parameters": {
+    "semantic": {
+      "prompt": "A street scene with a person beside a car."
+    },
+    "hybrid": {
+      "clip": 0.0,
+      "class_confidence": 0.25,
+      "spatial": 0.75
+    },
+    "overall": {
+      "required_classes": [
+        "person",
+        "car"
+      ],
+      "tie_breaker": "seed_82_then_image_id"
+    }
+  },
+  "trial_order": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "prompt_1",
+    "prompt_2",
+    "prompt_3",
+    "prompt_4",
+    "prompt_5",
+    "ensemble",
+    "hybrid_1",
+    "hybrid_2",
+    "hybrid_3",
+    "hybrid_4",
+    "hybrid_5",
+    "hybrid_6"
+  ],
+  "parameters_locked": false,
+  "yolo_conf_threshold": 0.25,
+  "yolo_iou_threshold": 0.45,
+  "hybrid_query": "A person next to a car",
+  "hybrid_fallback": 0.25,
+  "spatial_config": {
+    "min_person_conf": 0.25,
+    "min_car_conf": 0.25,
+    "edge_distance_decay": 0.75,
+    "weights": {
+      "proximity": 0.5,
+      "vertical_overlap": 0.3,
+      "horizontal_adjacency": 0.2
+    },
+    "min_vertical_overlap_for_side_by_side": 0.15
+  },
+  "metrics": {
+    "v1": {
+      "P@5": {
+        "k": 5,
+        "precision": 0.8,
+        "lower_bound": 0.8,
+        "upper_bound": 0.8,
+        "positives": 4,
+        "uncertain": 0,
+        "outside_scope": 1,
+        "status": "COMPUTED"
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.8,
+        "upper_bound": 0.9,
+        "positives": 8,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.5,
+        "upper_bound": 0.55,
+        "positives": 10,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      }
+    },
+    "v2": {
+      "P@5": {
+        "k": 5,
+        "precision": 0.0,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0,
+        "positives": 0,
+        "uncertain": 0,
+        "outside_scope": 0,
+        "status": "COMPUTED"
+      },
+      "P@10": {
+        "k": 10,
+        "precision": 0.1,
+        "lower_bound": 0.1,
+        "upper_bound": 0.1,
+        "positives": 1,
+        "uncertain": 0,
+        "outside_scope": 0,
+        "status": "COMPUTED"
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.1,
+        "upper_bound": 0.2,
+        "positives": 2,
+        "uncertain": 2,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049",
+          "wiki_40887835"
+        ]
+      }
+    },
+    "v3": {
+      "P@5": {
+        "k": 5,
+        "precision": null,
+        "lower_bound": 0.6,
+        "upper_bound": 0.8,
+        "positives": 3,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.8,
+        "upper_bound": 0.9,
+        "positives": 8,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.5,
+        "upper_bound": 0.6,
+        "positives": 10,
+        "uncertain": 2,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049",
+          "wiki_146691467"
+        ]
+      }
+    },
+    "v4": {
+      "P@5": {
+        "k": 5,
+        "precision": null,
+        "lower_bound": 0.6,
+        "upper_bound": 0.8,
+        "positives": 3,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.7,
+        "upper_bound": 0.8,
+        "positives": 7,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.5,
+        "upper_bound": 0.55,
+        "positives": 10,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      }
+    },
+    "prompt_1": {
+      "P@5": {
+        "k": 5,
+        "precision": 0.0,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0,
+        "positives": 0,
+        "uncertain": 0,
+        "outside_scope": 0,
+        "status": "COMPUTED"
+      },
+      "P@10": {
+        "k": 10,
+        "precision": 0.1,
+        "lower_bound": 0.1,
+        "upper_bound": 0.1,
+        "positives": 1,
+        "uncertain": 0,
+        "outside_scope": 0,
+        "status": "COMPUTED"
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.15,
+        "upper_bound": 0.25,
+        "positives": 3,
+        "uncertain": 2,
+        "outside_scope": 0,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049",
+          "wiki_40887835"
+        ]
+      }
+    },
+    "prompt_2": {
+      "P@5": {
+        "k": 5,
+        "precision": null,
+        "lower_bound": 0.6,
+        "upper_bound": 0.8,
+        "positives": 3,
+        "uncertain": 1,
+        "outside_scope": 0,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.4,
+        "upper_bound": 0.5,
+        "positives": 4,
+        "uncertain": 1,
+        "outside_scope": 0,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.35,
+        "upper_bound": 0.45,
+        "positives": 7,
+        "uncertain": 2,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049",
+          "wiki_40887835"
+        ]
+      }
+    },
+    "prompt_3": {
+      "P@5": {
+        "k": 5,
+        "precision": null,
+        "lower_bound": 0.6,
+        "upper_bound": 0.8,
+        "positives": 3,
+        "uncertain": 1,
+        "outside_scope": 0,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.3,
+        "upper_bound": 0.5,
+        "positives": 3,
+        "uncertain": 2,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049",
+          "wiki_40887835"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.25,
+        "upper_bound": 0.35,
+        "positives": 5,
+        "uncertain": 2,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049",
+          "wiki_40887835"
+        ]
+      }
+    },
+    "prompt_4": {
+      "P@5": {
+        "k": 5,
+        "precision": null,
+        "lower_bound": 0.8,
+        "upper_bound": 1.0,
+        "positives": 4,
+        "uncertain": 1,
+        "outside_scope": 0,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.5,
+        "upper_bound": 0.7,
+        "positives": 5,
+        "uncertain": 2,
+        "outside_scope": 0,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049",
+          "wiki_146691467"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.35,
+        "upper_bound": 0.5,
+        "positives": 7,
+        "uncertain": 3,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049",
+          "wiki_146691467",
+          "wiki_40887835"
+        ]
+      }
+    },
+    "prompt_5": {
+      "P@5": {
+        "k": 5,
+        "precision": 0.0,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0,
+        "positives": 0,
+        "uncertain": 0,
+        "outside_scope": 0,
+        "status": "COMPUTED"
+      },
+      "P@10": {
+        "k": 10,
+        "precision": 0.1,
+        "lower_bound": 0.1,
+        "upper_bound": 0.1,
+        "positives": 1,
+        "uncertain": 0,
+        "outside_scope": 0,
+        "status": "COMPUTED"
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.2,
+        "upper_bound": 0.3,
+        "positives": 4,
+        "uncertain": 2,
+        "outside_scope": 0,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_40887835",
+          "wiki_71795049"
+        ]
+      }
+    },
+    "ensemble": {
+      "P@5": {
+        "k": 5,
+        "precision": null,
+        "lower_bound": 0.4,
+        "upper_bound": 0.6,
+        "positives": 2,
+        "uncertain": 1,
+        "outside_scope": 0,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.3,
+        "upper_bound": 0.5,
+        "positives": 3,
+        "uncertain": 2,
+        "outside_scope": 0,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049",
+          "wiki_40887835"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.2,
+        "upper_bound": 0.3,
+        "positives": 4,
+        "uncertain": 2,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049",
+          "wiki_40887835"
+        ]
+      }
+    },
+    "hybrid_1": {
+      "P@5": {
+        "k": 5,
+        "precision": null,
+        "lower_bound": 0.6,
+        "upper_bound": 0.8,
+        "positives": 3,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.8,
+        "upper_bound": 0.9,
+        "positives": 8,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.5,
+        "upper_bound": 0.55,
+        "positives": 10,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      }
+    },
+    "hybrid_2": {
+      "P@5": {
+        "k": 5,
+        "precision": null,
+        "lower_bound": 0.6,
+        "upper_bound": 0.8,
+        "positives": 3,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.8,
+        "upper_bound": 0.9,
+        "positives": 8,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.5,
+        "upper_bound": 0.55,
+        "positives": 10,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      }
+    },
+    "hybrid_3": {
+      "P@5": {
+        "k": 5,
+        "precision": null,
+        "lower_bound": 0.6,
+        "upper_bound": 0.8,
+        "positives": 3,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.8,
+        "upper_bound": 0.9,
+        "positives": 8,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.5,
+        "upper_bound": 0.55,
+        "positives": 10,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      }
+    },
+    "hybrid_4": {
+      "P@5": {
+        "k": 5,
+        "precision": null,
+        "lower_bound": 0.6,
+        "upper_bound": 0.8,
+        "positives": 3,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.8,
+        "upper_bound": 0.9,
+        "positives": 8,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.5,
+        "upper_bound": 0.55,
+        "positives": 10,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      }
+    },
+    "hybrid_5": {
+      "P@5": {
+        "k": 5,
+        "precision": null,
+        "lower_bound": 0.4,
+        "upper_bound": 0.6,
+        "positives": 2,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.7,
+        "upper_bound": 0.8,
+        "positives": 7,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.5,
+        "upper_bound": 0.55,
+        "positives": 10,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      }
+    },
+    "hybrid_6": {
+      "P@5": {
+        "k": 5,
+        "precision": null,
+        "lower_bound": 0.4,
+        "upper_bound": 0.6,
+        "positives": 2,
+        "uncertain": 1,
+        "outside_scope": 0,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "k": 10,
+        "precision": null,
+        "lower_bound": 0.5,
+        "upper_bound": 0.6,
+        "positives": 5,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "k": 20,
+        "precision": null,
+        "lower_bound": 0.5,
+        "upper_bound": 0.55,
+        "positives": 10,
+        "uncertain": 1,
+        "outside_scope": 1,
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      }
+    }
+  },
+  "clip_diagnostics": {
+    "model": "ViT-B-32",
+    "pretrained": "openai",
+    "device": "cpu",
+    "checkpoint_sha256": "e6d1bd7789aa45192b3bf90570a789b478bae1b74ebcce7eddd908e83a2b7c31",
+    "checkpoint_repo": "timm/vit_base_patch32_clip_224.openai",
+    "open_clip_version": "2.32.0",
+    "model_quick_gelu": false,
+    "checkpoint_trained_with_quick_gelu": true,
+    "image_preprocessing": {
+      "size": [
+        224,
+        224
+      ],
+      "mode": "RGB",
+      "mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ],
+      "interpolation": "bicubic",
+      "resize_mode": "shortest",
+      "fill_color": 0
+    },
+    "image_transform_steps": [
+      "Resize",
+      "CenterCrop",
+      "_convert_to_rgb",
+      "ToTensor",
+      "Normalize"
+    ],
+    "tokenizer": "SimpleTokenizer",
+    "token_context_length": 77,
+    "development_images_reencoded": 40,
+    "image_norm_range": [
+      0.9999999403953552,
+      1.0
+    ],
+    "text_norm_range": [
+      0.9999998807907104,
+      1.0000001192092896
+    ],
+    "max_image_replay_abs_error": 1.7881393432617188e-07,
+    "max_text_cache_abs_error": 2.384185791015625e-07,
+    "max_saved_cosine_abs_error": 4.832305908197831e-07,
+    "manifest_index_rows_verified": 200,
+    "dev_image_cache_keys_verified": 40,
+    "descending_v2_scores_verified": true
+  }
+}

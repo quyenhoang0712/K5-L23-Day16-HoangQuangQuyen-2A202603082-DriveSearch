@@ -1,0 +1,71 @@
+{
+  "verified_at_utc": "2026-11-30T07:39:02.313810+00:00",
+  "manifest_sha256": "de49989235c591afdedd2f23e3dc9d3c36a62c909032be04ef8a518bb44adc5b",
+  "overall_status_counts": {
+    "VERIFIED_OFFICIAL": 200
+  },
+  "bdd100k_verification": {
+    "summary_status": "VERIFIED_OFFICIAL",
+    "active_images_checked": 100,
+    "key_forensic_finding": "Local BDD100K_Day16_100_images.zip was sampled from Dataset Ninja's BDD100K Images 10K mirror (https://datasetninja.com/bdd100k-10k), NOT the 100K archive (only 14/100 overlap with 100K), which explains why SOURCE_README.md line 3 says 'BDD100K: Images 10K' and selection_report.json lists train=679, val=86, test=189.",
+    "dataset_ninja_100k_mirror": {
+      "page_url": "https://datasetninja.com/bdd100k",
+      "github_url": "https://github.com/dataset-ninja/bdd100k",
+      "sample_download_url": "https://assets.supervisely.com/supervisely-supervisely-assets-public/teams_storage/8/3/Xk/e8RsRqYFAyVtPIyY5cJuiXMh4nz4P0L8M3uH88h3bIBztJLZdw8jVOPUsAXDj6e3T7MvFWxUuF9PbBzH5GatONuL52bKJOO4a1TjDMCr9ETd9tA7Q4Q0G9OuOd8G.tar",
+      "sample_tar_size_bytes": 92303360,
+      "sample_tar_sha256": "810447649f9cb74718edd85669d699a10da807757fce53848f83b71904f4891b",
+      "sample_split_image_counts": {
+        "test": 199,
+        "train": 699,
+        "val": 109
+      },
+      "sha256_matches_out_of_100": 0
+    },
+    "dataset_ninja_10k_mirror": {
+      "page_url": "https://datasetninja.com/bdd100k-10k",
+      "github_url": "https://github.com/dataset-ninja/bdd100k-10k",
+      "sample_download_url": "https://assets.supervisely.com/supervisely-supervisely-assets-public/teams_storage/L/q/5o/HlyijOkS9mjEPwVBTuLl0yK9iGWGfboQQT8HBftvKCio5zfDZoKe296aiNRXX4OXXX1fTWoMaAIzOiW3iUOQZ3IjugRDwlogSRADTK8sHRClmJ16mNIMa3RLBdB3.tar",
+      "sample_tar_size_bytes": 203448320,
+      "sample_tar_sha256": "77691a5dd2b19e361ea1837592122b1ed25ac874a4541d4b4a9fa85ce0944144",
+      "sample_split_image_counts": {
+        "test": 189,
+        "train": 679,
+        "val": 86
+      },
+      "local_selection_report_counts": {
+        "train": 679,
+        "val": 86,
+        "test": 189
+      },
+      "counts_match_selection_report": true,
+      "sha256_matches_out_of_100": 100,
+      "split_matches_out_of_100": 100,
+      "license_md_matches_github": true,
+      "local_readme_matches_10k_body": true,
+      "local_readme_title_matches_100k": true
+    },
+    "official_berkeley_source": {
+      "github_url": "https://github.com/bdd100k/bdd100k",
+      "license_rst_url": "https://raw.githubusercontent.com/bdd100k/bdd100k/master/doc/source/license.rst",
+      "berkeley_10k_zip_url": "http://dl.yf.io/bdd100k/bdd100k_images_10k.zip",
+      "berkeley_100k_zip_url": "http://dl.yf.io/bdd100k/bdd100k_images_100k.zip",
+      "berkeley_license_url": "http://dl.yf.io/bdd100k/LICENSE.txt",
+      "official_10k_cd_jpg_count": 10000,
+      "official_100k_cd_jpg_count": 100000,
+      "sha256_matches_in_official_10k": 100,
+      "split_matches_in_official_10k": 100,
+      "sha256_matches_in_official_100k": 14,
+      "any_official_sha256_matches_out_of_100": 100,
+      "license_terms_match_official_rst": true,
+      "limitations": "https://bdd-data.berkeley.edu/ returned SSL hostname mismatch and https://doc.bdd100k.com/license.html failed DNS; official Berkeley verification was completed via dl.yf.io/bdd100k/ (HTTP Range extraction + CRC32 + SHA-256) and github.com/bdd100k/bdd100k."
+    }
+  },
+  "wikimedia_verification": {
+    "summary_status": "VERIFIED_OFFICIAL",
+    "active_images_checked": 100,
+    "sha1_and_license_verified_count": 100,
+    "issues": []
+  },
+  "provenance_csv_path": "data/metadata/provenance.csv",
+  "provenance_csv_sha256": "d33560b4f7e117a3a40840a64be2ab419a4a3991ce5aa3ab1f4ddcca08bf7f08"
+}

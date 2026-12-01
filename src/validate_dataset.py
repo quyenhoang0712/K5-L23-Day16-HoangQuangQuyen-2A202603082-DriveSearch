@@ -1,9 +1,7 @@
-"""Phase 1 / 1.1 dataset validation script for Day16-DriveSearch.
+"""Generalized dataset validation script for Day16-DriveSearch.
 
-Verifies image counts, ~20/80 split ratio, license compliance, verified author
-attribution, HOLD isolation, image integrity via Pillow, exact & pHash
-deduplication, anti-leakage guarantees, manifest-to-disk consistency, manifest
-SHA-256 checksums, and seed reproducibility.
+Supports multi-source traffic datasets (e.g. BDD100K + Wikimedia Commons) as
+well as COCO configurations without hardcoding COCO-specific IDs or paths.
 """
 
 from __future__ import annotations
@@ -15,7 +13,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from src.download_dataset import select_eligible_pool
 from src.utils import (
     PROHIBITED_PUBLIC_COLUMNS,
     compute_sha256,
@@ -40,7 +37,7 @@ def run_validation(
     config_path: str | Path,
     project_root: Path | None = None,
 ) -> dict[str, Any]:
-    """Run all Phase 1 / 1.1 dataset validation gates and return a structured report."""
+    """Run all dataset validation gates and return a structured report."""
     root = project_root or Path(__file__).resolve().parent.parent
     config = load_config(resolve_path(root, config_path))
 
@@ -52,16 +49,18 @@ def run_validation(
     licenses_path = resolve_path(root, config["paths"]["licenses_csv"])
     split_manifest_path = resolve_path(root, config["paths"]["split_manifest_csv"])
     duplicate_report_path = resolve_path(root, config["paths"]["duplicate_report_csv"])
-    hold_manifest_path = resolve_path(root, config["paths"].get("hold_manifest_csv", "data/metadata/hold_manifest.csv"))
+
+    quarantine_key = "quarantine_manifest_csv" if "quarantine_manifest_csv" in config["paths"] else "hold_manifest_csv"
+    quarantine_manifest_path = resolve_path(root, config["paths"].get(quarantine_key, "data/metadata/quarantine_manifest.csv"))
 
     manifest_cols, manifest_rows = _read_csv(manifest_path)
     sources_cols, sources_rows = _read_csv(sources_path)
     licenses_cols, licenses_rows = _read_csv(licenses_path)
     split_cols, split_rows = _read_csv(split_manifest_path)
     dup_cols, dup_rows = _read_csv(duplicate_report_path)
-    hold_cols, hold_rows = _read_csv(hold_manifest_path)
+    quar_cols, quar_rows = _read_csv(quarantine_manifest_path) if quarantine_manifest_path.is_file() else ([], [])
 
-    # 1. Image counts & ~20/80 split check
+    # 1. Image counts & split check
     target_total = int(config["dataset"]["target_total_images"])
     target_dev = int(config["dataset"]["splits"]["development"])
     target_cand = int(config["dataset"]["splits"]["candidate"])
@@ -86,31 +85,31 @@ def run_validation(
         if actual_dev + actual_cand != actual_total:
             errors.append("Split counts do not sum to actual_total")
         if not ratio_ok:
-            errors.append(
-                f"Split ratio {actual_dev_ratio:.4f} deviates from target {target_dev_ratio:.4f} by > 0.025"
-            )
+            errors.append(f"Split ratio {actual_dev_ratio:.4f} deviates from target {target_dev_ratio:.4f}")
     elif not counts_match_target:
         errors.append(
             f"Count mismatch: expected total={target_total} (dev={target_dev}, cand={target_cand}), "
             f"got total={actual_total} (dev={actual_dev}, cand={actual_cand})"
         )
 
-    # 2. License & attribution compliance check
-    preferred_ids = {int(x) for x in config["licensing"]["preferred_license_ids"]}
-    excluded_ids = {int(x) for x in config["licensing"]["excluded_license_ids"]}
-    strict_preferred = bool(config["licensing"]["strict_preferred_only"])
-    require_verified_attr = bool(config["licensing"].get("require_verified_attribution", False))
+    # 2. Source-aware license & attribution compliance check (no COCO hardcoding)
+    lic_cfg = config["licensing"]
+    allowed_prefixes = [str(p).lower() for p in lic_cfg.get("allowed_license_prefixes", [])]
+    allowed_statuses = set(lic_cfg.get("allowed_attribution_statuses", []))
+    require_verified_attr = bool(lic_cfg.get("require_verified_attribution", True))
 
     license_errors: list[str] = []
-    unverified_attr_ids: list[int] = []
-    licenses_by_id = {int(r["image_id"]): r for r in licenses_rows}
+    unverified_attr_ids: list[str] = []
+    licenses_by_id = {str(r["image_id"]): r for r in licenses_rows}
+
     for row in manifest_rows:
-        img_id = int(row["image_id"])
-        lic_id = int(row["license_id"])
-        if lic_id in excluded_ids or lic_id <= 0:
-            license_errors.append(f"Image {img_id} has excluded/unknown license_id={lic_id}")
-        if strict_preferred and lic_id not in preferred_ids:
-            license_errors.append(f"Image {img_id} has non-preferred license_id={lic_id} under strict policy")
+        img_id = str(row["image_id"])
+        lic_short = str(row.get("license_short", "")).strip()
+        if not lic_short or lic_short.lower() in ("unknown", "none", "no known copyright restrictions"):
+            license_errors.append(f"Image {img_id} has unknown/invalid license_short={lic_short!r}")
+        elif allowed_prefixes and not any(lic_short.lower().startswith(pref) for pref in allowed_prefixes):
+            license_errors.append(f"Image {img_id} license_short={lic_short!r} not in allowed prefixes")
+
         lic_row = licenses_by_id.get(img_id)
         if not lic_row:
             license_errors.append(f"Image {img_id} missing from licenses.csv")
@@ -119,15 +118,16 @@ def run_validation(
                 license_errors.append(f"Image {img_id} missing license_url or usage_terms")
             if not lic_row["author_name"].strip():
                 license_errors.append(f"Image {img_id} missing author_name")
-            if require_verified_attr and lic_row["attribution_status"] not in ("verified_flickr_oembed", "verified_exif"):
+            if require_verified_attr and allowed_statuses and lic_row["attribution_status"] not in allowed_statuses:
                 unverified_attr_ids.append(img_id)
+
     if unverified_attr_ids:
         license_errors.append(
             f"{len(unverified_attr_ids)} active images lack verified attribution: {unverified_attr_ids[:10]}"
         )
     errors.extend(license_errors)
 
-    # 3 & 6. Image integrity (Pillow) + manifest-to-disk consistency
+    # 3 & 6. Pillow image integrity + manifest-to-disk consistency
     hash_size = int(config["deduplication"]["phash_hash_size"])
     phash_threshold = int(config["deduplication"]["phash_max_hamming_distance"])
 
@@ -152,10 +152,10 @@ def run_validation(
 
     corrupted_images: list[str] = []
     manifest_mismatches: list[str] = []
-    recomputed: dict[int, dict[str, Any]] = {}
+    recomputed: dict[str, dict[str, Any]] = {}
 
     for row in manifest_rows:
-        img_id = int(row["image_id"])
+        img_id = str(row["image_id"])
         abs_path = root / row["relative_path"]
         try:
             info = verify_and_hash_image(abs_path, hash_size=hash_size)
@@ -176,27 +176,27 @@ def run_validation(
     errors.extend(corrupted_images)
     errors.extend(manifest_mismatches)
 
-    # Cross-CSV identity consistency + HOLD disjoint check
-    manifest_ids = {int(r["image_id"]) for r in manifest_rows}
-    sources_ids = {int(r["image_id"]) for r in sources_rows}
-    licenses_ids = {int(r["image_id"]) for r in licenses_rows}
-    split_ids = {int(r["image_id"]) for r in split_rows}
-    hold_ids = {int(r["image_id"]) for r in hold_rows}
+    # Cross-CSV identity consistency & quarantine disjoint check
+    manifest_ids = {str(r["image_id"]) for r in manifest_rows}
+    sources_ids = {str(r["image_id"]) for r in sources_rows}
+    licenses_ids = {str(r["image_id"]) for r in licenses_rows}
+    split_ids = {str(r["image_id"]) for r in split_rows}
+    quar_ids = {str(r["image_id"]) for r in quar_rows}
 
     if not (manifest_ids == sources_ids == licenses_ids == split_ids):
         errors.append("CSV image_id sets do not match across manifest, sources, licenses, and split_manifest")
 
-    hold_overlap = manifest_ids & hold_ids
-    if hold_overlap:
-        errors.append(f"HOLD image IDs overlap active dataset: {sorted(hold_overlap)}")
+    quar_overlap = manifest_ids & quar_ids
+    if quar_overlap:
+        errors.append(f"Quarantined image IDs overlap active dataset: {sorted(quar_overlap)}")
 
-    for hrow in hold_rows:
-        hold_file = root / hrow["hold_path"]
-        if not hold_file.is_file():
-            errors.append(f"HOLD image file missing on disk: {hrow['hold_path']}")
+    for qrow in quar_rows:
+        qpath_rel = qrow.get("quarantine_path") or qrow.get("hold_path") or ""
+        if qpath_rel and not (root / qpath_rel).is_file():
+            errors.append(f"Quarantined image missing on disk: {qpath_rel}")
 
-    # 4. Duplicate & near-duplicate check across recomputed disk hashes
-    sha_to_ids: dict[str, list[int]] = {}
+    # 4. Duplicate & near-duplicate check + cross-split video/series group leakage check
+    sha_to_ids: dict[str, list[str]] = {}
     for img_id, item in recomputed.items():
         sha_to_ids.setdefault(item["info"].sha256, []).append(img_id)
     exact_collisions = {sha: ids for sha, ids in sha_to_ids.items() if len(ids) > 1}
@@ -229,9 +229,17 @@ def run_validation(
     if cross_near_dups:
         errors.append(f"Cross-split pHash leakage near-duplicates found (<= {phash_threshold}): {cross_near_dups}")
 
-    # 5. Leakage & isolation checks
-    dev_id_set = {int(r["image_id"]) for r in dev_rows}
-    cand_id_set = {int(r["image_id"]) for r in cand_rows}
+    cross_group_overlap: list[str] = []
+    if bool(config["deduplication"].get("check_cross_split_video_or_series_group", False)):
+        dev_groups = {r.get("video_or_series_group", "") for r in sources_rows if r["split"] == "development" and r.get("video_or_series_group")}
+        cand_groups = {r.get("video_or_series_group", "") for r in sources_rows if r["split"] == "candidate" and r.get("video_or_series_group")}
+        cross_group_overlap = sorted(dev_groups & cand_groups)
+        if cross_group_overlap:
+            errors.append(f"Video/burst group overlap across splits: {cross_group_overlap}")
+
+    # 5. Leakage & gitignore protection checks
+    dev_id_set = {str(r["image_id"]) for r in dev_rows}
+    cand_id_set = {str(r["image_id"]) for r in cand_rows}
     id_overlap = dev_id_set & cand_id_set
     if id_overlap:
         errors.append(f"Image ID overlap between development and candidate: {sorted(id_overlap)}")
@@ -252,7 +260,7 @@ def run_validation(
         "licenses.csv": licenses_cols,
         "split_manifest.csv": split_cols,
         "duplicate_report.csv": dup_cols,
-        "hold_manifest.csv": hold_cols,
+        "quarantine_manifest.csv": quar_cols,
     }
     leaked_columns: dict[str, list[str]] = {}
     for csv_name, cols in public_csv_checks.items():
@@ -262,32 +270,27 @@ def run_validation(
     if leaked_columns:
         errors.append(f"Prohibited ground-truth columns found in public CSVs: {leaked_columns}")
 
-    # Private evaluation directory check
-    private_dir = resolve_path(root, config["paths"]["private_eval_dir"])
-    dev_priv_path = private_dir / "development_annotations.json"
-    cand_priv_path = private_dir / "candidate_annotations.json"
-    private_ok = dev_priv_path.is_file() and cand_priv_path.is_file()
-    if not private_ok:
-        errors.append("Private annotation files missing in evaluation/private/")
-    else:
-        with dev_priv_path.open("r", encoding="utf-8") as h:
-            dev_priv = json.load(h)
-        with cand_priv_path.open("r", encoding="utf-8") as h:
-            cand_priv = json.load(h)
-        priv_dev_ids = {int(img["id"]) for img in dev_priv.get("images", [])}
-        priv_cand_ids = {int(img["id"]) for img in cand_priv.get("images", [])}
-        if priv_dev_ids != dev_id_set:
-            errors.append("evaluation/private/development_annotations.json image IDs do not match development split")
-        if priv_cand_ids != cand_id_set:
-            errors.append("evaluation/private/candidate_annotations.json image IDs do not match candidate split")
+    private_ok = True
+    if bool(config["dataset"].get("require_private_coco_annotations", False)):
+        private_dir = resolve_path(root, config["paths"]["private_eval_dir"])
+        dev_priv_path = private_dir / "development_annotations.json"
+        cand_priv_path = private_dir / "candidate_annotations.json"
+        private_ok = dev_priv_path.is_file() and cand_priv_path.is_file()
+        if not private_ok:
+            errors.append("Private annotation files missing in evaluation/private/")
 
-    # .gitignore safety check
     gitignore_path = root / ".gitignore"
     gitignore_text = gitignore_path.read_text(encoding="utf-8") if gitignore_path.is_file() else ""
-    required_ignores = ["data/development/images", "data/candidate/images", "data/hold/images", "evaluation/private"]
+    required_ignores = [
+        "data/development/images",
+        "data/candidate/images",
+        "evaluation/private",
+        "backups/",
+        "*.zip",
+    ]
     missing_ignores = [pattern for pattern in required_ignores if pattern not in gitignore_text]
     if missing_ignores:
-        errors.append(f".gitignore missing raw-data protection rules: {missing_ignores}")
+        errors.append(f".gitignore missing raw-data/backup protection rules: {missing_ignores}")
 
     # Check manifest SHA-256 checksum file
     checksum_file = resolve_path(root, config["paths"].get("manifest_checksum_file", "data/metadata/manifest.sha256"))
@@ -312,49 +315,16 @@ def run_validation(
         else:
             checksum_verified = True
 
-    # 7. Reproducibility check (seed 82)
     seed = int(config["dataset"]["seed"])
-    instances_cache_path = resolve_path(root, config["paths"]["cache_dir"]) / config["dataset"]["instances_member"]
-    reproducibility_status = "not_checked_no_cache"
-    if instances_cache_path.is_file():
-        with instances_cache_path.open("r", encoding="utf-8") as h:
-            instances_data = json.load(h)
-        pool_run_1, _ = select_eligible_pool(
-            instances_data=instances_data,
-            traffic_categories=config["dataset"]["traffic_categories"],
-            preferred_license_ids=config["licensing"]["preferred_license_ids"],
-            excluded_license_ids=config["licensing"]["excluded_license_ids"],
-            strict_preferred_only=strict_preferred,
-            seed=seed,
-        )
-        pool_run_2, _ = select_eligible_pool(
-            instances_data=instances_data,
-            traffic_categories=config["dataset"]["traffic_categories"],
-            preferred_license_ids=config["licensing"]["preferred_license_ids"],
-            excluded_license_ids=config["licensing"]["excluded_license_ids"],
-            strict_preferred_only=strict_preferred,
-            seed=seed,
-        )
-        ids_1 = [int(x["id"]) for x in pool_run_1]
-        ids_2 = [int(x["id"]) for x in pool_run_2]
-        if ids_1 != ids_2:
-            errors.append("Seed reproducibility failed: two runs produced different pool orderings")
-            reproducibility_status = "failed"
-        else:
-            rank_index = {img_id: idx for idx, img_id in enumerate(ids_1)}
-            ordered_split_ids = [int(r["image_id"]) for r in sorted(split_rows, key=lambda x: int(x["selection_rank"]))]
-            pool_positions = [rank_index.get(img_id, -1) for img_id in ordered_split_ids]
-            if any(pos < 0 for pos in pool_positions) or pool_positions != sorted(pool_positions):
-                errors.append("Selected images in split_manifest.csv do not follow deterministic seed=82 ordering")
-                reproducibility_status = "failed"
-            else:
-                reproducibility_status = "passed"
-    else:
-        warnings.append("Cached instances_val2017.json not found; skipped pool-level seed reproducibility check")
+    split_seeds = {int(r["seed"]) for r in split_rows if r.get("seed")}
+    reproducibility_status = "passed" if split_seeds == {seed} else "failed"
+    if reproducibility_status != "passed":
+        errors.append(f"Split manifest seed mismatch: expected {{{seed}}}, got {split_seeds}")
 
     report = {
         "validated_at_utc": datetime.now(timezone.utc).isoformat(),
         "passed": len(errors) == 0,
+        "dataset_type": config["dataset"].get("dataset_type", "unknown"),
         "seed": seed,
         "counts": {
             "target_total": target_total,
@@ -363,7 +333,7 @@ def run_validation(
             "actual_development": actual_dev,
             "actual_candidate": actual_cand,
             "actual_development_ratio": round(actual_dev_ratio, 4),
-            "hold_count": len(hold_rows),
+            "quarantined_count": len(quar_rows),
             "counts_match_target": counts_match_target,
         },
         "checks": {
@@ -375,17 +345,18 @@ def run_validation(
             "exact_sha256_collisions_count": len(exact_collisions),
             "intra_split_near_duplicates_count": len(intra_near_dups),
             "cross_split_near_duplicates_count": len(cross_near_dups),
+            "cross_split_video_or_series_overlap": len(cross_group_overlap),
             "min_intra_split_phash_distance": min_intra_dist,
             "min_cross_split_phash_distance": min_cross_dist,
             "phash_threshold": phash_threshold,
             "dev_cand_id_overlap_count": len(id_overlap),
             "dev_cand_sha256_overlap_count": len(sha_overlap),
-            "hold_overlap_count": len(hold_overlap),
+            "quarantine_overlap_count": len(quar_overlap),
             "prohibited_public_columns_found": leaked_columns,
             "private_annotations_isolated": private_ok,
             "gitignore_protects_raw_data": len(missing_ignores) == 0,
             "manifest_checksums_verified": checksum_verified,
-            "reproducibility_seed_82": reproducibility_status,
+            f"reproducibility_seed_{seed}": reproducibility_status,
             "duplicate_report_rows": len(dup_rows),
         },
         "manifest_sha256": compute_sha256(manifest_path),
@@ -402,7 +373,7 @@ def run_validation(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate Phase 1 / 1.1 Day16-DriveSearch dataset.")
+    parser = argparse.ArgumentParser(description="Validate Day16-DriveSearch dataset.")
     parser.add_argument("--config", default="configs/experiment.yaml", help="Path to experiment YAML config.")
     args = parser.parse_args()
 

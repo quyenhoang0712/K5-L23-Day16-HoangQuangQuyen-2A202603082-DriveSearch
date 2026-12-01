@@ -1,0 +1,112 @@
+{
+  "evaluated_at_utc": "2026-11-30T05:54:56.770118+00:00",
+  "split": "development",
+  "all_development_reviewed": true,
+  "review_counts": {
+    "total": 40,
+    "pending": 0,
+    "positive": 12,
+    "negative": 22,
+    "uncertain": 5,
+    "outside_scope": 1
+  },
+  "metrics": {
+    "v1": {
+      "P@5": {
+        "status": "COMPUTED",
+        "precision": 0.8,
+        "positives": 4,
+        "k": 5
+      },
+      "P@10": {
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "precision": null,
+        "uncertain_top_k_ids": [
+          "wiki_11297098",
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "precision": null,
+        "uncertain_top_k_ids": [
+          "wiki_11297098",
+          "wiki_71795049"
+        ]
+      }
+    },
+    "v2": {
+      "P@5": {
+        "status": "COMPUTED",
+        "precision": 0.0,
+        "positives": 0,
+        "k": 5
+      },
+      "P@10": {
+        "status": "COMPUTED",
+        "precision": 0.1,
+        "positives": 1,
+        "k": 10
+      },
+      "P@20": {
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "precision": null,
+        "uncertain_top_k_ids": [
+          "wiki_71795049",
+          "wiki_40887835"
+        ]
+      }
+    },
+    "v3": {
+      "P@5": {
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "precision": null,
+        "uncertain_top_k_ids": [
+          "wiki_11297098",
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "precision": null,
+        "uncertain_top_k_ids": [
+          "wiki_11297098",
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "precision": null,
+        "uncertain_top_k_ids": [
+          "wiki_11297098",
+          "wiki_71795049",
+          "wiki_146691467"
+        ]
+      }
+    },
+    "v4": {
+      "P@5": {
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "precision": null,
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@10": {
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "precision": null,
+        "uncertain_top_k_ids": [
+          "wiki_71795049"
+        ]
+      },
+      "P@20": {
+        "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+        "precision": null,
+        "uncertain_top_k_ids": [
+          "wiki_71795049",
+          "wiki_11297098"
+        ]
+      }
+    }
+  }
+}

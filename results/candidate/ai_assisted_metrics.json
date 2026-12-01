@@ -1,0 +1,1286 @@
+{
+  "evaluated_at_utc": "2026-11-30T16:41:41.338798+00:00",
+  "phase": "4.4",
+  "split": "candidate",
+  "evaluation_type": "AI_ASSISTED_PRELIMINARY_METRICS",
+  "is_official_human_review": false,
+  "evaluation_scope": "POOLED_TOP_20_CROSS_DOMAIN_MODE_B2",
+  "primary_method": "v1",
+  "parameters_locked": true,
+  "parameter_lock_sha256": "d9eb8290088960a75a19d228cc89665002f5d31379bff7ddc095cb111b58d7e0",
+  "ai_review_csv_sha256": "bf346b087599753b821052fc780bae0711230ea56ed7fad0a222829c80b5d13e",
+  "pooled_b2_counts": {
+    "total_mode_b2": 89,
+    "combined_top20_unique": 64,
+    "positive": 32,
+    "negative": 52,
+    "uncertain": 5,
+    "outside_scope": 0
+  },
+  "cross_check_summary": {
+    "total_cross_checked": 29,
+    "agreed": 27,
+    "disagreements": 2,
+    "agreement_rate": 0.931
+  },
+  "outside_scope_rule": "Outside Scope occupies its retrieved rank and counts zero toward the numerator at fixed K.",
+  "recall_and_map_status": "PROHIBITED_WITHOUT_FULL_160_GROUND_TRUTH",
+  "domains": {
+    "Combined": {
+      "total_pool_size": 160,
+      "ai_reviewed_in_mode_b2": 89,
+      "ai_review_counts": {
+        "positive": 32,
+        "negative": 52,
+        "uncertain": 5,
+        "outside_scope": 0
+      },
+      "methods": {
+        "v1": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.8,
+              "lower_bound": 0.8,
+              "upper_bound": 0.8,
+              "positives": 4,
+              "negative": 1,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.8,
+                "upper_bound": 0.8
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.7,
+              "lower_bound": 0.7,
+              "upper_bound": 0.7,
+              "positives": 7,
+              "negative": 3,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 9,
+                "BDD100K": 1
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.7,
+                "upper_bound": 0.7
+              },
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.6,
+              "lower_bound": 0.6,
+              "upper_bound": 0.6,
+              "positives": 12,
+              "negative": 8,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 16,
+                "BDD100K": 4
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.6,
+                "upper_bound": 0.6
+              },
+              "status": "COMPUTED"
+            }
+          },
+          "top20_source_distribution": {
+            "Wikimedia Commons": 16,
+            "BDD100K": 4
+          }
+        },
+        "v2": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "negative": 5,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.0,
+                "upper_bound": 0.0
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "positives": 2,
+              "negative": 7,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 9,
+                "Wikimedia Commons": 1
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.2,
+                "upper_bound": 0.3
+              },
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "93fcc01f-00000000"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.15,
+              "upper_bound": 0.25,
+              "positives": 3,
+              "negative": 15,
+              "uncertain": 2,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 19,
+                "Wikimedia Commons": 1
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.15,
+                "upper_bound": 0.25
+              },
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "93fcc01f-00000000",
+                "9a888ffa-c3840001"
+              ]
+            }
+          },
+          "top20_source_distribution": {
+            "BDD100K": 19,
+            "Wikimedia Commons": 1
+          }
+        },
+        "v3": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.6,
+              "lower_bound": 0.6,
+              "upper_bound": 0.6,
+              "positives": 3,
+              "negative": 2,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 4,
+                "BDD100K": 1
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.6,
+                "upper_bound": 0.6
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.4,
+              "lower_bound": 0.4,
+              "upper_bound": 0.4,
+              "positives": 4,
+              "negative": 6,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 8,
+                "BDD100K": 2
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.4,
+                "upper_bound": 0.4
+              },
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.65,
+              "positives": 12,
+              "negative": 7,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 15,
+                "BDD100K": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.6,
+                "upper_bound": 0.65
+              },
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_84540226"
+              ]
+            }
+          },
+          "top20_source_distribution": {
+            "Wikimedia Commons": 15,
+            "BDD100K": 5
+          }
+        },
+        "v4": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.8,
+              "lower_bound": 0.8,
+              "upper_bound": 0.8,
+              "positives": 4,
+              "negative": 1,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.8,
+                "upper_bound": 0.8
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.7,
+              "lower_bound": 0.7,
+              "upper_bound": 0.7,
+              "positives": 7,
+              "negative": 3,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 6,
+                "Wikimedia Commons": 4
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.7,
+                "upper_bound": 0.7
+              },
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.7,
+              "lower_bound": 0.7,
+              "upper_bound": 0.7,
+              "positives": 14,
+              "negative": 6,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 8,
+                "Wikimedia Commons": 12
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.7,
+                "upper_bound": 0.7
+              },
+              "status": "COMPUTED"
+            }
+          },
+          "top20_source_distribution": {
+            "BDD100K": 8,
+            "Wikimedia Commons": 12
+          }
+        },
+        "prompt_4": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.4,
+              "upper_bound": 0.6,
+              "positives": 2,
+              "negative": 2,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 4,
+                "BDD100K": 1
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.4,
+                "upper_bound": 0.6
+              },
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "a91b7555-00000770"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.6,
+              "positives": 5,
+              "negative": 4,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 7,
+                "BDD100K": 3
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.5,
+                "upper_bound": 0.6
+              },
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "a91b7555-00000770"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.35,
+              "upper_bound": 0.4,
+              "positives": 7,
+              "negative": 12,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 13,
+                "BDD100K": 7
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.35,
+                "upper_bound": 0.4
+              },
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "a91b7555-00000770"
+              ]
+            }
+          },
+          "top20_source_distribution": {
+            "Wikimedia Commons": 13,
+            "BDD100K": 7
+          }
+        },
+        "hybrid_1": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.8,
+              "lower_bound": 0.8,
+              "upper_bound": 0.8,
+              "positives": 4,
+              "negative": 1,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 4,
+                "BDD100K": 1
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.8,
+                "upper_bound": 0.8
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.8,
+              "lower_bound": 0.8,
+              "upper_bound": 0.8,
+              "positives": 8,
+              "negative": 2,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 9,
+                "BDD100K": 1
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.8,
+                "upper_bound": 0.8
+              },
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.75,
+              "lower_bound": 0.75,
+              "upper_bound": 0.75,
+              "positives": 15,
+              "negative": 5,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 15,
+                "BDD100K": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.75,
+                "upper_bound": 0.75
+              },
+              "status": "COMPUTED"
+            }
+          },
+          "top20_source_distribution": {
+            "Wikimedia Commons": 15,
+            "BDD100K": 5
+          }
+        }
+      }
+    },
+    "BDD100K": {
+      "total_pool_size": 80,
+      "ai_reviewed_in_mode_b2": 44,
+      "ai_review_counts": {
+        "positive": 9,
+        "negative": 31,
+        "uncertain": 4,
+        "outside_scope": 0
+      },
+      "methods": {
+        "v1": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.4,
+              "lower_bound": 0.4,
+              "upper_bound": 0.4,
+              "positives": 2,
+              "negative": 3,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.4,
+                "upper_bound": 0.4
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.4,
+              "lower_bound": 0.4,
+              "upper_bound": 0.4,
+              "positives": 4,
+              "negative": 6,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 10
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.4,
+                "upper_bound": 0.4
+              },
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.35,
+              "lower_bound": 0.35,
+              "upper_bound": 0.35,
+              "positives": 7,
+              "negative": 13,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 20
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.35,
+                "upper_bound": 0.35
+              },
+              "status": "COMPUTED"
+            }
+          },
+          "top20_source_distribution": {
+            "BDD100K": 20
+          }
+        },
+        "v2": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.0,
+              "lower_bound": 0.0,
+              "upper_bound": 0.0,
+              "positives": 0,
+              "negative": 5,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.0,
+                "upper_bound": 0.0
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.2,
+              "upper_bound": 0.3,
+              "positives": 2,
+              "negative": 7,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 10
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.2,
+                "upper_bound": 0.3
+              },
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "93fcc01f-00000000"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.15,
+              "upper_bound": 0.25,
+              "positives": 3,
+              "negative": 15,
+              "uncertain": 2,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 20
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.15,
+                "upper_bound": 0.25
+              },
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "93fcc01f-00000000",
+                "9a888ffa-c3840001"
+              ]
+            }
+          },
+          "top20_source_distribution": {
+            "BDD100K": 20
+          }
+        },
+        "v3": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.8,
+              "lower_bound": 0.8,
+              "upper_bound": 0.8,
+              "positives": 4,
+              "negative": 1,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.8,
+                "upper_bound": 0.8
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.9,
+              "lower_bound": 0.9,
+              "upper_bound": 0.9,
+              "positives": 9,
+              "negative": 1,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 10
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.9,
+                "upper_bound": 0.9
+              },
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.45,
+              "lower_bound": 0.45,
+              "upper_bound": 0.45,
+              "positives": 9,
+              "negative": 11,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 20
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.45,
+                "upper_bound": 0.45
+              },
+              "status": "COMPUTED"
+            }
+          },
+          "top20_source_distribution": {
+            "BDD100K": 20
+          }
+        },
+        "v4": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.8,
+              "lower_bound": 0.8,
+              "upper_bound": 0.8,
+              "positives": 4,
+              "negative": 1,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.8,
+                "upper_bound": 0.8
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.8,
+              "lower_bound": 0.8,
+              "upper_bound": 0.8,
+              "positives": 8,
+              "negative": 2,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 10
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.8,
+                "upper_bound": 0.8
+              },
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.45,
+              "lower_bound": 0.45,
+              "upper_bound": 0.45,
+              "positives": 9,
+              "negative": 11,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 20
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.45,
+                "upper_bound": 0.45
+              },
+              "status": "COMPUTED"
+            }
+          },
+          "top20_source_distribution": {
+            "BDD100K": 20
+          }
+        },
+        "prompt_4": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": null,
+              "lower_bound": 0.6,
+              "upper_bound": 0.8,
+              "positives": 3,
+              "negative": 1,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.6,
+                "upper_bound": 0.8
+              },
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "a91b7555-00000770"
+              ]
+            },
+            "P@10": {
+              "k": 10,
+              "precision": null,
+              "lower_bound": 0.3,
+              "upper_bound": 0.5,
+              "positives": 3,
+              "negative": 5,
+              "uncertain": 2,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 10
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.3,
+                "upper_bound": 0.5
+              },
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "a91b7555-00000770",
+                "9a888ffa-c3840001"
+              ]
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.15,
+              "upper_bound": 0.3,
+              "positives": 3,
+              "negative": 14,
+              "uncertain": 3,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 20
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.15,
+                "upper_bound": 0.3
+              },
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "a91b7555-00000770",
+                "9a888ffa-c3840001",
+                "ab309345-00000000"
+              ]
+            }
+          },
+          "top20_source_distribution": {
+            "BDD100K": 20
+          }
+        },
+        "hybrid_1": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.8,
+              "lower_bound": 0.8,
+              "upper_bound": 0.8,
+              "positives": 4,
+              "negative": 1,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.8,
+                "upper_bound": 0.8
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.8,
+              "lower_bound": 0.8,
+              "upper_bound": 0.8,
+              "positives": 8,
+              "negative": 2,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 10
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.8,
+                "upper_bound": 0.8
+              },
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.45,
+              "lower_bound": 0.45,
+              "upper_bound": 0.45,
+              "positives": 9,
+              "negative": 11,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "BDD100K": 20
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.45,
+                "upper_bound": 0.45
+              },
+              "status": "COMPUTED"
+            }
+          },
+          "top20_source_distribution": {
+            "BDD100K": 20
+          }
+        }
+      }
+    },
+    "Wikimedia Commons": {
+      "total_pool_size": 80,
+      "ai_reviewed_in_mode_b2": 45,
+      "ai_review_counts": {
+        "positive": 23,
+        "negative": 21,
+        "uncertain": 1,
+        "outside_scope": 0
+      },
+      "methods": {
+        "v1": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.8,
+              "lower_bound": 0.8,
+              "upper_bound": 0.8,
+              "positives": 4,
+              "negative": 1,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.8,
+                "upper_bound": 0.8
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.6,
+              "lower_bound": 0.6,
+              "upper_bound": 0.6,
+              "positives": 6,
+              "negative": 4,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 10
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.6,
+                "upper_bound": 0.6
+              },
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.65,
+              "lower_bound": 0.65,
+              "upper_bound": 0.65,
+              "positives": 13,
+              "negative": 7,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 20
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.65,
+                "upper_bound": 0.65
+              },
+              "status": "COMPUTED"
+            }
+          },
+          "top20_source_distribution": {
+            "Wikimedia Commons": 20
+          }
+        },
+        "v2": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.2,
+              "lower_bound": 0.2,
+              "upper_bound": 0.2,
+              "positives": 1,
+              "negative": 4,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.2,
+                "upper_bound": 0.2
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.2,
+              "lower_bound": 0.2,
+              "upper_bound": 0.2,
+              "positives": 2,
+              "negative": 8,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 10
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.2,
+                "upper_bound": 0.2
+              },
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.35,
+              "upper_bound": 0.4,
+              "positives": 7,
+              "negative": 12,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 20
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.35,
+                "upper_bound": 0.4
+              },
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_84540226"
+              ]
+            }
+          },
+          "top20_source_distribution": {
+            "Wikimedia Commons": 20
+          }
+        },
+        "v3": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.4,
+              "lower_bound": 0.4,
+              "upper_bound": 0.4,
+              "positives": 2,
+              "negative": 3,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.4,
+                "upper_bound": 0.4
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.5,
+              "lower_bound": 0.5,
+              "upper_bound": 0.5,
+              "positives": 5,
+              "negative": 5,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 10
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.5,
+                "upper_bound": 0.5
+              },
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.5,
+              "upper_bound": 0.55,
+              "positives": 10,
+              "negative": 9,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 20
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.5,
+                "upper_bound": 0.55
+              },
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_84540226"
+              ]
+            }
+          },
+          "top20_source_distribution": {
+            "Wikimedia Commons": 20
+          }
+        },
+        "v4": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.4,
+              "lower_bound": 0.4,
+              "upper_bound": 0.4,
+              "positives": 2,
+              "negative": 3,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.4,
+                "upper_bound": 0.4
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.5,
+              "lower_bound": 0.5,
+              "upper_bound": 0.5,
+              "positives": 5,
+              "negative": 5,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 10
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.5,
+                "upper_bound": 0.5
+              },
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": null,
+              "lower_bound": 0.55,
+              "upper_bound": 0.6,
+              "positives": 11,
+              "negative": 8,
+              "uncertain": 1,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 20
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.55,
+                "upper_bound": 0.6
+              },
+              "status": "BLOCKED_UNCERTAIN_IN_TOP_K",
+              "uncertain_top_k_ids": [
+                "wiki_84540226"
+              ]
+            }
+          },
+          "top20_source_distribution": {
+            "Wikimedia Commons": 20
+          }
+        },
+        "prompt_4": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.4,
+              "lower_bound": 0.4,
+              "upper_bound": 0.4,
+              "positives": 2,
+              "negative": 3,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.4,
+                "upper_bound": 0.4
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.4,
+              "lower_bound": 0.4,
+              "upper_bound": 0.4,
+              "positives": 4,
+              "negative": 6,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 10
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.4,
+                "upper_bound": 0.4
+              },
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.35,
+              "lower_bound": 0.35,
+              "upper_bound": 0.35,
+              "positives": 7,
+              "negative": 13,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 20
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.35,
+                "upper_bound": 0.35
+              },
+              "status": "COMPUTED"
+            }
+          },
+          "top20_source_distribution": {
+            "Wikimedia Commons": 20
+          }
+        },
+        "hybrid_1": {
+          "metrics": {
+            "P@5": {
+              "k": 5,
+              "precision": 0.8,
+              "lower_bound": 0.8,
+              "upper_bound": 0.8,
+              "positives": 4,
+              "negative": 1,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 5
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.8,
+                "upper_bound": 0.8
+              },
+              "status": "COMPUTED"
+            },
+            "P@10": {
+              "k": 10,
+              "precision": 0.8,
+              "lower_bound": 0.8,
+              "upper_bound": 0.8,
+              "positives": 8,
+              "negative": 2,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 10
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.8,
+                "upper_bound": 0.8
+              },
+              "status": "COMPUTED"
+            },
+            "P@20": {
+              "k": 20,
+              "precision": 0.7,
+              "lower_bound": 0.7,
+              "upper_bound": 0.7,
+              "positives": 14,
+              "negative": 6,
+              "uncertain": 0,
+              "outside_scope": 0,
+              "pending_in_top_k": 0,
+              "source_distribution": {
+                "Wikimedia Commons": 20
+              },
+              "observed_relevance_rate": {
+                "lower_bound": 0.7,
+                "upper_bound": 0.7
+              },
+              "status": "COMPUTED"
+            }
+          },
+          "top20_source_distribution": {
+            "Wikimedia Commons": 20
+          }
+        }
+      }
+    }
+  }
+}

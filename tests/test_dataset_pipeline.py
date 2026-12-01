@@ -149,7 +149,7 @@ def test_pipeline_deduplicates_and_isolates_splits(tmp_path: Path) -> None:
     (cache_ann_dir / "instances_val2017.json").write_text(json.dumps(instances_payload), encoding="utf-8")
     (cache_ann_dir / "captions_val2017.json").write_text(json.dumps(captions_payload), encoding="utf-8")
     (tmp_path / ".gitignore").write_text(
-        "data/development/images/*\ndata/candidate/images/*\ndata/hold/images/*\nevaluation/private/*\n",
+        "data/development/images/*\ndata/candidate/images/*\ndata/hold/images/*\nevaluation/private/*\nbackups/\n*.zip\n",
         encoding="utf-8",
     )
 
@@ -174,6 +174,7 @@ def test_pipeline_deduplicates_and_isolates_splits(tmp_path: Path) -> None:
             "preferred_license_ids": [4, 5],
             "strict_preferred_only": True,
             "excluded_license_ids": [7],
+            "allowed_license_prefixes": ["CC BY"],
             "fetch_flickr_attribution": False,
             "require_verified_attribution": False,
             "flickr_oembed_url": "https://www.flickr.com/services/oembed/",
@@ -220,7 +221,7 @@ def test_pipeline_deduplicates_and_isolates_splits(tmp_path: Path) -> None:
     assert summary["actual_counts"]["candidate"] == 3
 
     report = run_validation(config_path=cfg_path, project_root=tmp_path)
-    assert report["passed"] is True
+    assert report["passed"] is True, report["errors"]
     assert report["checks"]["reproducibility_seed_82"] == "passed"
 
     # Verify no ground-truth column leaked into public manifest
@@ -237,8 +238,10 @@ def test_real_dataset_passes_validation_if_present() -> None:
 
     report = run_validation(config_path="configs/experiment.yaml", project_root=repo_root)
     assert report["passed"] is True, f"Validation failed: {report['errors']}"
-    assert 1 <= report["counts"]["actual_total"] <= 200
-    assert report["counts"]["actual_development"] + report["counts"]["actual_candidate"] == report["counts"]["actual_total"]
+    assert report["counts"]["actual_total"] == 200
+    assert report["counts"]["actual_development"] == 40
+    assert report["counts"]["actual_candidate"] == 160
     assert report["checks"]["unverified_active_images_count"] == 0
+    assert report["checks"]["cross_split_video_or_series_overlap"] == 0
     assert report["checks"]["manifest_checksums_verified"] is True
     assert report["checks"]["reproducibility_seed_82"] == "passed"

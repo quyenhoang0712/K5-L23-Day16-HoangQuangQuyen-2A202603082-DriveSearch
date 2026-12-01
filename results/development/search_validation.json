@@ -1,0 +1,47 @@
+{
+  "validated_at_utc": "2026-11-30T17:55:25.031105+00:00",
+  "passed": true,
+  "seed": 82,
+  "manifest_sha256": "de49989235c591afdedd2f23e3dc9d3c36a62c909032be04ef8a518bb44adc5b",
+  "development_count": 40,
+  "vi_to_en_mapping_verified": true,
+  "reproducibility_verified": true,
+  "development_review_verified": true,
+  "anti_leakage_clean": true,
+  "premature_candidate_files": [],
+  "methods": {
+    "v1": {
+      "num_rows": 40,
+      "duplicates": 0,
+      "non_finite_scores": 0,
+      "top_k_errors": 0,
+      "split_leakage": 0,
+      "bounds_errors": 0
+    },
+    "v2": {
+      "num_rows": 40,
+      "duplicates": 0,
+      "non_finite_scores": 0,
+      "top_k_errors": 0,
+      "split_leakage": 0,
+      "bounds_errors": 0
+    },
+    "v3": {
+      "num_rows": 40,
+      "duplicates": 0,
+      "non_finite_scores": 0,
+      "top_k_errors": 0,
+      "split_leakage": 0,
+      "bounds_errors": 0
+    },
+    "v4": {
+      "num_rows": 40,
+      "duplicates": 0,
+      "non_finite_scores": 0,
+      "top_k_errors": 0,
+      "split_leakage": 0,
+      "bounds_errors": 0
+    }
+  },
+  "errors": []
+}

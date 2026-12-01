@@ -1,0 +1,52 @@
+{
+  "generated_at_utc": "2026-11-30T05:32:46.958845+00:00",
+  "runtime_environment": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "python_version": "3.12.16",
+    "torch_version": "2.15.0",
+    "cuda_available": false,
+    "mps_available": false
+  },
+  "models": {
+    "clip": {
+      "role": "Global semantic image & text embedding",
+      "model_name": "ViT-B-32",
+      "pretrained": "openai",
+      "library": "open-clip-torch",
+      "library_version": "2.32.0",
+      "license": "MIT",
+      "source": "https://github.com/mlfoundations/open_clip (OpenAI CLIP ViT-B/32 weights)",
+      "embedding_dim": 512,
+      "normalization": "L2 unit norm (float32)",
+      "similarity_metric": "cosine_similarity",
+      "device_used": "cpu",
+      "pretrained_exposure_note": "OpenAI CLIP ViT-B/32 was pretrained on WIT-400M web image-text pairs and evaluated across public benchmarks; it cannot be claimed to have zero prior exposure to COCO-sourced Flickr photos."
+    },
+    "yolo": {
+      "role": "Traffic object detection (person + vehicles)",
+      "model_name": "yolo11n.pt",
+      "library": "ultralytics",
+      "library_version": "8.4.222",
+      "license": "AGPL-3.0",
+      "source": "https://github.com/ultralytics/ultralytics (YOLO11n COCO pretrained weights)",
+      "target_class_mapping": {
+        "0": "person",
+        "1": "bicycle",
+        "2": "car",
+        "3": "motorcycle",
+        "5": "bus",
+        "7": "truck"
+      },
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.45,
+      "device_used": "cpu",
+      "pretrained_exposure_note": "YOLO11n was pretrained on the COCO 2017 training dataset (80 object classes); although trained on train2017 rather than val2017, pretrained weights share COCO domain distribution."
+    }
+  },
+  "anti_leakage_disclosure": {
+    "accessed_evaluation_private": false,
+    "used_coco_ground_truth_for_features": false,
+    "pretrained_weights_coco_exposure_acknowledged": true
+  }
+}

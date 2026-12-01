@@ -1,0 +1,136 @@
+contrast,domain,k,from_split,from_method,to_split,to_method,from_precision,from_lower_bound,from_upper_bound,from_status,to_precision,to_lower_bound,to_upper_bound,to_status,delta_pp_min,delta_pp_max,relative_pct_min,relative_pct_max
+A,Combined,5,development,v1,development,hybrid_1,0.8,0.8,0.8,COMPUTED,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,-20.0,0.0,-25.0,0.0
+A,Combined,10,development,v1,development,hybrid_1,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,0.0,0.0,0.0
+A,Combined,20,development,v1,development,hybrid_1,,0.5,0.55,BLOCKED_UNCERTAIN_IN_TOP_K,,0.5,0.55,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,0.0,0.0,0.0
+B,Combined,5,development,v2,development,prompt_4,0.0,0.0,0.0,COMPUTED,,0.8,1.0,BLOCKED_UNCERTAIN_IN_TOP_K,80.0,100.0,,
+B,Combined,10,development,v2,development,prompt_4,0.1,0.1,0.1,COMPUTED,,0.5,0.7,BLOCKED_UNCERTAIN_IN_TOP_K,40.0,60.0,400.0,600.0
+B,Combined,20,development,v2,development,prompt_4,,0.1,0.2,BLOCKED_UNCERTAIN_IN_TOP_K,,0.35,0.5,BLOCKED_UNCERTAIN_IN_TOP_K,25.0,30.0,125.0,300.0
+C,Combined,5,development,v4,development,hybrid_1,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,0.0,0.0,0.0
+C,Combined,10,development,v4,development,hybrid_1,,0.7,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,10.0,10.0,12.5,14.2857
+C,Combined,20,development,v4,development,hybrid_1,,0.5,0.55,BLOCKED_UNCERTAIN_IN_TOP_K,,0.5,0.55,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,0.0,0.0,0.0
+D,Combined,5,development,v1,development,v3,0.8,0.8,0.8,COMPUTED,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,-20.0,0.0,-25.0,0.0
+D,Combined,10,development,v1,development,v3,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,0.0,0.0,0.0
+D,Combined,20,development,v1,development,v3,,0.5,0.55,BLOCKED_UNCERTAIN_IN_TOP_K,,0.5,0.6,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,5.0,0.0,10.0
+A,BDD100K,5,development,v1,development,hybrid_1,0.0,0.0,0.0,COMPUTED,0.0,0.0,0.0,COMPUTED,0.0,0.0,,
+A,BDD100K,10,development,v1,development,hybrid_1,0.0,0.0,0.0,COMPUTED,0.0,0.0,0.0,COMPUTED,0.0,0.0,,
+A,BDD100K,20,development,v1,development,hybrid_1,0.0,0.0,0.0,COMPUTED,0.0,0.0,0.0,COMPUTED,0.0,0.0,,
+B,BDD100K,5,development,v2,development,prompt_4,0.0,0.0,0.0,COMPUTED,0.0,0.0,0.0,COMPUTED,0.0,0.0,,
+B,BDD100K,10,development,v2,development,prompt_4,0.0,0.0,0.0,COMPUTED,0.0,0.0,0.0,COMPUTED,0.0,0.0,,
+B,BDD100K,20,development,v2,development,prompt_4,0.0,0.0,0.0,COMPUTED,0.0,0.0,0.0,COMPUTED,0.0,0.0,,
+C,BDD100K,5,development,v4,development,hybrid_1,0.0,0.0,0.0,COMPUTED,0.0,0.0,0.0,COMPUTED,0.0,0.0,,
+C,BDD100K,10,development,v4,development,hybrid_1,0.0,0.0,0.0,COMPUTED,0.0,0.0,0.0,COMPUTED,0.0,0.0,,
+C,BDD100K,20,development,v4,development,hybrid_1,0.0,0.0,0.0,COMPUTED,0.0,0.0,0.0,COMPUTED,0.0,0.0,,
+D,BDD100K,5,development,v1,development,v3,0.0,0.0,0.0,COMPUTED,0.0,0.0,0.0,COMPUTED,0.0,0.0,,
+D,BDD100K,10,development,v1,development,v3,0.0,0.0,0.0,COMPUTED,0.0,0.0,0.0,COMPUTED,0.0,0.0,,
+D,BDD100K,20,development,v1,development,v3,0.0,0.0,0.0,COMPUTED,0.0,0.0,0.0,COMPUTED,0.0,0.0,,
+A,Wikimedia Commons,5,development,v1,development,hybrid_1,0.8,0.8,0.8,COMPUTED,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,-20.0,0.0,-25.0,0.0
+A,Wikimedia Commons,10,development,v1,development,hybrid_1,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,0.0,0.0,0.0
+A,Wikimedia Commons,20,development,v1,development,hybrid_1,,0.65,0.85,BLOCKED_UNCERTAIN_IN_TOP_K,,0.65,0.85,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,0.0,0.0,0.0
+B,Wikimedia Commons,5,development,v2,development,prompt_4,,0.4,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,,0.8,1.0,BLOCKED_UNCERTAIN_IN_TOP_K,20.0,40.0,25.0,100.0
+B,Wikimedia Commons,10,development,v2,development,prompt_4,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,,0.7,1.0,BLOCKED_UNCERTAIN_IN_TOP_K,10.0,20.0,12.5,33.3333
+B,Wikimedia Commons,20,development,v2,development,prompt_4,,0.65,0.85,BLOCKED_UNCERTAIN_IN_TOP_K,,0.65,0.85,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,0.0,0.0,0.0
+C,Wikimedia Commons,5,development,v4,development,hybrid_1,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,0.0,0.0,0.0
+C,Wikimedia Commons,10,development,v4,development,hybrid_1,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,0.0,0.0,0.0
+C,Wikimedia Commons,20,development,v4,development,hybrid_1,,0.65,0.85,BLOCKED_UNCERTAIN_IN_TOP_K,,0.65,0.85,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,0.0,0.0,0.0
+D,Wikimedia Commons,5,development,v1,development,v3,0.8,0.8,0.8,COMPUTED,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,-20.0,0.0,-25.0,0.0
+D,Wikimedia Commons,10,development,v1,development,v3,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,0.0,0.0,0.0
+D,Wikimedia Commons,20,development,v1,development,v3,,0.65,0.85,BLOCKED_UNCERTAIN_IN_TOP_K,,0.65,0.85,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,0.0,0.0,0.0
+A,Combined,5,candidate,v1,candidate,hybrid_1,0.8,0.8,0.8,COMPUTED,0.8,0.8,0.8,COMPUTED,0.0,0.0,0.0,0.0
+A,Combined,10,candidate,v1,candidate,hybrid_1,0.7,0.7,0.7,COMPUTED,0.8,0.8,0.8,COMPUTED,10.0,10.0,14.2857,14.2857
+A,Combined,20,candidate,v1,candidate,hybrid_1,0.6,0.6,0.6,COMPUTED,0.75,0.75,0.75,COMPUTED,15.0,15.0,25.0,25.0
+B,Combined,5,candidate,v2,candidate,prompt_4,0.0,0.0,0.0,COMPUTED,,0.4,0.6,BLOCKED_UNCERTAIN_IN_TOP_K,40.0,60.0,,
+B,Combined,10,candidate,v2,candidate,prompt_4,,0.2,0.3,BLOCKED_UNCERTAIN_IN_TOP_K,,0.5,0.6,BLOCKED_UNCERTAIN_IN_TOP_K,20.0,40.0,66.6667,200.0
+B,Combined,20,candidate,v2,candidate,prompt_4,,0.15,0.25,BLOCKED_UNCERTAIN_IN_TOP_K,,0.35,0.4,BLOCKED_UNCERTAIN_IN_TOP_K,10.0,25.0,40.0,166.6667
+C,Combined,5,candidate,v4,candidate,hybrid_1,0.8,0.8,0.8,COMPUTED,0.8,0.8,0.8,COMPUTED,0.0,0.0,0.0,0.0
+C,Combined,10,candidate,v4,candidate,hybrid_1,0.7,0.7,0.7,COMPUTED,0.8,0.8,0.8,COMPUTED,10.0,10.0,14.2857,14.2857
+C,Combined,20,candidate,v4,candidate,hybrid_1,0.7,0.7,0.7,COMPUTED,0.75,0.75,0.75,COMPUTED,5.0,5.0,7.1429,7.1429
+D,Combined,5,candidate,v1,candidate,v3,0.8,0.8,0.8,COMPUTED,0.6,0.6,0.6,COMPUTED,-20.0,-20.0,-25.0,-25.0
+D,Combined,10,candidate,v1,candidate,v3,0.7,0.7,0.7,COMPUTED,0.4,0.4,0.4,COMPUTED,-30.0,-30.0,-42.8571,-42.8571
+D,Combined,20,candidate,v1,candidate,v3,0.6,0.6,0.6,COMPUTED,,0.6,0.65,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,5.0,0.0,8.3333
+A,BDD100K,5,candidate,v1,candidate,hybrid_1,0.4,0.4,0.4,COMPUTED,0.8,0.8,0.8,COMPUTED,40.0,40.0,100.0,100.0
+A,BDD100K,10,candidate,v1,candidate,hybrid_1,0.4,0.4,0.4,COMPUTED,0.8,0.8,0.8,COMPUTED,40.0,40.0,100.0,100.0
+A,BDD100K,20,candidate,v1,candidate,hybrid_1,0.35,0.35,0.35,COMPUTED,0.45,0.45,0.45,COMPUTED,10.0,10.0,28.5714,28.5714
+B,BDD100K,5,candidate,v2,candidate,prompt_4,0.0,0.0,0.0,COMPUTED,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,60.0,80.0,,
+B,BDD100K,10,candidate,v2,candidate,prompt_4,,0.2,0.3,BLOCKED_UNCERTAIN_IN_TOP_K,,0.3,0.5,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,30.0,0.0,150.0
+B,BDD100K,20,candidate,v2,candidate,prompt_4,,0.15,0.25,BLOCKED_UNCERTAIN_IN_TOP_K,,0.15,0.3,BLOCKED_UNCERTAIN_IN_TOP_K,-5.0,10.0,-25.0,66.6667
+C,BDD100K,5,candidate,v4,candidate,hybrid_1,0.8,0.8,0.8,COMPUTED,0.8,0.8,0.8,COMPUTED,0.0,0.0,0.0,0.0
+C,BDD100K,10,candidate,v4,candidate,hybrid_1,0.8,0.8,0.8,COMPUTED,0.8,0.8,0.8,COMPUTED,0.0,0.0,0.0,0.0
+C,BDD100K,20,candidate,v4,candidate,hybrid_1,0.45,0.45,0.45,COMPUTED,0.45,0.45,0.45,COMPUTED,0.0,0.0,0.0,0.0
+D,BDD100K,5,candidate,v1,candidate,v3,0.4,0.4,0.4,COMPUTED,0.8,0.8,0.8,COMPUTED,40.0,40.0,100.0,100.0
+D,BDD100K,10,candidate,v1,candidate,v3,0.4,0.4,0.4,COMPUTED,0.9,0.9,0.9,COMPUTED,50.0,50.0,125.0,125.0
+D,BDD100K,20,candidate,v1,candidate,v3,0.35,0.35,0.35,COMPUTED,0.45,0.45,0.45,COMPUTED,10.0,10.0,28.5714,28.5714
+A,Wikimedia Commons,5,candidate,v1,candidate,hybrid_1,0.8,0.8,0.8,COMPUTED,0.8,0.8,0.8,COMPUTED,0.0,0.0,0.0,0.0
+A,Wikimedia Commons,10,candidate,v1,candidate,hybrid_1,0.6,0.6,0.6,COMPUTED,0.8,0.8,0.8,COMPUTED,20.0,20.0,33.3333,33.3333
+A,Wikimedia Commons,20,candidate,v1,candidate,hybrid_1,0.65,0.65,0.65,COMPUTED,0.7,0.7,0.7,COMPUTED,5.0,5.0,7.6923,7.6923
+B,Wikimedia Commons,5,candidate,v2,candidate,prompt_4,0.2,0.2,0.2,COMPUTED,0.4,0.4,0.4,COMPUTED,20.0,20.0,100.0,100.0
+B,Wikimedia Commons,10,candidate,v2,candidate,prompt_4,0.2,0.2,0.2,COMPUTED,0.4,0.4,0.4,COMPUTED,20.0,20.0,100.0,100.0
+B,Wikimedia Commons,20,candidate,v2,candidate,prompt_4,,0.35,0.4,BLOCKED_UNCERTAIN_IN_TOP_K,0.35,0.35,0.35,COMPUTED,-5.0,0.0,-12.5,0.0
+C,Wikimedia Commons,5,candidate,v4,candidate,hybrid_1,0.4,0.4,0.4,COMPUTED,0.8,0.8,0.8,COMPUTED,40.0,40.0,100.0,100.0
+C,Wikimedia Commons,10,candidate,v4,candidate,hybrid_1,0.5,0.5,0.5,COMPUTED,0.8,0.8,0.8,COMPUTED,30.0,30.0,60.0,60.0
+C,Wikimedia Commons,20,candidate,v4,candidate,hybrid_1,,0.55,0.6,BLOCKED_UNCERTAIN_IN_TOP_K,0.7,0.7,0.7,COMPUTED,10.0,15.0,16.6667,27.2727
+D,Wikimedia Commons,5,candidate,v1,candidate,v3,0.8,0.8,0.8,COMPUTED,0.4,0.4,0.4,COMPUTED,-40.0,-40.0,-50.0,-50.0
+D,Wikimedia Commons,10,candidate,v1,candidate,v3,0.6,0.6,0.6,COMPUTED,0.5,0.5,0.5,COMPUTED,-10.0,-10.0,-16.6667,-16.6667
+D,Wikimedia Commons,20,candidate,v1,candidate,v3,0.65,0.65,0.65,COMPUTED,,0.5,0.55,BLOCKED_UNCERTAIN_IN_TOP_K,-15.0,-10.0,-23.0769,-15.3846
+E,Combined,5,development,v1,candidate,v1,0.8,0.8,0.8,COMPUTED,0.8,0.8,0.8,COMPUTED,0.0,0.0,0.0,0.0
+E,Combined,10,development,v1,candidate,v1,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,0.7,0.7,0.7,COMPUTED,-20.0,-10.0,-22.2222,-12.5
+E,Combined,20,development,v1,candidate,v1,,0.5,0.55,BLOCKED_UNCERTAIN_IN_TOP_K,0.6,0.6,0.6,COMPUTED,5.0,10.0,9.0909,20.0
+E,Combined,5,development,v2,candidate,v2,0.0,0.0,0.0,COMPUTED,0.0,0.0,0.0,COMPUTED,0.0,0.0,,
+E,Combined,10,development,v2,candidate,v2,0.1,0.1,0.1,COMPUTED,,0.2,0.3,BLOCKED_UNCERTAIN_IN_TOP_K,10.0,20.0,100.0,200.0
+E,Combined,20,development,v2,candidate,v2,,0.1,0.2,BLOCKED_UNCERTAIN_IN_TOP_K,,0.15,0.25,BLOCKED_UNCERTAIN_IN_TOP_K,-5.0,15.0,-25.0,150.0
+E,Combined,5,development,v3,candidate,v3,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,0.6,0.6,0.6,COMPUTED,-20.0,0.0,-25.0,0.0
+E,Combined,10,development,v3,candidate,v3,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,0.4,0.4,0.4,COMPUTED,-50.0,-40.0,-55.5556,-50.0
+E,Combined,20,development,v3,candidate,v3,,0.5,0.6,BLOCKED_UNCERTAIN_IN_TOP_K,,0.6,0.65,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,15.0,0.0,30.0
+E,Combined,5,development,v4,candidate,v4,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,0.8,0.8,0.8,COMPUTED,0.0,20.0,0.0,33.3333
+E,Combined,10,development,v4,candidate,v4,,0.7,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,0.7,0.7,0.7,COMPUTED,-10.0,0.0,-12.5,0.0
+E,Combined,20,development,v4,candidate,v4,,0.5,0.55,BLOCKED_UNCERTAIN_IN_TOP_K,0.7,0.7,0.7,COMPUTED,15.0,20.0,27.2727,40.0
+E,Combined,5,development,prompt_4,candidate,prompt_4,,0.8,1.0,BLOCKED_UNCERTAIN_IN_TOP_K,,0.4,0.6,BLOCKED_UNCERTAIN_IN_TOP_K,-60.0,-20.0,-60.0,-25.0
+E,Combined,10,development,prompt_4,candidate,prompt_4,,0.5,0.7,BLOCKED_UNCERTAIN_IN_TOP_K,,0.5,0.6,BLOCKED_UNCERTAIN_IN_TOP_K,-20.0,10.0,-28.5714,20.0
+E,Combined,20,development,prompt_4,candidate,prompt_4,,0.35,0.5,BLOCKED_UNCERTAIN_IN_TOP_K,,0.35,0.4,BLOCKED_UNCERTAIN_IN_TOP_K,-15.0,5.0,-30.0,14.2857
+E,Combined,5,development,hybrid_1,candidate,hybrid_1,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,0.8,0.8,0.8,COMPUTED,0.0,20.0,0.0,33.3333
+E,Combined,10,development,hybrid_1,candidate,hybrid_1,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,0.8,0.8,0.8,COMPUTED,-10.0,0.0,-11.1111,0.0
+E,Combined,20,development,hybrid_1,candidate,hybrid_1,,0.5,0.55,BLOCKED_UNCERTAIN_IN_TOP_K,0.75,0.75,0.75,COMPUTED,20.0,25.0,36.3636,50.0
+E,BDD100K,5,development,v1,candidate,v1,0.0,0.0,0.0,COMPUTED,0.4,0.4,0.4,COMPUTED,40.0,40.0,,
+E,BDD100K,10,development,v1,candidate,v1,0.0,0.0,0.0,COMPUTED,0.4,0.4,0.4,COMPUTED,40.0,40.0,,
+E,BDD100K,20,development,v1,candidate,v1,0.0,0.0,0.0,COMPUTED,0.35,0.35,0.35,COMPUTED,35.0,35.0,,
+E,BDD100K,5,development,v2,candidate,v2,0.0,0.0,0.0,COMPUTED,0.0,0.0,0.0,COMPUTED,0.0,0.0,,
+E,BDD100K,10,development,v2,candidate,v2,0.0,0.0,0.0,COMPUTED,,0.2,0.3,BLOCKED_UNCERTAIN_IN_TOP_K,20.0,30.0,,
+E,BDD100K,20,development,v2,candidate,v2,0.0,0.0,0.0,COMPUTED,,0.15,0.25,BLOCKED_UNCERTAIN_IN_TOP_K,15.0,25.0,,
+E,BDD100K,5,development,v3,candidate,v3,0.0,0.0,0.0,COMPUTED,0.8,0.8,0.8,COMPUTED,80.0,80.0,,
+E,BDD100K,10,development,v3,candidate,v3,0.0,0.0,0.0,COMPUTED,0.9,0.9,0.9,COMPUTED,90.0,90.0,,
+E,BDD100K,20,development,v3,candidate,v3,0.0,0.0,0.0,COMPUTED,0.45,0.45,0.45,COMPUTED,45.0,45.0,,
+E,BDD100K,5,development,v4,candidate,v4,0.0,0.0,0.0,COMPUTED,0.8,0.8,0.8,COMPUTED,80.0,80.0,,
+E,BDD100K,10,development,v4,candidate,v4,0.0,0.0,0.0,COMPUTED,0.8,0.8,0.8,COMPUTED,80.0,80.0,,
+E,BDD100K,20,development,v4,candidate,v4,0.0,0.0,0.0,COMPUTED,0.45,0.45,0.45,COMPUTED,45.0,45.0,,
+E,BDD100K,5,development,prompt_4,candidate,prompt_4,0.0,0.0,0.0,COMPUTED,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,60.0,80.0,,
+E,BDD100K,10,development,prompt_4,candidate,prompt_4,0.0,0.0,0.0,COMPUTED,,0.3,0.5,BLOCKED_UNCERTAIN_IN_TOP_K,30.0,50.0,,
+E,BDD100K,20,development,prompt_4,candidate,prompt_4,0.0,0.0,0.0,COMPUTED,,0.15,0.3,BLOCKED_UNCERTAIN_IN_TOP_K,15.0,30.0,,
+E,BDD100K,5,development,hybrid_1,candidate,hybrid_1,0.0,0.0,0.0,COMPUTED,0.8,0.8,0.8,COMPUTED,80.0,80.0,,
+E,BDD100K,10,development,hybrid_1,candidate,hybrid_1,0.0,0.0,0.0,COMPUTED,0.8,0.8,0.8,COMPUTED,80.0,80.0,,
+E,BDD100K,20,development,hybrid_1,candidate,hybrid_1,0.0,0.0,0.0,COMPUTED,0.45,0.45,0.45,COMPUTED,45.0,45.0,,
+E,Wikimedia Commons,5,development,v1,candidate,v1,0.8,0.8,0.8,COMPUTED,0.8,0.8,0.8,COMPUTED,0.0,0.0,0.0,0.0
+E,Wikimedia Commons,10,development,v1,candidate,v1,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,0.6,0.6,0.6,COMPUTED,-30.0,-20.0,-33.3333,-25.0
+E,Wikimedia Commons,20,development,v1,candidate,v1,,0.65,0.85,BLOCKED_UNCERTAIN_IN_TOP_K,0.65,0.65,0.65,COMPUTED,-20.0,0.0,-23.5294,0.0
+E,Wikimedia Commons,5,development,v2,candidate,v2,,0.4,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,0.2,0.2,0.2,COMPUTED,-60.0,-20.0,-75.0,-50.0
+E,Wikimedia Commons,10,development,v2,candidate,v2,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,0.2,0.2,0.2,COMPUTED,-60.0,-40.0,-75.0,-66.6667
+E,Wikimedia Commons,20,development,v2,candidate,v2,,0.65,0.85,BLOCKED_UNCERTAIN_IN_TOP_K,,0.35,0.4,BLOCKED_UNCERTAIN_IN_TOP_K,-50.0,-25.0,-58.8235,-38.4615
+E,Wikimedia Commons,5,development,v3,candidate,v3,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,0.4,0.4,0.4,COMPUTED,-40.0,-20.0,-50.0,-33.3333
+E,Wikimedia Commons,10,development,v3,candidate,v3,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,0.5,0.5,0.5,COMPUTED,-40.0,-30.0,-44.4444,-37.5
+E,Wikimedia Commons,20,development,v3,candidate,v3,,0.65,0.85,BLOCKED_UNCERTAIN_IN_TOP_K,,0.5,0.55,BLOCKED_UNCERTAIN_IN_TOP_K,-35.0,-10.0,-41.1765,-15.3846
+E,Wikimedia Commons,5,development,v4,candidate,v4,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,0.4,0.4,0.4,COMPUTED,-40.0,-20.0,-50.0,-33.3333
+E,Wikimedia Commons,10,development,v4,candidate,v4,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,0.5,0.5,0.5,COMPUTED,-40.0,-30.0,-44.4444,-37.5
+E,Wikimedia Commons,20,development,v4,candidate,v4,,0.65,0.85,BLOCKED_UNCERTAIN_IN_TOP_K,,0.55,0.6,BLOCKED_UNCERTAIN_IN_TOP_K,-30.0,-5.0,-35.2941,-7.6923
+E,Wikimedia Commons,5,development,prompt_4,candidate,prompt_4,,0.8,1.0,BLOCKED_UNCERTAIN_IN_TOP_K,0.4,0.4,0.4,COMPUTED,-60.0,-40.0,-60.0,-50.0
+E,Wikimedia Commons,10,development,prompt_4,candidate,prompt_4,,0.7,1.0,BLOCKED_UNCERTAIN_IN_TOP_K,0.4,0.4,0.4,COMPUTED,-60.0,-30.0,-60.0,-42.8571
+E,Wikimedia Commons,20,development,prompt_4,candidate,prompt_4,,0.65,0.85,BLOCKED_UNCERTAIN_IN_TOP_K,0.35,0.35,0.35,COMPUTED,-50.0,-30.0,-58.8235,-46.1538
+E,Wikimedia Commons,5,development,hybrid_1,candidate,hybrid_1,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,0.8,0.8,0.8,COMPUTED,0.0,20.0,0.0,33.3333
+E,Wikimedia Commons,10,development,hybrid_1,candidate,hybrid_1,,0.8,0.9,BLOCKED_UNCERTAIN_IN_TOP_K,0.8,0.8,0.8,COMPUTED,-10.0,0.0,-11.1111,0.0
+E,Wikimedia Commons,20,development,hybrid_1,candidate,hybrid_1,,0.65,0.85,BLOCKED_UNCERTAIN_IN_TOP_K,0.7,0.7,0.7,COMPUTED,-15.0,5.0,-17.6471,7.6923
+F,Combined,5,development,v2,development,v2_quickgelu,0.0,0.0,0.0,COMPUTED,0.0,0.0,0.0,COMPUTED,0.0,0.0,,
+F,Combined,10,development,v2,development,v2_quickgelu,0.1,0.1,0.1,COMPUTED,0.0,0.0,0.0,COMPUTED,-10.0,-10.0,-100.0,-100.0
+F,Combined,20,development,v2,development,v2_quickgelu,,0.1,0.2,BLOCKED_UNCERTAIN_IN_TOP_K,,0.1,0.2,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,0.0,0.0,0.0
+F,Combined,5,development,prompt_4,development,prompt_4_quickgelu,,0.8,1.0,BLOCKED_UNCERTAIN_IN_TOP_K,,0.6,1.0,BLOCKED_UNCERTAIN_IN_TOP_K,-20.0,0.0,-25.0,0.0
+F,Combined,10,development,prompt_4,development,prompt_4_quickgelu,,0.5,0.7,BLOCKED_UNCERTAIN_IN_TOP_K,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,10.0,10.0,14.2857,20.0
+F,Combined,20,development,prompt_4,development,prompt_4_quickgelu,,0.35,0.5,BLOCKED_UNCERTAIN_IN_TOP_K,,0.45,0.6,BLOCKED_UNCERTAIN_IN_TOP_K,10.0,10.0,20.0,28.5714
+F,Combined,5,development,v4,development,v4_quickgelu,,0.6,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,,0.4,0.6,BLOCKED_UNCERTAIN_IN_TOP_K,-20.0,-20.0,-33.3333,-25.0
+F,Combined,10,development,v4,development,v4_quickgelu,,0.7,0.8,BLOCKED_UNCERTAIN_IN_TOP_K,,0.6,0.7,BLOCKED_UNCERTAIN_IN_TOP_K,-10.0,-10.0,-14.2857,-12.5
+F,Combined,20,development,v4,development,v4_quickgelu,,0.5,0.55,BLOCKED_UNCERTAIN_IN_TOP_K,,0.5,0.55,BLOCKED_UNCERTAIN_IN_TOP_K,0.0,0.0,0.0,0.0

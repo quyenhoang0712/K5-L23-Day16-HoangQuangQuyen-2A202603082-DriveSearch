@@ -1,0 +1,444 @@
+[
+  {
+    "verify_order": 1,
+    "image_id": "97676d28-00000000",
+    "relative_path": "data/candidate/images/97676d28-00000000.jpg",
+    "dataset_source": "BDD100K",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Negative",
+    "confidence": "high",
+    "spatial_relationship": "separated",
+    "visual_evidence": "White BMW turning on right; cropped cyclist edge far left across empty street.",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Negative, conf=high).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 2,
+    "image_id": "a91b7555-00000520",
+    "relative_path": "data/candidate/images/a91b7555-00000520.jpg",
+    "dataset_source": "BDD100K",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Negative",
+    "confidence": "high",
+    "spatial_relationship": "none",
+    "visual_evidence": "Shaded residential street with parked cars; no person visible.",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Negative, conf=high).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 3,
+    "image_id": "93fcc01f-00000000",
+    "relative_path": "data/candidate/images/93fcc01f-00000000.jpg",
+    "dataset_source": "BDD100K",
+    "verification_reasons": [
+      "uncertain",
+      "disagreement",
+      "low_confidence"
+    ],
+    "ai_relevance": "Uncertain",
+    "confidence": "low",
+    "spatial_relationship": "cyclist_adjacent_to_van",
+    "visual_evidence": "Cyclist standing/positioned right beside front corner of parked white Ford van on left curb (zoom verified).",
+    "review_notes": "Pass1=Positive(low) vs Pass2=Uncertain(low); conservative Uncertain for user verification.",
+    "review_status": "CROSS_CHECK_DISAGREEMENT"
+  },
+  {
+    "verify_order": 4,
+    "image_id": "wiki_146431745",
+    "relative_path": "data/candidate/images/wiki_146431745.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "low_confidence"
+    ],
+    "ai_relevance": "Positive",
+    "confidence": "low",
+    "spatial_relationship": "scooter_adjacent_to_front_bumper",
+    "visual_evidence": "Helmeted scooter rider stopped right beside front bumper/fender of purple Ford Fiesta (zoom verified).",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Positive, conf=low).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 5,
+    "image_id": "a463a36f-d81ea37e",
+    "relative_path": "data/candidate/images/a463a36f-d81ea37e.jpg",
+    "dataset_source": "BDD100K",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Negative",
+    "confidence": "high",
+    "spatial_relationship": "none",
+    "visual_evidence": "Wet traffic scene with blue Mini, white Rogue, dark Porsche; no person visible.",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Negative, conf=high).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 6,
+    "image_id": "wiki_7597966",
+    "relative_path": "data/candidate/images/wiki_7597966.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "low_confidence"
+    ],
+    "ai_relevance": "Positive",
+    "confidence": "low",
+    "spatial_relationship": "adjacent_sidewalk_curb",
+    "visual_evidence": "Pedestrian with dark backpack walking along curb right beside parked black SUV and white sedan (zoom verified).",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Positive, conf=low).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 7,
+    "image_id": "wiki_146442412",
+    "relative_path": "data/candidate/images/wiki_146442412.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "low_confidence"
+    ],
+    "ai_relevance": "Positive",
+    "confidence": "low",
+    "spatial_relationship": "scooter_adjacent_to_van",
+    "visual_evidence": "Scooter rider stopped directly alongside front bumper of white Mercedes taxi van.",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Positive, conf=low).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 8,
+    "image_id": "wiki_34813394",
+    "relative_path": "data/candidate/images/wiki_34813394.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Negative",
+    "confidence": "high",
+    "spatial_relationship": "separated",
+    "visual_evidence": "Woman in red crossing empty road past red tram; white car far left.",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Negative, conf=high).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 9,
+    "image_id": "ab309345-00000000",
+    "relative_path": "data/candidate/images/ab309345-00000000.jpg",
+    "dataset_source": "BDD100K",
+    "verification_reasons": [
+      "uncertain",
+      "disagreement",
+      "low_confidence"
+    ],
+    "ai_relevance": "Uncertain",
+    "confidence": "low",
+    "spatial_relationship": "cyclist_adjacent_to_car",
+    "visual_evidence": "Cyclist riding directly alongside front corner of dark parked car on left curb (zoom verified).",
+    "review_notes": "Pass1=Positive(low) vs Pass2=Uncertain(low); conservative Uncertain for user verification.",
+    "review_status": "CROSS_CHECK_DISAGREEMENT"
+  },
+  {
+    "verify_order": 10,
+    "image_id": "wiki_146431746",
+    "relative_path": "data/candidate/images/wiki_146431746.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "low_confidence"
+    ],
+    "ai_relevance": "Positive",
+    "confidence": "low",
+    "spatial_relationship": "scooter_adjacent_to_front_bumper",
+    "visual_evidence": "Close-up of scooter rider stopped right beside front bumper/fender of purple Ford Fiesta.",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Positive, conf=low).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 11,
+    "image_id": "923d6a65-e4fe1dae",
+    "relative_path": "data/candidate/images/923d6a65-e4fe1dae.jpg",
+    "dataset_source": "BDD100K",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Negative",
+    "confidence": "high",
+    "spatial_relationship": "separated",
+    "visual_evidence": "City street; red hatchback and black sedan in traffic lanes, pedestrians on far sidewalks.",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Negative, conf=high).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 12,
+    "image_id": "a91b7555-00000770",
+    "relative_path": "data/candidate/images/a91b7555-00000770.jpg",
+    "dataset_source": "BDD100K",
+    "verification_reasons": [
+      "uncertain",
+      "low_confidence"
+    ],
+    "ai_relevance": "Uncertain",
+    "confidence": "low",
+    "spatial_relationship": "distant_blurry_intersection",
+    "visual_evidence": "Tiny blurry figure crossing distant intersection near parked black car and silver sedan (zoom verified).",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Uncertain, conf=low).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 13,
+    "image_id": "wiki_88416039",
+    "relative_path": "data/candidate/images/wiki_88416039.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Positive",
+    "confidence": "high",
+    "spatial_relationship": "adjacent_side_by_side",
+    "visual_evidence": "Man walking directly beside rear of orange hatchback and woman walking beside front fender of police Land Cruiser/sedan (zoom verified).",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Positive, conf=high).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 14,
+    "image_id": "95619ecb-4277b02b",
+    "relative_path": "data/candidate/images/95619ecb-4277b02b.jpg",
+    "dataset_source": "BDD100K",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Positive",
+    "confidence": "high",
+    "spatial_relationship": "adjacent_side_by_side",
+    "visual_evidence": "Pedestrian in white top stepping beside parked black SUV and white Camry on right curb (zoom verified).",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Positive, conf=high).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 15,
+    "image_id": "a91b7555-00000305",
+    "relative_path": "data/candidate/images/a91b7555-00000305.jpg",
+    "dataset_source": "BDD100K",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Positive",
+    "confidence": "medium",
+    "spatial_relationship": "adjacent_front_corner",
+    "visual_evidence": "Pedestrian crossing directly beside front-left corner of black BMW sedan at curb (zoom verified).",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Positive, conf=medium).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 16,
+    "image_id": "9a888ffa-c3840001",
+    "relative_path": "data/candidate/images/9a888ffa-c3840001.jpg",
+    "dataset_source": "BDD100K",
+    "verification_reasons": [
+      "uncertain",
+      "low_confidence"
+    ],
+    "ai_relevance": "Uncertain",
+    "confidence": "low",
+    "spatial_relationship": "curb_foreshortening_unclear",
+    "visual_evidence": "Pedestrians on right curb near signal pole behind/beside silver Volvo; longitudinal separation ambiguous (zoom verified).",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Uncertain, conf=low).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 17,
+    "image_id": "7d35e395-ae41f911",
+    "relative_path": "data/candidate/images/7d35e395-ae41f911.jpg",
+    "dataset_source": "BDD100K",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Negative",
+    "confidence": "high",
+    "spatial_relationship": "none",
+    "visual_evidence": "Highway ramp with white van and distant truck; no person visible.",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Negative, conf=high).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 18,
+    "image_id": "833d3e64-00000000",
+    "relative_path": "data/candidate/images/833d3e64-00000000.jpg",
+    "dataset_source": "BDD100K",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Negative",
+    "confidence": "high",
+    "spatial_relationship": "separated",
+    "visual_evidence": "Traffic lanes with cars/pickups; pedestrian on far-right sidewalk separated by wide curb.",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Negative, conf=high).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 19,
+    "image_id": "wiki_84540226",
+    "relative_path": "data/candidate/images/wiki_84540226.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "uncertain",
+      "low_confidence"
+    ],
+    "ai_relevance": "Uncertain",
+    "confidence": "low",
+    "spatial_relationship": "foreshortened_rail_crossing",
+    "visual_evidence": "Two pedestrians crossing rail tracks near barrier with silver MPV behind; depth gap unclear due to camera angle (zoom verified).",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Uncertain, conf=low).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 20,
+    "image_id": "wiki_71170640",
+    "relative_path": "data/candidate/images/wiki_71170640.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Positive",
+    "confidence": "high",
+    "spatial_relationship": "adjacent_minibus_and_cars",
+    "visual_evidence": "Man in dark hoodie and crossing pedestrians directly adjacent to white Toyota minibus taxi (zoom verified).",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Positive, conf=high).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 21,
+    "image_id": "wiki_58034043",
+    "relative_path": "data/candidate/images/wiki_58034043.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "low_confidence"
+    ],
+    "ai_relevance": "Positive",
+    "confidence": "low",
+    "spatial_relationship": "adjacent_side_by_side",
+    "visual_evidence": "Pedestrians walking directly beside white pickup truck/white van on right corner (zoom verified).",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Positive, conf=low).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 22,
+    "image_id": "wiki_92319016",
+    "relative_path": "data/candidate/images/wiki_92319016.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Positive",
+    "confidence": "medium",
+    "spatial_relationship": "adjacent_side_by_side",
+    "visual_evidence": "Man in tan sweater walking directly alongside parked black sedan and white SUV at curb.",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Positive, conf=medium).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 23,
+    "image_id": "wiki_133266521",
+    "relative_path": "data/candidate/images/wiki_133266521.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Negative",
+    "confidence": "high",
+    "spatial_relationship": "separated",
+    "visual_evidence": "Person walking with bag on curb; tiny distant blue car far behind bollards.",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Negative, conf=high).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 24,
+    "image_id": "9a45cc78-7980df73",
+    "relative_path": "data/candidate/images/9a45cc78-7980df73.jpg",
+    "dataset_source": "BDD100K",
+    "verification_reasons": [
+      "low_confidence"
+    ],
+    "ai_relevance": "Positive",
+    "confidence": "low",
+    "spatial_relationship": "adjacent_crossing_behind",
+    "visual_evidence": "Dark-clothed pedestrian crossing immediately behind/beside rear-left quarter of silver sedan (zoom verified).",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Positive, conf=low).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 25,
+    "image_id": "wiki_57509490",
+    "relative_path": "data/candidate/images/wiki_57509490.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "low_confidence"
+    ],
+    "ai_relevance": "Positive",
+    "confidence": "low",
+    "spatial_relationship": "cyclist_adjacent_to_front_fender",
+    "visual_evidence": "Cyclist in red shirt riding directly alongside front-right fender of grey Opel sedan.",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Positive, conf=low).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 26,
+    "image_id": "wiki_2535547",
+    "relative_path": "data/candidate/images/wiki_2535547.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Positive",
+    "confidence": "medium",
+    "spatial_relationship": "adjacent_front_side",
+    "visual_evidence": "Woman with umbrella crossing directly past front/side of cream station wagon (zoom verified).",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Positive, conf=medium).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 27,
+    "image_id": "wiki_127084888",
+    "relative_path": "data/candidate/images/wiki_127084888.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Negative",
+    "confidence": "high",
+    "spatial_relationship": "separated",
+    "visual_evidence": "Silver Mazda3 in foreground intersection; all pedestrians separated on crosswalks/curbs.",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Negative, conf=high).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 28,
+    "image_id": "wiki_195441066",
+    "relative_path": "data/candidate/images/wiki_195441066.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "agreed_random_sample"
+    ],
+    "ai_relevance": "Positive",
+    "confidence": "medium",
+    "spatial_relationship": "adjacent_rear_corner",
+    "visual_evidence": "Two pedestrians crossing directly beside rear-left corner of parked white Mazda wagon (zoom verified).",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Positive, conf=medium).",
+    "review_status": "CROSS_CHECK_AGREED"
+  },
+  {
+    "verify_order": 29,
+    "image_id": "wiki_57509503",
+    "relative_path": "data/candidate/images/wiki_57509503.jpg",
+    "dataset_source": "Wikimedia Commons",
+    "verification_reasons": [
+      "low_confidence"
+    ],
+    "ai_relevance": "Positive",
+    "confidence": "low",
+    "spatial_relationship": "cyclist_adjacent_to_front_fender",
+    "visual_evidence": "Cyclist in red shirt riding directly alongside front-right headlight of grey Opel sedan (zoom verified).",
+    "review_notes": "Independent Pass1 and Pass2 agreed (Positive, conf=low).",
+    "review_status": "CROSS_CHECK_AGREED"
+  }
+]

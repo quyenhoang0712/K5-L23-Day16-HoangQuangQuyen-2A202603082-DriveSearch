@@ -1,0 +1,27 @@
+{
+  "bdd100k": {
+    "name": "BDD100K (Berkeley DeepDrive 100K)",
+    "official_portal": "http://bdd-data.berkeley.edu",
+    "official_homepage": "https://www.bdd100k.com",
+    "license": "UC Berkeley / BDD100K License (free for non-commercial research & education; commercial use restricted to BDD/BAIR Commons members or UC Berkeley OTL agreement)",
+    "scale_and_splits": "100,000 720p video keyframes (~70K train, 10K val, 20K test) + 10K segmentation subset",
+    "partial_download": "Yes — modular downloads; 100k_images_val.zip (~700–900 MB, 10,000 val images) + det_20 validation labels can be downloaded without the 7+ GB train archive",
+    "suitability_for_topic_b": "HIGH — genuine on-road dashcam scenes across diverse weather, time of day (day/night/rain/fog), urban streets & highways; zero indoor showrooms or toy cars; rich rare traffic interactions. Limitation: ego-vehicle dashcam perspective only (fewer elevated roadside CCTV angles) and non-commercial default license."
+  },
+  "kitti": {
+    "name": "KITTI Vision Benchmark Suite (2D/3D Object Detection)",
+    "official_portal": "http://www.cvlibs.net/datasets/kitti/",
+    "license": "CC BY-NC-SA 3.0 (Attribution-NonCommercial-ShareAlike; registration required for official server downloads)",
+    "scale_and_splits": "14,999 left color object images (7,481 train, 7,518 test) in Karlsruhe, Germany",
+    "partial_download": "Limited — data_object_image_2.zip is ~12.2–12.6 GB monolithic zip (plus label_2); individual-image HTTP fetch is not officially supported",
+    "suitability_for_topic_b": "MEDIUM-LOW — real road traffic scenes with pedestrians & cars, but narrow domain (daytime clear weather in one German city, uniform ego camera), heavy ~12 GB download, and CC BY-NC-SA non-commercial license."
+  },
+  "cityscapes": {
+    "name": "Cityscapes Dataset",
+    "official_portal": "https://www.cityscapes-dataset.com/",
+    "license": "Custom Non-Commercial License (Daimler AG, MPI Informatics, TU Darmstadt; free for academic/non-commercial research only; NO redistribution; login required)",
+    "scale_and_splits": "5,000 fine-annotated frames (2,975 train, 500 val, 1,525 test) + 20,000 coarse frames across 50 European cities",
+    "partial_download": "Limited — leftImg8bit_trainvaltest.zip is ~11–12 GB monolithic archive requiring authenticated portal session; no automated mirroring/per-image download",
+    "suitability_for_topic_b": "MEDIUM — strong urban street/pedestrian/vehicle density, but monolithic ~11–12 GB login-gated download, primarily daytime European streets, and strict non-commercial + no-redistribution license."
+  }
+}

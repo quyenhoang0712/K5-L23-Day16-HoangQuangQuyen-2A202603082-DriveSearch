@@ -15,16 +15,21 @@ __pycache__/
 .vscode/
 .idea/
 
-# Raw dataset images & download cache (DO NOT push raw COCO data to GitHub)
+# Raw dataset images, staging, quarantine & download cache (DO NOT push raw data to GitHub)
 data/development/images/*
 !data/development/images/.gitkeep
 data/candidate/images/*
 !data/candidate/images/.gitkeep
 data/hold/images/*
 !data/hold/images/.gitkeep
+data/staging/
+data/quarantine/
 data/cache/
 *.zip
 *.tar.gz
+
+# Backups (DO NOT push backups to GitHub)
+backups/
 
 # Model weights & large binary caches
 *.pt
@@ -35,3 +40,12 @@ data/cache/
 # Private ground-truth annotations (DO NOT expose or push to GitHub)
 evaluation/private/*
 !evaluation/private/.gitkeep
+
+# Local human decisions and contact sheets derived from the image archives
+evaluation/development_review.csv*
+results/**/contact_sheets/
+
+# Local application build and screenshots containing dataset imagery
+frontend/node_modules/
+frontend/dist/
+results/web_demo/screenshots/
