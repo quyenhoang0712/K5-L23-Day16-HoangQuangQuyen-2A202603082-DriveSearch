@@ -2,7 +2,7 @@
   "schema": "day16-codex-v1",
   "group_id": "03082",
   "track": "B",
-  "status": "partial",
+  "status": "completed",
   "protocol": {
     "pool": "candidate_pool_160_bdd100k10k_and_wikimedia_seed82",
     "evaluation_unit": "image",
